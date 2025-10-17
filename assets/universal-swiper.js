@@ -180,11 +180,6 @@ window.UniversalSwiper = (function() {
     const initializedSwipers = [];
     
     elements.forEach(element => {
-      // Skip articles swipers - they have their own system
-      if (element.dataset.swiperType === 'articles') {
-        return;
-      }
-      
       const swiper = initSwiper(element);
       if (swiper) {
         initializedSwipers.push(swiper);

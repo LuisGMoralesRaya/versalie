@@ -171,48 +171,32 @@
         "structured_data": false
       }
     },
-    "curated_articles_d4hWYY": {
-      "type": "curated-articles",
+    "tabbed_articles_e7atBF": {
+      "type": "tabbed-articles",
       "blocks": {
-        "article_CcxeXb": {
-          "type": "article",
+        "collection_block_xReLWg": {
+          "type": "collection_block",
           "settings": {
-            "article": "learn/prescription-medication-for-menopause"
-          }
-        },
-        "article_TUCYnq": {
-          "type": "article",
-          "settings": {
-            "article": "learn/top-10-hormone-therapy-questions-dr-scott"
-          }
-        },
-        "article_FYbMU6": {
-          "type": "article",
-          "settings": {
-            "article": "learn/managing-menopause-symptoms-hormone-therapy-alternatives"
-          }
-        },
-        "article_BFtzkz": {
-          "type": "article",
-          "settings": {
-            "article": "learn/what-is-hormone-replacement-therapy-for-menopause"
+            "tag": "Care Directory",
+            "tab_title": "Care Options"
           }
         }
       },
       "block_order": [
-        "article_CcxeXb",
-        "article_TUCYnq",
-        "article_FYbMU6",
-        "article_BFtzkz"
+        "collection_block_xReLWg"
       ],
-      "name": "Curated Articles",
       "settings": {
         "color_scheme": "scheme-2",
-        "subtitle": "Learn",
         "title": "Start your menopause journey here",
         "content_description": "Knowledge is power. That’s why we provide access to expert-reviewed and evidence-based articles — so you can get the facts you need",
+        "button_text": "See All Resources",
         "blog": "learn",
-        "button_text": "See all resources"
+        "articles_to_show": 4,
+        "columns_desktop": 3.5,
+        "columns_tablet": 2.5,
+        "columns_mobile": 1.5,
+        "padding_top": 72,
+        "padding_bottom": 72
       }
     }
   },
@@ -223,6 +207,6 @@
     "disclaimer_accordion_CRBLGK",
     "care_directory_grid_9HPHAg",
     "collapsible_content_CHNk8V",
-    "curated_articles_d4hWYY"
+    "tabbed_articles_e7atBF"
   ]
 }

@@ -1,3 +1,4 @@
+
 {{ 'tabbed-articles.css' | asset_url | stylesheet_tag }}
 <script src="{{ 'tabbed-articles.js' | asset_url }}" defer="defer"></script>
 
@@ -16,15 +17,10 @@
 {%- endstyle -%}
 
 <div class="color-{{ section.settings.color_scheme }}">
-  {% assign api_config = metaobjects.api_configurations['api-config'] %}
   <div
     class="tabbed-articles section-{{ section.id }}-padding"
     id="collection-{{ section.id }}"
     data-id="{{ section.id }}"
-    data-blog-database-id="{{ api_config.blog_database_id.value }}"
-    data-access-token="{{ api_config.access_token.value }}"
-    data-api-url="{{ api_config.api_url.value }}"
-    data-articles-limit="{{ section.settings.articles_to_show }}"
   >
     <div class="tabbed-articles__header">
       <div class="tabbed-articles__header-text">
@@ -33,46 +29,56 @@
           {{ section.settings.content_description }}
         </p>
       </div>
-      <a href="{{ section.settings.blog.url }}" class="button button--secondary">
-        {{ section.settings.button_text }}
-      </a>
+      {% if section.settings.blog != blank and section.settings.button_text != blank %}
+        <a href="{{ section.settings.blog.url }}" class="button button--secondary">
+          {{ section.settings.button_text }}
+        </a>
+      {% endif %}
     </div>
 
+    {%- comment -%}
+      NAV TABS: solo usamos blocks de tipo 'tab' para construir la navegación.
+    {%- endcomment -%}
     <div class="tabbed-articles__nav">
-      {% if section.blocks.size > 1 %}
+      {% assign tab_blocks = section.blocks | where: 'type', 'tab' %}
+      {% if tab_blocks.size > 0 %}
         <div class="tabbed-articles__nav-tabs">
-          {%- for block in section.blocks -%}
+          {% for tab in tab_blocks %}
             <span
               class="blog-tab-{{ section.id }} tabbed-articles__nav-tabs-tab{% if forloop.first %} active{% endif %}"
-              data-tag="{{ block.settings.tag }}"
-              data-block-id="{{ block.id }}"
+              data-block-id="{{ tab.id }}"
+              data-type="tab"
+              data-tab-id="{{ tab.settings.tab_id | escape }}"
             >
-              {{- block.settings.tab_title -}}
+              {{ tab.settings.tab_title | default: tab.settings.tab_id | default: 'Tab' }}
             </span>
-          {%- endfor -%}
+          {% endfor %}
         </div>
       {% endif %}
 
-      {% for block in section.blocks %}
-        <div class="tabbed-articles__nav-buttons swiper-nav-{{ block.id }}{% if forloop.first %} active{% endif %}">
+      {%- comment -%}
+        NAV BUTTONS por cada TAB (para controlar su swiper)
+      {%- endcomment -%}
+      {% for tab in tab_blocks %}
+        <div class="tabbed-articles__nav-buttons swiper-nav-{{ tab.id }}{% if forloop.first %} active{% endif %}">
           <button
-            class="swiper-button swiper-button--left slider-button-prev-{{ block.id }}"
+            class="swiper-button swiper-button--left slider-button-prev-{{ tab.id }}"
             aria-label="Previous Slide"
           >
             <img
               src="{{ 'icon-chevron-left.svg' | asset_url }}"
-              alt="Icon Chevron Left"
+              alt="Previous"
               width="7"
               height="14"
             >
           </button>
           <button
-            class="swiper-button swiper-button--right slider-button-next-{{ block.id }}"
+            class="swiper-button swiper-button--right slider-button-next-{{ tab.id }}"
             aria-label="Next Slide"
           >
             <img
               src="{{ 'icon-chevron-right.svg' | asset_url }}"
-              alt="Icon Chevron Right"
+              alt="Next"
               class="icon-badge"
               width="7"
               height="14"
@@ -82,22 +88,29 @@
       {% endfor %}
     </div>
 
-    <!-- Collection Contents -->
-    {% for block in section.blocks %}
+    {%- comment -%}
+      CONTENT: por cada TAB, agrupamos todos los blocks 'tab_article' cuyo tab_ref == tab.tab_id.
+    {%- endcomment -%}
+    {% assign article_blocks = section.blocks | where: 'type', 'tab_article' %}
+    {% for tab in tab_blocks %}
+      {% assign current_tab_id = tab.settings.tab_id | strip %}
+      {% assign has_any = false %}
+
       <div
-        class="collection-content blog-content-{{ section.id }}{% if forloop.first %} active active-tab-{{section.id}}{% endif %}"
-        data-tag="{{ block.settings.tag }}"
-        data-block-id="{{ block.id }}"
+        class="collection-content blog-content-{{ section.id }}{% if forloop.first %} active active-tab-{{ section.id }}{% endif %}"
+        data-block-id="{{ tab.id }}"
+        data-type="tab"
+        data-tab-id="{{ current_tab_id | escape }}"
       >
         <swiper-container
-          id="article-swiper-{{ block.id }}"
+          id="article-swiper-{{ tab.id }}"
           class="slider-mobile-gutter{% if section.settings.full_width %} slider-component-full-width{% endif %}"
           space-between="20"
           scrollbar="true"
           scrollbar-draggable="true"
           mousewheel='{"releaseOnEdges": true, "forceToAxis": true, "sensitivity": 1}'
           grabCursor="true"
-          navigation='{"nextEl": ".swiper-button--right.slider-button-next-{{ block.id }}", "prevEl": ".swiper-button--left.slider-button-prev-{{ block.id }}"}'
+          navigation='{"nextEl": ".swiper-button--right.slider-button-next-{{ tab.id }}", "prevEl": ".swiper-button--left.slider-button-prev-{{ tab.id }}"}'
           breakpoints='
             {
               "0": {
@@ -118,38 +131,108 @@
             }
           '
         >
-          <div id="article-list-{{ block.id }}" style="display:none;"></div>
+          {%- for ab in article_blocks -%}
+            {% assign ref = ab.settings.tab_ref | strip %}
+            {% if ref != blank and ref == current_tab_id and ab.settings.article != blank %}
+              {% assign has_any = true %}
+              {% assign art = ab.settings.article %}
+              <swiper-slide>
+                <article class="card-article">
+                  <a class="card-article__media" href="{{ art.url }}">
+                    {%- if art.image -%}
+                      <img
+                        src="{{ art.image | image_url: width: 800 }}"
+                        alt="{{ art.image.alt | default: art.title | escape }}"
+                        width="400"
+                        height="300"
+                        loading="lazy"
+                      >
+                    {%- else -%}
+                      <div class="card-article__placeholder" aria-hidden="true"></div>
+                    {%- endif -%}
+                  </a>
+                  <div class="card-article__content">
+                    <h3 class="card-article__title">
+                      <a href="{{ art.url }}">{{ art.title }}</a>
+                    </h3>
+                    {%- if art.excerpt != blank -%}
+                      <p class="card-article__excerpt">{{ art.excerpt | strip_html | truncate: 140 }}</p>
+                    {%- endif -%}
+                    <div class="card-article__meta">
+                      <time datetime="{{ art.published_at | date: '%Y-%m-%d' }}">
+                        {{ art.published_at | date: format: 'date' }}
+                      </time>
+                      {%- if art.tags and art.tags.size > 0 -%}
+                        <span class="card-article__tags">
+                          {{ art.tags | join: ', ' }}
+                        </span>
+                      {%- endif -%}
+                    </div>
+                  </div>
+                </article>
+              </swiper-slide>
+            {% endif %}
+          {%- endfor -%}
+
+          {% unless has_any %}
+            <swiper-slide>
+              <div class="tabbed-articles__empty">
+                No articles assigned to this tab yet.
+              </div>
+            </swiper-slide>
+          {% endunless %}
         </swiper-container>
       </div>
     {% endfor %}
 
     <div class="tabbed-articles__bottom-button">
-      <a href="{{ section.settings.blog.url }}" class="button button--secondary">
-        {{ section.settings.button_text }}
-      </a>
+      {% if section.settings.blog != blank and section.settings.button_text != blank %}
+        <a href="{{ section.settings.blog.url }}" class="button button--secondary">
+          {{ section.settings.button_text }}
+        </a>
+      {% endif %}
     </div>
   </div>
 </div>
 
 {% schema %}
 {
-  "name": "t:sections.tabbed-blog.name",
+  "name": "Tabbed Blog Articles",
   "tag": "section",
   "class": "section tabbed-article_section",
   "blocks": [
     {
-      "type": "collection_block",
-      "name": "t:sections.tabbed-blog.blocks.collection_block.name",
+      "type": "tab",
+      "name": "Tab",
       "settings": [
         {
           "type": "text",
-          "id": "tag",
-          "label": "t:sections.tabbed-blog.blocks.collection_block.settings.tag.label"
+          "id": "tab_id",
+          "label": "Tab ID (match exactly)",
+          "info": "Example: featured, news, tips"
         },
         {
           "type": "text",
           "id": "tab_title",
-          "label": "t:sections.tabbed-blog.blocks.collection_block.settings.tab_title.label"
+          "label": "Tab Title",
+          "default": "Featured"
+        }
+      ]
+    },
+    {
+      "type": "tab_article",
+      "name": "Article for Tab",
+      "settings": [
+        {
+          "type": "text",
+          "id": "tab_ref",
+          "label": "Tab ID to attach",
+          "info": "Must match a Tab's Tab ID above"
+        },
+        {
+          "type": "article",
+          "id": "article",
+          "label": "Select Article"
         }
       ]
     }
@@ -158,45 +241,42 @@
     {
       "type": "color_scheme",
       "id": "color_scheme",
-      "label": "t:sections.all.colors.label",
-      "info": "t:sections.all.colors.has_cards_info",
+      "label": "Color Scheme",
+      "info": "Choose the background color scheme for this section",
       "default": "scheme-1"
     },
     {
       "type": "text",
       "id": "title",
-      "label": "t:sections.tabbed-blog.settings.title.label",
+      "label": "Heading",
       "default": "Learn More"
     },
     {
       "type": "text",
       "id": "content_description",
-      "label": "t:sections.tabbed-blog.settings.content_description.label"
+      "label": "Description"
     },
     {
       "type": "text",
       "id": "button_text",
-      "label": "t:sections.tabbed-blog.settings.button_text.label",
+      "label": "Button Text",
       "default": "See All Resources"
     },
     {
       "type": "blog",
       "id": "blog",
-      "label": "t:sections.tabbed-blog.settings.blog.label"
+      "label": "Blog Link"
     },
     {
-      "type": "range",
-      "id": "articles_to_show",
-      "label": "t:sections.tabbed-blog.settings.articles_to_show.label",
-      "min": 2,
-      "max": 20,
-      "step": 1,
-      "default": 4
+      "type": "checkbox",
+      "id": "full_width",
+      "label": "Full width slider",
+      "default": false
     },
     {
       "type": "range",
       "id": "columns_desktop",
-      "label": "t:sections.tabbed-blog.settings.columns_desktop.label",
+      "label": "Columns on Desktop",
       "min": 1,
       "max": 5,
       "step": 0.5,
@@ -205,7 +285,7 @@
     {
       "type": "range",
       "id": "columns_tablet",
-      "label": "t:sections.tabbed-blog.settings.columns_tablet.label",
+      "label": "Columns on Tablet",
       "min": 1,
       "max": 4,
       "step": 0.5,
@@ -214,7 +294,7 @@
     {
       "type": "range",
       "id": "columns_mobile",
-      "label": "t:sections.tabbed-blog.settings.columns_mobile.label",
+      "label": "Columns on Mobile",
       "min": 1,
       "max": 3,
       "step": 0.5,
@@ -222,7 +302,7 @@
     },
     {
       "type": "header",
-      "content": "t:sections.all.padding.section_padding_heading"
+      "content": "Section Padding"
     },
     {
       "type": "range",
@@ -231,7 +311,7 @@
       "max": 100,
       "step": 4,
       "unit": "px",
-      "label": "t:sections.all.padding.padding_top",
+      "label": "Top Padding",
       "default": 36
     },
     {
@@ -241,13 +321,13 @@
       "max": 100,
       "step": 4,
       "unit": "px",
-      "label": "t:sections.all.padding.padding_bottom",
+      "label": "Bottom Padding",
       "default": 36
     }
   ],
   "presets": [
     {
-      "name": "t:sections.tabbed-blog.presets.name"
+      "name": "Tabbed Blog Articles (Manual)"
     }
   ]
 }

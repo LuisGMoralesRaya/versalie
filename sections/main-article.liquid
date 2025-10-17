@@ -1,6 +1,4 @@
 {{ 'section-blog-post.css' | asset_url | stylesheet_tag }}
-{{ 'component-accordion.css' | asset_url | stylesheet_tag }}
-<script src="{{ 'main-article.js' | asset_url }}" async="defer"></script>
 
 {% assign is_video = false %}
 {% if article.metafields.custom.article_video != blank %}
@@ -94,7 +92,7 @@
 
       {%- when 'content' -%}
         <div
-          class="article-template__content"
+          class="article-template__content page-width page-width--narrow rte{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
           itemprop="articleBody"
           {{ block.shopify_attributes }}
         >
@@ -129,31 +127,6 @@
             {{ article.content }}
           {% endif %}
 
-          {% if article.metafields.custom.article_faq.value %}
-            <section class="article-template__faq">
-              <h2 class="article-template__faq-title">{{ 'blogs.article.faqs' | t }}</h2>
-              {% for faq in article.metafields.custom.article_faq.value %}
-                <div class="accordion">
-                  <details id="Details-faq-{{ forloop.index }}">
-                    <summary id="Summary-faq-{{ forloop.index }}">
-                      <h4 class="accordion__title">
-                        {{ faq.question }}
-                      </h4>
-                    </summary>
-                    <div
-                      class="accordion__content"
-                      id="faq-answer-{{ forloop.index }}"
-                      role="region"
-                      aria-labelledby="Summary-faq-{{ forloop.index }}"
-                    >
-                      <p>{{ faq.answer }}</p>
-                    </div>
-                  </details>
-                </div>
-              {% endfor %}
-            </section>
-          {% endif %}
-
           {% if article.metafields.custom.publish_date != blank %}
             {% unless article.metafields.custom.article_video_transcript_2 != blank %}
               <div class="article-publish-date">
@@ -182,7 +155,9 @@
             <div class="article-tags">
               {% for tag in article.tags %}
                 {% unless tag contains 'Topic:' %}
-                  <a href="{{ blog.url }}/tagged/{{ tag | handleize }}">{{ tag }}</a>
+                  <span
+                    ><a href="{{ blog.url }}/tagged/{{ tag | handleize }}">{{ tag }}</a></span
+                  >
                 {% endunless %}
               {% endfor %}
             </div>
@@ -210,7 +185,8 @@
           id="Details-ref"
         >
           <summary id="Summary-ref">
-            <h3 class="accordion__title inline-richtext h4">{{ 'blogs.article.references' | t }}</h3>
+            <h3 class="accordion__title inline-richtext h4">REFERENCES</h3>
+            {% render 'icon-caret' %}
           </summary>
           <div
             class="accordion__content rte"
@@ -227,13 +203,11 @@
     </div>
   {% endif %}
 
-  {% render 'main-article-share', article: article %}
-
   {%- if blog.comments_enabled? -%}
-    <div class="article-template__comment-wrapper">
+    <div class="article-template__comment-wrapper comment-form-wrapper">
       <div
         id="comments"
-        class="comment-form-wrapper"
+        class="comment-form page-width page-width--narrow{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
       >
         {% form 'new_comment', article %}
           {%- liquid
@@ -405,7 +379,7 @@
 
   {%- if article.comments_count > 0 -%}
     {%- assign anchorId = '#Comments-' | append: article.id -%}
-    <div class="comment-list">
+    <div class="comment-list article-template__comment-wrapper background-secondary">
       <div class="page-width page-width--narrow{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
         <h2 id="Comments-{{ article.id }}" tabindex="-1">
           {{ 'blogs.article.comments' | t: count: article.comments_count }}
@@ -453,72 +427,371 @@
   {%- endif -%}
 </article>
 
-<script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Article",
-    "headline": {{ article.title | json }},
-    {% if article.excerpt != blank %}
-      "description": {{ article.excerpt | strip_html | truncate: 160 | json }},
-    {% else %}
-      "description": {{ article.content | strip_html | truncate: 160 | json }},
-    {% endif %}
-    {% if article.image %}
-      "image": {{ article.image | image_url: width: 1200 | prepend: "https:" | json }},
-    {% endif %}
-    "url": {{ shop.url | append: article.url | json }},
-    "author": {
-      "@type": "Person",
-      "name": {{ article.author | json }}{% if article.metafields.custom.author_url != blank %},
-      "url": {{ article.metafields.custom.author_url | json }}{% endif %}
-    },
-    "publisher": {
-      "@type": "Organization",
-      "name": {{ shop.name | json }},
-      "url": {{ shop.url | json }},
-      {% if settings.logo %}
-      "logo": {
-        "@type": "ImageObject",
-        "url": {{ settings.logo | image_url: width: 500 | prepend: "https:" | json }}
-      }
-      {% endif %}
-    },
-    "datePublished": {{ article.published_at | date: '%Y-%m-%d' | json }},
-    {% if article.metafields.custom.publish_date != blank %}
-      "dateModified": {{ article.metafields.custom.publish_date | date: '%Y-%m-%d' | json }},
-    {% else %}
-      "dateModified": {{ article.updated_at | date: '%Y-%m-%d' | json }},
-    {% endif %}
-    {% if article.tags.size > 0 %}
-      "keywords": {{ article.tags | join: ', ' | json }},
-    {% endif %}
-    "mainEntityOfPage": {
-      "@type": "WebPage",
-      "@id": {{ shop.url | append: article.url | json }}
-    }
+<script>
+  function toggleTranscript(button) {
+    const container = button.closest('.transcript-accordion');
+    container.classList.toggle('expanded');
+
+    button.textContent = container.classList.contains('expanded') ? 'Read Less' : 'Read More';
   }
 </script>
 
-{% if article.metafields.custom.article_faq.value %}
-  <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      "mainEntity": [
-        {% for faq in article.metafields.custom.article_faq.value %}
-          {
-            "@type": "Question",
-            "name": {{ faq.question | json }},
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": {{ faq.answer | strip_html | json }}
-            }
-          }{% unless forloop.last %},{% endunless %}
-        {% endfor %}
-      ]
+<script>
+  function toggleParentClass(event) {
+    const target = event.target;
+    const parent = target.parentElement;
+
+    parent.classList.toggle('active');
+  }
+</script>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    // Select the input fields and the button
+    const authorField = document.getElementById('CommentForm-author');
+    const emailField = document.getElementById('CommentForm-email');
+    const bodyField = document.getElementById('CommentForm-body');
+    const submitButton = document.querySelector('.comment-submit');
+
+    // Ensure button is disabled initially
+    submitButton.style.opacity = '0.5';
+    submitButton.style.pointerEvents = 'none'; // Prevent clicks when inactive
+
+    // Function to check if all fields are filled
+    function checkFields() {
+      if (authorField.value.trim() !== '' && emailField.value.trim() !== '' && bodyField.value.trim() !== '') {
+        submitButton.style.opacity = '1';
+        submitButton.style.pointerEvents = 'auto'; // Enable clicks
+      } else {
+        submitButton.style.opacity = '0.5';
+        submitButton.style.pointerEvents = 'none'; // Disable clicks
+      }
     }
-  </script>
-{% endif %}
+
+    console.log(submitButton);
+
+    // Add event listeners to input fields
+    authorField.addEventListener('input', checkFields);
+    emailField.addEventListener('input', checkFields);
+    bodyField.addEventListener('input', checkFields);
+  });
+</script>
+
+<script>
+  document.querySelectorAll('p').forEach((p) => {
+    const span = p.querySelector('span');
+    if (span && span.innerHTML.trim() === '') {
+      p.style.display = 'none'; // Apply your desired style or logic here
+    }
+  });
+
+  document.querySelectorAll('.article-template span').forEach((span) => {
+    if (!span.textContent.trim() || span.innerHTML.replace(/&nbsp;/g, '').trim() === '') {
+      span.style.display = 'none';
+    }
+  });
+</script>
+
+<script type="application/ld+json">
+  {
+    "@context": "http://schema.org",
+    "@type": "Article",
+    "articleBody": {{ article.content | strip_html | json }},
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": {{ request.origin | append: page.url | json }}
+    },
+    "headline": {{ article.title | json }},
+    {% if article.excerpt != blank %}
+      "description": {{ article.excerpt | strip_html | json }},
+    {% endif %}
+    {% if article.image %}
+      "image": [
+        {{ article | image_url: width: 1920 | prepend: "https:" | json }}
+      ],
+    {% endif %}
+    "datePublished": {{ article.published_at | date: '%Y-%m-%dT%H:%M:%SZ' | json }},
+    "dateCreated": {{ article.created_at | date: '%Y-%m-%dT%H:%M:%SZ' | json }},
+    "author": {
+      "@type": "Person",
+      "name": {{ article.author | json }}
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": {{ shop.name | json }}
+    }
+  }
+</script>
+{% comment %}
+  {{ article.metafields.custom.subtopics.value }}
+    {{  article.title }}
+  {%- for article in blog.articles -%}
+
+      {%- assign subs = article.metafields.custom.subtopics.value -%}
+      {{ subs }}
+
+    {%- endfor -%}
+{% endcomment %}
+ {%- comment -%} === DEBUG PANEL: inicio === {%- endcomment -%}
+<style>
+  .debug-related{background:#111;color:#eee;border:1px solid #444;border-radius:8px;padding:14px;margin:20px 0;font:12px/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;}
+  .debug-related b{color:#9ae6b4}
+  .debug-related .warn{color:#fbd38d}
+  .debug-related .err{color:#feb2b2}
+  .debug-related .ok{color:#90cdf4}
+  .debug-related details{margin-top:10px}
+  .debug-related summary{cursor:pointer}
+  .debug-related ul{margin:6px 0 12px 18px}
+  .debug-related code{background:#222;padding:2px 4px;border-radius:4px}
+</style>
+
+<div class="debug-related" style="display:none!important">
+  <div><b>[DEBUG Related by Subtopic]</b></div>
+
+  {%- comment -%} 1) Subtopics del artículo actual (IDs y título/handle) {%- endcomment -%}
+  {%- assign _curr_ids_csv = '' -%}
+  {%- assign _curr_labels_csv = '' -%}
+  {%- if article.metafields.custom.subtopics != blank -%}
+    {%- assign _subs_curr = article.metafields.custom.subtopics.value -%}
+    <div>current article: <code>{{ article.id }}</code> — <code>{{ article.title }}</code></div>
+    <div>current metaobject count: <code>{{ _subs_curr.size }}</code></div>
+    <ul>
+    {%- for s in _subs_curr -%}
+      {%- assign _id = s.id -%}
+      {%- assign _label = s.handle | default: s.title | default: s.id -%}
+      {%- if _id != blank -%}
+        {%- assign _curr_ids_csv = _curr_ids_csv | append: _id | append: ',' -%}
+      {%- endif -%}
+      {%- if _label != blank -%}
+        {%- assign _curr_labels_csv = _curr_labels_csv | append: _label | append: ',' -%}
+      {%- endif -%}
+      <li>ID: <code>{{ _id }}</code> — label: <code>{{ _label }}</code></li>
+    {%- endfor -%}
+    </ul>
+  {%- else -%}
+    <div class="warn">⚠️ article.metafields.custom.subtopics está <b>blank</b>. (¿namespace/key correcto? custom/subtopics)</div>
+  {%- endif -%}
+
+  {%- assign _curr_ids = _curr_ids_csv | split: ',' -%}
+  <div>current IDs array size: <code>{{ _curr_ids.size }}</code></div>
+
+  {%- comment -%} 2) Recorrer artículos y evaluar match por ID {%- endcomment -%}
+  <details open>
+    <summary>Ver escaneo de artículos</summary>
+    {%- assign _scanned = 0 -%}
+    <ul>
+    {%- for a in blog.articles -%}
+      {%- assign _scanned = _scanned | plus: 1 -%}
+      {%- if _scanned > 30 -%}{% break %}{%- endif -%} {# limita el debug a 30 para no saturar #}
+
+      {%- assign _match = false -%}
+      {%- assign _ids_csv = '' -%}
+      {%- if a.metafields.custom.subtopics != blank -%}
+        {{  }}
+        {%- assign _subs = a.metafields.custom.subtopics.value -%}
+        {{ _subs | json }}
+        {%- for s in _subs -%}
+          {%- assign _id = s.id -%}
+          {%- if _id != blank -%}
+            {%- assign _ids_csv = _ids_csv | append: _id | append: ',' -%}
+            {%- if _curr_ids contains _id -%}
+              {%- assign _match = true -%}
+            {%- endif -%}
+          {%- endif -%}
+        {%- endfor -%}
+      {%- endif -%}
+      {%- assign _ids = _ids_csv | split: ',' -%}
+
+      <li>
+        <div>article: <code>{{ a.id }}</code> — <code>{{ a.title }}</code> {% if a.id == article.id %}<span class="warn">(actual: excluido)</span>{% endif %}</div>
+        <div>subtopics IDs: <code>{{ _ids | json }}</code> — has_subs: <code>{% if a.metafields.custom.subtopics != blank %}true{% else %}false{% endif %}</code></div>
+        <div>match_with_current: <b class="{% if _match %}ok{% else %}err{% endif %}">{{ _match }}</b></div>
+      </li>
+    {%- endfor -%}
+    </ul>
+  </details>
+
+  {%- if _curr_ids.size == 0 -%}
+    <div class="err">❌ No hay IDs de subtopic en el artículo actual. Revisa que <code>article.metafields.custom.subtopics</code> sea una <b>lista de metaobjetos</b> y que cada metaobjeto tenga <code>id</code>.</div>
+  {%- endif -%}
+
+  <details>
+    <summary>Tips rápidos</summary>
+    <ul>
+      <li>Confirma que el metafield es <code>namespace: custom</code> y <code>key: subtopics</code>, de tipo **metaobject list**.</li>
+      <li>Si en algún artículo aparece <code>has_subs: false</code>, ese artículo no podrá matchear jamás.</li>
+      <li>Si el artículo actual no muestra IDs arriba, el bloque “Related by Subtopic” no tendrá con qué comparar.</li>
+    </ul>
+  </details>
+</div>
+{%- comment -%} === DEBUG PANEL: fin === {%- endcomment -%}
+{%- for block in section.blocks -%}
+{% case block.type %}
+{%- when 'related_by_subtopic' -%}
+  {%- comment -%}
+    1) Recolectamos y normalizamos los subtopics del artículo actual a una lista de handles.
+  {%- endcomment -%}
+  {%- assign __current_handles_csv = '' -%}
+  {%- if article.metafields.custom.subtopics != blank and article.metafields.custom.subtopics.value != blank -%}
+    {%- for s in article.metafields.custom.subtopics.value -%}
+      {%- assign __h = s.handle | default: s.title | handleize -%}
+      {%- assign __h = __h | append: '' | strip -%}
+      {%- if __h != blank -%}
+        {%- assign __current_handles_csv = __current_handles_csv | append: __h | append: '||' -%}
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endif -%}
+  {%- assign __current_handles = __current_handles_csv | split: '||' -%}
+
+  {%- comment -%}
+    2) Tomamos opcionalmente el valor de symptoms_or_non_symptoms del artículo actual.
+       Soporta string o lista (usamos el primero si es lista).
+       Se normaliza con handleize para comparación estable.
+  {%- endcomment -%}
+  {%- assign __current_symptoms = '' -%}
+  {%- if article.metafields.custom.symptoms_or_non_symptoms != blank -%}
+    {%- assign __sym_val = article.metafields.custom.symptoms_or_non_symptoms.value -%}
+    {%- if __sym_val == blank -%}
+      {%- assign __sym_val = article.metafields.custom.symptoms_or_non_symptoms -%}
+    {%- endif -%}
+    {%- if __sym_val != blank -%}
+      {%- if __sym_val.first != blank -%}
+        {%- assign __sym_pick = __sym_val.first | append: '' -%}
+      {%- else -%}
+        {%- assign __sym_pick = __sym_val | append: '' -%}
+      {%- endif -%}
+      {%- assign __current_symptoms = __sym_pick | handleize | strip -%}
+    {%- endif -%}
+  {%- endif -%}
+
+  {%- assign __limit = block.settings.products_to_show | default: 3 -%}
+  {%- assign __rendered = 0 -%}
+
+  {%- if __current_handles.size > 0 -%}
+  <div class="color-{{ block.settings.color_scheme }} isolate gradient" {{ block.shopify_attributes }}>
+    <div class="featured-collection related-articles-section page-width section-{{ section.id }}-padding">
+      <div class="rich-text__wrapper rich-text__wrapper--left">
+        <div class="rich-text__blocks left">
+          <div class="rich-text__text rte"><p><strong>LEARN</strong></p></div>
+          <h2 class="rich-text__heading rte inline-richtext ">
+            {{ block.settings.title | default: 'Related articles' }}
+          </h2>
+        </div>
+        {%- if block.settings.show_view_all -%}
+          <div class="button-wrapper button-desktop">
+            <a href="{{ blog.url }}" class="button button--secondary">SEE ALL RESOURCES</a>
+          </div>
+        {%- endif -%}
+      </div>
+
+      <div class="collection-content dynamic_articles-wrapper active">
+        <ul
+          class="dynamic_articles blog__posts articles-wrapper contains-card contains-card--article grid grid--peek grid--2-col-tablet grid--{{ block.settings.columns_desktop | default: 3 }}-col-desktop"
+          role="list"
+          aria-label="{{ 'general.slider.name' | t }}"
+        >
+          {%- for art in blog.articles -%}
+            {%- if __rendered >= __limit -%}{% break %}{%- endif -%}
+            {%- if art.id == article.id -%}{% continue %}{%- endif -%}
+
+            {%- comment -%} --- 3) Subtopics del candidato --- {%- endcomment -%}
+            {%- assign __match_subtopic = false -%}
+            {%- if art.metafields.custom.subtopics != blank and art.metafields.custom.subtopics.value != blank -%}
+              {%- assign __art_handles_csv = '' -%}
+              {%- for s in art.metafields.custom.subtopics.value -%}
+                {%- assign __h = s.handle | default: s.title | handleize -%}
+                {%- assign __h = __h | append: '' | strip -%}
+                {%- if __h != blank -%}
+                  {%- assign __art_handles_csv = __art_handles_csv | append: __h | append: '||' -%}
+                {%- endif -%}
+              {%- endfor -%}
+              {%- assign __art_handles = __art_handles_csv | split: '||' -%}
+
+              {%- if __art_handles.size > 0 -%}
+                {%- for h in __art_handles -%}
+                  {%- if h != blank and __current_handles contains h -%}
+                    {%- assign __match_subtopic = true -%}
+                    {%- break -%}
+                  {%- endif -%}
+                {%- endfor -%}
+              {%- endif -%}
+            {%- endif -%}
+
+            {%- comment -%}
+              4) symptoms_or_non_symptoms
+                 - Si el artículo actual tiene symptoms, exigimos igualdad normalizada.
+                 - Si NO lo tiene, no restringimos por symptoms.
+            {%- endcomment -%}
+            {%- assign __match_symptom = true -%}
+            {%- if __current_symptoms != '' -%}
+              {%- assign __match_symptom = false -%}
+              {%- assign __art_symptoms_norm = '' -%}
+
+              {%- if art.metafields.custom.symptoms_or_non_symptoms != blank -%}
+                {%- assign __art_sym_val = art.metafields.custom.symptoms_or_non_symptoms.value -%}
+                {%- if __art_sym_val == blank -%}
+                  {%- assign __art_sym_val = art.metafields.custom.symptoms_or_non_symptoms -%}
+                {%- endif -%}
+                {%- if __art_sym_val != blank -%}
+                  {%- if __art_sym_val.first != blank -%}
+                    {%- assign __art_sym_pick = __art_sym_val.first | append: '' -%}
+                  {%- else -%}
+                    {%- assign __art_sym_pick = __art_sym_val | append: '' -%}
+                  {%- endif -%}
+                  {%- assign __art_symptoms_norm = __art_sym_pick | handleize | strip -%}
+                {%- endif -%}
+              {%- endif -%}
+
+              {%- if __art_symptoms_norm != '' -%}
+                {%- if __art_symptoms_norm == __current_symptoms -%}
+                  {%- assign __match_symptom = true -%}
+                {%- endif -%}
+              {%- endif -%}
+            {%- endif -%}
+
+            {%- comment -%} 5) Match final: requiere subtopic y (si aplica) symptoms {%- endcomment -%}
+            {%- assign __match = false -%}
+            {%- if __match_subtopic and __match_symptom -%}
+              {%- assign __match = true -%}
+            {%- endif -%}
+
+            {%- if __match -%}
+              <li class="grid__item">
+                {%- render 'article-card',
+                  article: art,
+                  media_height: 'medium',
+                  media_aspect_ratio: art.image.aspect_ratio | default: 1.777,
+                  show_image: true,
+                  show_date: true,
+                  show_author: false,
+                  show_excerpt: true
+                -%}
+              </li>
+              {%- assign __rendered = __rendered | plus: 1 -%}
+            {%- endif -%}
+          {%- endfor -%}
+
+          {%- if __rendered == 0 -%}
+            <li class="grid__item"><p>No related articles found.</p></li>
+          {%- endif -%}
+        </ul>
+      </div>
+
+      {%- if block.settings.show_view_all -%}
+        <div class="button-wrapper button-mobile">
+          <a href="{{ blog.url }}" class="button button--secondary" style="width: 100%; margin-top: 30px;">
+            SEE ALL RESOURCES
+          </a>
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+  {%- endif -%}
+
+{% endcase %}
+
+{%- endfor -%}
+
 
 {% schema %}
 {
@@ -616,6 +889,34 @@
           "type": "paragraph",
           "content": "t:sections.main-article.blocks.share.settings.title_info.content"
         }
+      ]
+    },
+    {
+      "type": "related_by_subtopic",
+      "name": "Related by Subtopics",
+      "limit": 1,
+      "settings": [
+        { "type": "text", "id": "title", "label": "Title", "default": "Learn More" },
+        {
+          "type": "range",
+          "id": "products_to_show",
+          "label": "Articles to Show",
+          "min": 1,
+          "max": 12,
+          "step": 1,
+          "default": 3
+        },
+        {
+          "type": "range",
+          "id": "columns_desktop",
+          "label": "Columns on Desktop",
+          "min": 1,
+          "max": 4,
+          "step": 1,
+          "default": 3
+        },
+        { "type": "checkbox", "id": "show_view_all", "label": "Show \"See all\"", "default": true },
+        { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" }
       ]
     }
   ]

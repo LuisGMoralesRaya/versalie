@@ -1,0 +1,217 @@
+{{ 'component-article-card.css' | asset_url | stylesheet_tag }}
+{{ 'component-card.css' | asset_url | stylesheet_tag }}
+{{ 'section-main-blog.css' | asset_url | stylesheet_tag }}
+
+{%- assign PER_PAGE = 1000 -%}
+
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom }}px;
+  }
+  @media (min-width: 750px) {
+    .section-{{ section.id }}-padding { padding-top: {{ section.settings.padding_top }}px; padding-bottom: {{ section.settings.padding_bottom }}px; }
+  }
+  .pager{display:flex;gap:.5rem;justify-content:center;margin-top:24px;flex-wrap:wrap}
+  .pager a,.pager button,.pager span{
+    display:inline-flex;align-items:center;justify-content:center;
+    min-width:36px;height:36px;padding:0 .6rem;border:1px solid rgba(0,0,0,.1);
+    border-radius:8px;text-decoration:none;font-size:.9rem;background:#fff;cursor:pointer
+  }
+  .pager .is-current{background:#111;color:#fff;border-color:#111}
+  .pager .is-disabled{opacity:.5;pointer-events:none}
+{%- endstyle -%}
+
+{%- assign _blog = section.settings.blog | default: blogs[request.params.blog_handle] | default: blog -%}
+{%- assign blog_handle = _blog.handle -%}
+
+{%- comment -%} Detecta subtopic automáticamente desde /pages/subtopic/<handle> {%- endcomment -%}
+{%- assign page_subtopic_handle =
+  request.path
+  | split: '/pages/subtopic/'
+  | last | split: '/' | first
+  | split: '?' | first
+  | split: '#' | first
+  | handleize
+-%}
+
+<div id="subtopic-pager-{{ section.id }}" class="page-width section-{{ section.id }}-padding"
+     data-per-page="{{ PER_PAGE }}"
+     data-blog-handle="{{ blog_handle }}"
+     data-subtopic="{{ page_subtopic_handle }}">
+  <h2 class="rich-text__heading rte inline-richtext">{{ section.settings.title }}</h2>
+
+  {%- if blog_handle == blank -%}
+    <p style="opacity:.7">Selecciona un blog en los ajustes de la sección.</p>
+  {%- endif -%}
+
+  <div id="articles-{{ section.id }}" class="blog-articles {% if section.settings.layout == 'collage' %}blog-articles--collage{% endif %}"></div>
+  <nav class="pager js-pager" aria-label="Paginación"></nav>
+</div>
+
+<script>
+(function(){
+  const root = document.getElementById('subtopic-pager-{{ section.id }}');
+  if (!root) return;
+
+  const PER_PAGE = parseInt(root.dataset.perPage || '21', 10);
+  const blogHandle = root.dataset.blogHandle;
+  const subtopic = (root.dataset.subtopic || '').trim(); // vacío => mostrar todos
+  const out = root.querySelector('#articles-{{ section.id }}');
+  const pager = root.querySelector('.js-pager');
+
+  if (!blogHandle) return;
+
+  // Leer SOLO ?page= de la URL (sin tocar otros params)
+  const params = new URLSearchParams(location.search);
+  let current = parseInt(params.get('page') || '1', 10);
+  if (isNaN(current) || current < 1) current = 1;
+
+  const matched = [];
+
+  async function fetchPage(page){
+    const url = `/blogs/${encodeURIComponent(blogHandle)}?view=subtopic-feed&page=${page}`;
+    const res = await fetch(url, { credentials: 'same-origin' });
+    if (!res.ok) throw new Error('Blog view fetch failed: ' + res.status);
+    const html = await res.text();
+    const doc = new DOMParser().parseFromString(html, 'text/html');
+    const feed = doc.querySelector('.x-feed');
+    if (!feed) return { items: [], pages: page, page };
+    const pages = parseInt(feed.getAttribute('data-pages') || '1', 10);
+    const items = Array.from(feed.querySelectorAll('.js-article'));
+    return { items, pages, page };
+  }
+
+  function articleMatches(node){
+    if (!subtopic) return true; // sin subtopic => todos
+    try {
+      const handles = JSON.parse(node.getAttribute('data-subtopics-handles') || '[]');
+      return handles.includes(subtopic);
+    } catch(e){ return false; }
+  }
+
+  async function loadAll(){
+    // 1) Carga primera página para saber cuántas hay
+    const first = await fetchPage(1);
+    const totalPages = Math.max(1, first.pages || 1);
+    first.items.forEach(n => { if (articleMatches(n)) matched.push(n); });
+
+    // 2) Carga el resto
+    for (let p = 2; p <= totalPages; p++){
+      const resp = await fetchPage(p);
+      resp.items.forEach(n => { if (articleMatches(n)) matched.push(n); });
+    }
+
+    // Render inicial
+    const total = matched.length;
+    const totalPages21 = Math.max(1, Math.ceil(total / PER_PAGE));
+    if (current > totalPages21) current = totalPages21;
+    renderPage(current);
+  }
+
+  function renderPage(page){
+  out.innerHTML = '';
+  const total = matched.length;
+  const totalPages21 = Math.max(1, Math.ceil(total / PER_PAGE));
+  if (page < 1) page = 1;
+  if (page > totalPages21) page = totalPages21;
+
+  const start = (page - 1) * PER_PAGE;
+  const end = Math.min(start + PER_PAGE, total);
+
+  for (let i = start; i < end; i++){
+    out.appendChild(matched[i].cloneNode(true));
+  }
+  renderPager(page, totalPages21);
+
+  // Actualiza SOLO ?page= (sin tocar otros params)
+  const url = new URL(location.href);
+  url.searchParams.set('page', String(page));
+  history.replaceState({}, '', url);
+
+  scrollToSectionTop();
+}
+function scrollToSectionTop(){
+  // Ajusta el “offset” si tienes un header sticky (ej. 80px)
+  const OFFSET = 0; // cámbialo a 60/80 si lo necesitas
+  const top = root.getBoundingClientRect().top + window.pageYOffset - OFFSET;
+  window.scrollTo({ top, behavior: 'smooth' });
+}
+  function makeLink(label, page, disabled=false, current=false){
+    if (current) {
+      const s = document.createElement('span');
+      s.className = 'is-current';
+      s.textContent = label;
+      return s;
+    }
+    const a = document.createElement('a');
+    a.textContent = label;
+    if (disabled) {
+      a.className = 'is-disabled';
+      a.setAttribute('aria-disabled','true');
+      a.href = 'javascript:void(0)';
+    } else {
+      a.href = '#';
+      a.addEventListener('click', (e)=>{ e.preventDefault(); renderPage(page); });
+    }
+    return a;
+  }
+
+  function renderPager(page, pages){
+    pager.innerHTML = '';
+    if (pages <= 1) return;
+
+    pager.appendChild(makeLink('‹ Prev', page-1, page<=1));
+
+    const windowSize = 2;
+    const first = 1, last = pages;
+    let from = Math.max(first, page - windowSize);
+    let to   = Math.min(last,  page + windowSize);
+
+    if (from > first) {
+      pager.appendChild(makeLink('1', 1));
+      if (from > first + 1) pager.appendChild(Object.assign(document.createElement('span'),{textContent:'…'}));
+    }
+    for (let p = from; p <= to; p++){
+      pager.appendChild(makeLink(String(p), p, false, p===page));
+    }
+    if (to < last) {
+      if (to < last - 1) pager.appendChild(Object.assign(document.createElement('span'),{textContent:'…'}));
+      pager.appendChild(makeLink(String(last), last));
+    }
+
+    pager.appendChild(makeLink('Next ›', page+1, page>=pages));
+  }
+
+  loadAll().catch(err => {
+    out.innerHTML = '<p style="opacity:.7">No se pudieron cargar los artículos.</p>';
+    console.error(err);
+  });
+})();
+
+
+</script>
+
+{% schema %}
+{
+  "name": "Subtopic Blog",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    { "type": "blog", "id": "blog", "label": "Blog (requerido)" },
+    { "type": "inline_richtext", "id": "title", "default": "Artículos", "label": "Título" },
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "Layout",
+      "options": [
+        { "value": "grid", "label": "Grid" },
+        { "value": "collage", "label": "Collage" }
+      ],
+      "default": "collage"
+    },
+    { "type": "range", "id": "padding_top", "min": 0, "max": 100, "step": 4, "unit": "px", "label": "Padding top", "default": 36 },
+    { "type": "range", "id": "padding_bottom", "min": 0, "max": 100, "step": 4, "unit": "px", "label": "Padding bottom", "default": 36 }
+  ]
+}
+{% endschema %}

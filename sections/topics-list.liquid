@@ -1,0 +1,142 @@
+{% comment %} {% assign all_topics = shop.metaobjects.topic.values %}
+
+{% paginate all_topics by 5 %}
+  <ul>
+    {%- for topic in all_topics -%}
+      <li>
+        Handle: {{ topic.handle | default: '—' }} —
+        Title: {{ topic.title | default: 'Sin título' }}
+      </li>
+    {%- endfor -%}
+  </ul>
+  {%- if paginate.pages > 1 -%}
+    {%- render 'pagination', paginate: paginate -%}
+  {%- endif -%}
+{% endpaginate %} {% endcomment %}
+
+{% comment %}
+  Topics con 2 modos:
+  - Modo A (nativo): paginate ... by N  (N ≤ 50)  → tu código tal cual
+  - Modo B (manual): N > 50 (ej. 1000) → limit/offset + ?tpage
+{% endcomment %}
+
+{% assign per_page_request = 8 %}  {% comment %}{# ← pide 1000 aquí (puedes cambiarlo a 5, 15, 50, etc.) #}{% endcomment %}
+{% assign all_topics = shop.metaobjects.topic.values %}
+{% assign total_items = all_topics.size | default: 0 %}
+
+{%- if per_page_request <= 50 -%}
+  {% comment %}{# ---------------- MODO A: TU CÓDIGO (≤50) ---------------- #}{% endcomment %}
+  {% paginate all_topics by 260 %}
+    <ul>
+      {%- for topic in all_topics -%}
+        <li>
+          Handle: {{ topic.handle | default: '—' }} —
+          Title: {{ topic.title | default: 'Sin título' }}
+        </li>
+      {%- endfor -%}
+    </ul>
+    {%- if paginate.pages > 1 -%}
+      {%- render 'pagination', paginate: paginate -%}
+    {%- endif -%}
+  {% endpaginate %}
+
+{%- else -%}
+  {% comment %}{# ---------------- MODO B: MANUAL (>50, ej. 1000) ---------------- #}{% endcomment %}
+  {%- assign per_page = per_page_request -%}
+  {%- assign req_page = request.params.tpage | default: 1 -%}
+  {%- assign current_page = req_page | plus: 0 -%}
+  {%- if current_page < 1 -%}{% assign current_page = 1 %}{%- endif -%}
+
+  {%- assign total_pages = total_items | times: 1.0 | divided_by: per_page | ceil -%}
+  {%- if total_pages < 1 -%}{% assign total_pages = 1 %}{%- endif -%}
+  {%- if current_page > total_pages -%}{% assign current_page = total_pages %}{%- endif -%}
+
+  {%- assign offset_num = current_page | minus: 1 | times: per_page -%}
+
+  <ul>
+    {%- for topic in all_topics limit: per_page offset: offset_num -%}
+      <li>
+        Handle: {{ topic.handle | default: '—' }} —
+        Title: {{ topic.title | default: 'Sin título' }}
+      </li>
+    {%- endfor -%}
+  </ul>
+
+  {%- if total_pages > 1 -%}
+    <style>
+      .xo-pagination { display:block; margin-top:16px }
+      .xo-pagination__list { display:flex; gap:8px; flex-wrap:wrap; list-style:none; padding:0; margin:0 }
+      .xo-pagination__item a, .xo-pagination__item span {
+        display:inline-block; padding:6px 10px; border:1px solid #ddd; border-radius:8px; text-decoration:none
+      }
+      .xo-pagination__item.is-active span { font-weight:700; border-color:#000 }
+      .xo-pagination__item.is-disabled span { opacity:.45 }
+    </style>
+
+    {%- comment -%} Conserva otros query params y usa ?tpage= (evita choque con ?page de Shopify) {%- endcomment -%}
+    {% capture existing_qs %}
+      {%- assign first = true -%}
+      {%- for kv in request.params -%}
+        {%- assign k = kv[0] -%}{%- assign v = kv[1] -%}
+        {%- unless k == 'tpage' or v == blank -%}
+          {%- unless first -%}&{%- endunless -%}{{ k }}={{ v | url_encode }}{%- assign first = false -%}
+        {%- endunless -%}
+      {%- endfor -%}
+    {% endcapture %}
+    {%- assign qs = existing_qs | strip -%}
+    {%- if qs != blank -%}
+      {%- assign base_url = request.path | append: '?' | append: qs -%}
+      {%- assign joiner = '&' -%}
+    {%- else -%}
+      {%- assign base_url = request.path -%}
+      {%- assign joiner = '?' -%}
+    {%- endif -%}
+
+    <nav class="xo-pagination" aria-label="Paginación">
+      <ul class="xo-pagination__list">
+        <li class="xo-pagination__item prev {% if current_page == 1 %}is-disabled{% endif %}">
+          {% if current_page > 1 %}
+            <a href="{{ base_url }}{{ joiner }}tpage={{ current_page | minus: 1 }}">« Anterior</a>
+          {% else %}
+            <span>« Anterior</span>
+          {% endif %}
+        </li>
+
+        {%- assign start_page = current_page | minus: 2 -%}
+        {%- if start_page < 1 -%}{% assign start_page = 1 %}{%- endif -%}
+        {%- assign end_page = current_page | plus: 2 -%}
+        {%- if end_page > total_pages -%}{% assign end_page = total_pages %}{%- endif -%}
+
+        {% for p in (start_page..end_page) %}
+          <li class="xo-pagination__item {% if p == current_page %}is-active{% endif %}">
+            {% if p == current_page %}
+              <span aria-current="page">{{ p }}</span>
+            {% else %}
+              <a href="{{ base_url }}{{ joiner }}tpage={{ p }}">{{ p }}</a>
+            {% endif %}
+          </li>
+        {% endfor %}
+
+        <li class="xo-pagination__item next {% if current_page == total_pages %}is-disabled{% endif %}">
+          {% if current_page < total_pages %}
+            <a href="{{ base_url }}{{ joiner }}tpage={{ current_page | plus: 1 }}">Siguiente »</a>
+          {% else %}
+            <span>Siguiente »</span>
+          {% endif %}
+        </li>
+      </ul>
+    </nav>
+  {%- endif -%}
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Topics Paginado",
+  "presets": [
+    {
+      "name": "Topics Paginado",
+      "category": "Blog"
+    }
+  ]
+}
+{% endschema %}

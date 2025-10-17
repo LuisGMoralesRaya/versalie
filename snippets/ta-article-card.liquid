@@ -1,0 +1,30 @@
+{%- comment -%} snippets/ta-article-card.liquid {%- endcomment -%}
+{%- assign art = art | default: nil -%}
+{%- if art -%}
+  <swiper-slide>
+    <article class="card-article">
+      <a class="card-article__media" href="{{ art.url }}">
+        {%- if art.image -%}
+          <img
+            src="{{ art.image | image_url: width: 800 }}"
+            alt="{{ art.image.alt | default: art.title | escape }}"
+            width="400" height="300" loading="lazy">
+        {%- else -%}
+          <div class="card-article__placeholder" aria-hidden="true"></div>
+        {%- endif -%}
+      </a>
+      <div class="card-article__content">
+        <h3 class="card-article__title"><a href="{{ art.url }}">{{ art.title }}</a></h3>
+        {%- if art.excerpt != blank -%}
+          <p class="card-article__excerpt">{{ art.excerpt | strip_html | truncate: 140 }}</p>
+        {%- endif -%}
+        <div class="card-article__meta">
+          <time datetime="{{ art.published_at | date: '%Y-%m-%d' }}">{{ art.published_at | date: format: 'date' }}</time>
+          {%- if art.tags and art.tags.size > 0 -%}
+            <span class="card-article__tags">{{ art.tags | join: ', ' }}</span>
+          {%- endif -%}
+        </div>
+      </div>
+    </article>
+  </swiper-slide>
+{%- endif -%}

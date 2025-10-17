@@ -1,0 +1,70 @@
+<section class="breadcrumb-learn" role="region" aria-label="Breadcrumb">
+  {% if request.path contains '/pages/topic/' %}
+    {% assign key = section.settings.field_key | default: 'title' %}
+
+    {%- comment -%}
+      Resolve current title from metaobject with fallbacks:
+      1) page.metaobject[key]
+      2) (if above has .value) use .value
+      3) page.title
+    {%- endcomment -%}
+    {% assign current_title = '' %}
+    {% if page.metaobject %}
+      {% assign mo_field = page.metaobject[key] %}
+      {% if mo_field %}
+        {% if mo_field.value %}
+          {% assign current_title = mo_field.value %}
+        {% else %}
+          {% assign current_title = mo_field %}
+        {% endif %}
+      {% endif %}
+    {% endif %}
+    {% if current_title == blank %}
+      {% assign current_title = page.title %}
+    {% endif %}
+
+    <nav class="breadcrumb-learn__nav" aria-label="Breadcrumb">
+      <ol class="breadcrumb-learn__list">
+        <li class="breadcrumb-learn__item">
+          <a href="/blogs/learn" class="breadcrumb-learn__link">Learn</a>
+        </li>
+        <li class="breadcrumb-learn__item breadcrumb-learn__item--current" aria-current="page">
+          {{ current_title }}
+        </li>
+      </ol>
+    </nav>
+  {% endif %}
+</section>
+
+<style>
+  .breadcrumb-learn { padding: 10px 0; font-size: 14px; }
+  .breadcrumb-learn__list { list-style: none; display: flex; gap: 8px; padding: 0; margin: 0; }
+  .breadcrumb-learn__item { font-weight: 500; text-transform: capitalize; }
+  .breadcrumb-learn__link { text-decoration: none; color: #007ace; }
+  .breadcrumb-learn__item--current { color: #333; }
+  .breadcrumb-learn__item:not(:last-child)::after { content: "›"; margin: 0 4px; color: #888; }
+</style>
+
+{% schema %}
+{
+  "name": "Breadcrumb Learn",
+  "tag": "section",
+  "class": "section-breadcrumb-learn",
+  "settings": [
+    {
+      "type": "text",
+      "id": "field_key",
+      "label": "Metaobject field key for title",
+      "default": "title",
+      "info": "If your Topic metaobject uses a different field (e.g. name, heading), set it here."
+    },
+    {
+      "type": "paragraph",
+      "content": "Renders only when URL contains /pages/topic/. Shows: Learn → Topic title."
+    }
+  ],
+  "presets": [
+    { "name": "Breadcrumb Learn" }
+  ]
+}
+{% endschema %}

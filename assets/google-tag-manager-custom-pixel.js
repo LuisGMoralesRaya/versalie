@@ -728,13 +728,13 @@ const eventHandlers = [
     },
   },
   {
-    event_name: "share",
+    event_name: "select_content",
     handler: (event) => {
       window.dataLayer = window.dataLayer || [];
       window.dataLayer.push({ event_data: null });
       window.dataLayer.push({
-        event: "share",
-        event_data: event?.customData || {},
+        event: "select_content",
+        event_data: event?.customData,
       });
     },
   },
@@ -915,8 +915,7 @@ const delaysInMillis = {
   visit_care_link: 200,
   care_vendor_exit: 200,
   return_to_care_click: 200,
-  find_care_click: 200,
-  share: 200
+  find_care_click: 200
 };
 
 

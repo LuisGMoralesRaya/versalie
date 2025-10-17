@@ -1,0 +1,232 @@
+{{ 'component-article-card.css' | asset_url | stylesheet_tag }}
+{{ 'section-main-blog.css' | asset_url | stylesheet_tag }}
+
+{%- assign BLOG_HANDLE = section.settings.blog_handle | default: 'learn' -%}
+{%- assign PER_PAGE = section.settings.per_page | default: 12 -%}
+{%- assign all_topics = shop.metaobjects.topic.values -%}
+
+{%- comment -%}
+Detectar handle de topic desde la URL: /pages/topic/<handle>
+{%- endcomment -%}
+{%- assign current_path = request.path | split:'?' | first | split:'#' | first -%}
+{%- assign url_parts = current_path | split:'/' -%}
+{%- assign current_topic_handle = url_parts | last | handleize -%}
+
+{%- comment -%}
+Resolver el metaobjeto topic por handle real (t.handle) o por title|handleize.
+{%- endcomment -%}
+{%- assign matched_topic = nil -%}
+{%- for t in all_topics -%}
+  {%- assign t_h  = t.handle | default: '' | handleize -%}
+  {%- assign t_th = t.title  | handleize -%}
+  {%- if t_h == current_topic_handle or t_th == current_topic_handle -%}
+    {%- assign matched_topic = t -%}
+    {%- break -%}
+  {%- endif -%}
+{%- endfor -%}
+
+{%- assign TARGET_GID = matched_topic.id | default: '' -%}
+{%- assign TARGET_HANDLE = matched_topic.handle | default: matched_topic.title | handleize -%}
+
+<section id="topic-pager-{{ section.id }}" class="page-width"
+  data-blog="{{ BLOG_HANDLE }}"
+  data-per-page="{{ PER_PAGE }}"
+  data-target-gid="{{ TARGET_GID }}"
+  data-target-handle="{{ TARGET_HANDLE }}"
+  data-debug="{{ section.settings.debug | default: false }}">
+  <header class="topic-articles__header" style="margin: 18px 0 12px;">
+    <h2 class="h2">{{ section.settings.heading | default: 'Related articles' }}</h2>
+    {%- if matched_topic -%}
+      <p class="topic-articles__sub" style="display:none;">Topic: <strong>{{ matched_topic.title }}</strong> · gid: <code>{{ matched_topic.id }}</code> · handle: <code>{{ TARGET_HANDLE }}</code></p>
+    {%- else -%}
+      <p class="topic-articles__sub" style="display:none;">No se encontró Topic para “{{ current_topic_handle }}”.</p>
+    {%- endif -%}
+  </header>
+
+  <div id="articles-{{ section.id }}" class="blog-articles"></div>
+  <nav class="pager js-pager" aria-label="Paginación" style="display:flex;gap:.5rem;justify-content:center;margin-top:24px;flex-wrap:wrap"></nav>
+
+  
+</section>
+
+<script>
+(() => {
+  const root = document.getElementById('topic-pager-{{ section.id }}');
+  if (!root) return;
+
+  const BLOG = root.dataset.blog;
+  console.log(BLOG)
+  const PER_PAGE = parseInt(root.dataset.perPage || '12', 10);
+  const TARGET_GID = (root.dataset.targetGid || '').trim();
+  const TARGET_HANDLE = (root.dataset.targetHandle || '').trim();
+  const DEBUG = String(root.dataset.debug) === 'true';
+
+  const out = document.getElementById('articles-{{ section.id }}');
+  const pager = root.querySelector('.js-pager');
+  const dbg = document.getElementById('dbg-{{ section.id }}');
+  const log = (...a) => { if (DEBUG && dbg) dbg.textContent += a.join(' ') + '\n'; };
+
+  // Lee ?page= actual (para paginación cliente)
+  const params = new URLSearchParams(location.search);
+  let current = parseInt(params.get('page') || '1', 10);
+  if (isNaN(current) || current < 1) current = 1;
+
+  const matched = [];
+
+  function articleMatches(node){
+    // Si no hay target, no matchea nada
+    if (!TARGET_GID && !TARGET_HANDLE) return false;
+    try {
+      const handles = JSON.parse(node.getAttribute('data-primary-topic-handles') || '[]');
+      const gids    = JSON.parse(node.getAttribute('data-primary-topic-gids') || '[]');
+      const byHandle = TARGET_HANDLE && handles.includes(TARGET_HANDLE);
+      const byGid    = TARGET_GID && gids.includes(TARGET_GID);
+      return Boolean(byHandle || byGid);
+    } catch(e){
+      log('parse error:', e.message);
+      return false;
+    }
+  }
+
+  async function fetchPage(page){
+    const url = `/blogs/${encodeURIComponent(BLOG)}?view=topic-feed&page=${page}`;
+    const res = await fetch(url, { credentials: 'same-origin' });
+    if (!res.ok) throw new Error('Feed fetch failed ' + res.status + ' ' + url);
+    const html = await res.text();
+    const doc = new DOMParser().parseFromString(html, 'text/html');
+    const feed = doc.querySelector('.x-feed');
+    if (!feed) {
+      log('No .x-feed on page', page);
+      return { items: [], pages: page, page };
+    }
+    const pages = parseInt(feed.getAttribute('data-pages') || '1', 10);
+    const items = Array.from(feed.querySelectorAll('.js-article'));
+    log(`Fetched page ${page}/${pages} · items: ${items.length}`);
+    return { items, pages, page };
+  }
+
+  async function loadAll(){
+    // 1) Primera página para saber cuántas hay
+    const first = await fetchPage(1);
+    const totalPages = Math.max(1, first.pages || 1);
+    first.items.forEach(n => { if (articleMatches(n)) matched.push(n); });
+
+    // 2) Resto de páginas
+    for (let p = 2; p <= totalPages; p++){
+      const resp = await fetchPage(p);
+      resp.items.forEach(n => { if (articleMatches(n)) matched.push(n); });
+    }
+
+    log('Total matched:', matched.length, 'TARGET_HANDLE:', TARGET_HANDLE, 'TARGET_GID:', TARGET_GID);
+    const total = matched.length;
+    const totalPagesClient = Math.max(1, Math.ceil(total / PER_PAGE));
+    if (current > totalPagesClient) current = totalPagesClient;
+    renderPage(current);
+  }
+
+  function nodeToFragment(node){
+    const frag = document.createElement('div');
+    frag.className = 'x-item';
+    frag.appendChild(node.cloneNode(true));
+    return frag;
+  }
+
+  function renderPage(page){
+    out.innerHTML = '';
+    const total = matched.length;
+    const totalPagesClient = Math.max(1, Math.ceil(total / PER_PAGE));
+    if (page < 1) page = 1;
+    if (page > totalPagesClient) page = totalPagesClient;
+
+    const start = (page - 1) * PER_PAGE;
+    const end = Math.min(start + PER_PAGE, total);
+
+    for (let i = start; i < end; i++){
+      out.appendChild(nodeToFragment(matched[i]));
+    }
+    renderPager(page, totalPagesClient);
+
+    // Actualiza solo ?page=
+    const url = new URL(location.href);
+    url.searchParams.set('page', String(page));
+    history.replaceState({}, '', url);
+
+    // Scroll al inicio de la sección (ajusta si hay header sticky)
+    const OFFSET = 0;
+    const top = root.getBoundingClientRect().top + window.pageYOffset - OFFSET;
+    window.scrollTo({ top, behavior: 'smooth' });
+  }
+
+  function makeLink(label, page, disabled=false, current=false){
+    const el = current ? document.createElement('span') : document.createElement('a');
+    el.textContent = label;
+    el.className = current ? 'is-current' : (disabled ? 'is-disabled' : '');
+    if (!current) {
+      if (disabled) {
+        el.href = 'javascript:void(0)';
+        el.setAttribute('aria-disabled','true');
+      } else {
+        el.href = '#';
+        el.addEventListener('click', (e)=>{ e.preventDefault(); renderPage(page); });
+      }
+    }
+    el.style.display = 'inline-flex';
+    el.style.alignItems = 'center';
+    el.style.justifyContent = 'center';
+    el.style.minWidth = '36px';
+    el.style.height = '36px';
+    el.style.padding = '0 .6rem';
+    el.style.border = '1px solid rgba(0,0,0,.1)';
+    el.style.borderRadius = '8px';
+    el.style.textDecoration = 'none';
+    el.style.fontSize = '.9rem';
+    el.style.background = '#fff';
+    return el;
+  }
+
+  function renderPager(page, pages){
+    pager.innerHTML = '';
+    if (pages <= 1) return;
+
+    pager.appendChild(makeLink('‹ Prev', page-1, page<=1));
+
+    const windowSize = 2;
+    const first = 1, last = pages;
+    let from = Math.max(first, page - windowSize);
+    let to   = Math.min(last,  page + windowSize);
+
+    if (from > first) {
+      pager.appendChild(makeLink('1', 1));
+      if (from > first + 1) pager.appendChild(Object.assign(document.createElement('span'),{textContent:'…'}));
+    }
+    for (let p = from; p <= to; p++){
+      pager.appendChild(makeLink(String(p), p, false, p===page));
+    }
+    if (to < last) {
+      if (to < last - 1) pager.appendChild(Object.assign(document.createElement('span'),{textContent:'…'}));
+      pager.appendChild(makeLink(String(last), last));
+    }
+
+    pager.appendChild(makeLink('Next ›', page+1, page>=pages));
+  }
+
+  loadAll().catch(err => {
+    out.innerHTML = '<p style="opacity:.7">No se pudieron cargar los artículos.</p>';
+    log('ERROR:', err.message);
+    console.error(err);
+  });
+})();
+</script>
+
+{% schema %}
+{
+  "name": "Topic (primary_topic)",
+  "settings": [
+    { "type": "text", "id": "blog_handle", "label": "Blog handle", "default": "news" },
+    { "type": "text", "id": "heading", "label": "Título", "default": "Related articles" },
+    { "type": "range", "id": "per_page", "label": "Artículos por página (cliente)", "min": 6, "max": 60, "step": 1, "default": 12 },
+    { "type": "checkbox", "id": "debug", "label": "Mostrar debug", "default": false }
+  ],
+  "presets": [{ "name": "Topic Pager (primary via feed)", "category": "Blog" }]
+}
+{% endschema %}

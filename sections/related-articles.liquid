@@ -107,7 +107,7 @@
   }
 {%- endstyle -%}
 
-<div class="color-{{ section.settings.color_scheme }} isolate gradient">
+<div class="color-scheme-2 isolate gradient aaaaa">
   <div
     class="featured-collection related-articles-section section-{{ section.id }}-padding{% if section.settings.full_width %} collection--full-width{% else %} page-width{% endif %}"
     id="collection-{{ section.id }}"
@@ -145,8 +145,7 @@
     </div>
   </div>
 </div>
-
-<script>
+{% comment %} <script>
   (function() {
     const accessToken = '9167bdd32a2d8cb086f3e76554cb5e7a'; // Replace with your Storefront API token
     const blogDatabaseId = '93123641579'; // Your blog database ID
@@ -275,7 +274,7 @@
       console.error('Error fetching articles:', error);
     });
   })();
-</script>
+</script> {% endcomment %}
 
 {% schema %}
 {

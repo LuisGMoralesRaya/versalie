@@ -1,0 +1,50 @@
+{%- comment -%}
+  templates/blog.subtopic-feed.liquid
+  Devuelve un HTML mínimo y paginado con:
+  - data-pages / data-page / data-total
+  - Cada artículo envuelto en .js-article con data-subtopics (handles y gids) para filtrar en cliente.
+{%- endcomment -%}
+
+{%- paginate blog.articles by 50 -%}
+<div class="x-feed"
+     data-pages="{{ paginate.pages }}"
+     data-page="{{ paginate.current_page }}"
+     data-total="{{ paginate.items }}">
+  {%- for article in blog.articles -%}
+    {%- assign subs = article.metafields.custom.subtopics.value -%}
+    {%- assign sub_handles = '' -%}
+    {%- assign sub_gids = '' -%}
+
+    {%- if subs != blank -%}
+      {%- assign h_list = '' -%}
+      {%- assign g_list = '' -%}
+      {%- for s in subs -%}
+        {%- assign h = s.handle | default: s.title | handleize -%}
+        {%- assign g = s.id -%}
+        {%- assign h_list = h_list | append: (h | json) | append: ',' -%}
+        {%- assign g_list = g_list | append: (g | json) | append: ',' -%}
+      {%- endfor -%}
+      {%- if h_list != '' -%}
+        {%- assign sub_handles = '[' | append: h_list | slice: 0, h_list.size | append: ']' -%}
+      {%- endif -%}
+      {%- if g_list != '' -%}
+        {%- assign sub_gids = '[' | append: g_list | slice: 0, g_list.size | append: ']' -%}
+      {%- endif -%}
+    {%- endif -%}
+
+    <article class="js-article"
+             data-subtopics-handles='{{ sub_handles | default: "[]" }}'
+             data-subtopics-gids='{{ sub_gids | default: "[]" }}'>
+      {%- render 'article-card',
+        article: article,
+        media_height: 'medium',
+        media_aspect_ratio: article.image.aspect_ratio | default: 1.777,
+        show_image: true,
+        show_date: true,
+        show_author: false,
+        show_excerpt: true
+      -%}
+    </article>
+  {%- endfor -%}
+</div>
+{%- endpaginate -%}
