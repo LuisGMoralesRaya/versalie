@@ -1,1 +1,102 @@
-{"name":"t:sections.header.name","type":"header","sections":{"announcement-bar":{"type":"announcement-bar","blocks":{"announcement_RMGb4e":{"type":"announcement","disabled":true,"settings":{"text":"<p>Labor Day Sale! 20% Sitewide. <\/p>","link":"shopify:\/\/collections\/shop","link_title":"<p>SHOP NOW<\/p>"}},"announcement-bar-0":{"type":"announcement","settings":{"text":"<p>Enjoy free shipping on orders over $65<\/p>","link":"shopify:\/\/collections\/shop","link_title":"<p>SHOP NOW<\/p>"}},"announcement_NeeXcE":{"type":"announcement","settings":{"text":"<p>Save 15% on your first order!<\/p>","link":"#footer","link_title":"<p>SIGN UP<\/p>"}}},"block_order":["announcement_RMGb4e","announcement-bar-0","announcement_NeeXcE"],"settings":{"color_scheme":"#70244f","text_color":"#ffffff","show_line_separator":false,"show_social":false,"auto_rotate":true,"change_slides_speed":4,"enable_country_selector":false,"enable_language_selector":false}},"header":{"type":"header","blocks":{"megamenu_3eLtJf":{"type":"megamenu","settings":{"parent":"SHOP","title":"Shop All Products","url":"shopify:\/\/collections\/shop","heading":"BY SYMPTOM","menu":"shop"}}},"block_order":["megamenu_3eLtJf"],"settings":{"logo_position":"middle-center","menu":"main-menu","menu_type_desktop":"dropdown","sticky_header_type":"always","show_line_separator":true,"mobile_menu":"mobile-tabbed-nav","title":"Care","image":"shopify:\/\/shop_images\/250417-Care-Mobile-Menu.jpg","description":"Find a menopause provider who gets it.","button_label":"BROWSE CARE OPTIONS","button_link":"shopify:\/\/pages\/find-care","color_scheme":"scheme-1","menu_color_scheme":"scheme-1","enable_country_selector":false,"enable_language_selector":false,"mobile_logo_position":"center","margin_bottom":0,"padding_top":11,"padding_bottom":11}}},"order":["announcement-bar","header"]}
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "name": "t:sections.header.name",
+  "type": "header",
+  "sections": {
+    "announcement-bar": {
+      "type": "announcement-bar",
+      "blocks": {
+        "announcement_RMGb4e": {
+          "type": "announcement",
+          "settings": {
+            "text": "<p>Labor Day Sale! 20% Sitewide. </p>",
+            "link": "shopify://collections/shop",
+            "link_title": "<p>SHOP NOW</p>"
+          }
+        },
+        "announcement-bar-0": {
+          "type": "announcement",
+          "settings": {
+            "text": "<p>Enjoy free shipping on orders over $65</p>",
+            "link": "shopify://collections/shop",
+            "link_title": "<p>SHOP NOW</p>"
+          }
+        },
+        "announcement_NeeXcE": {
+          "type": "announcement",
+          "settings": {
+            "text": "<p>Save 15% on your first order!</p>",
+            "link": "#footer",
+            "link_title": "<p>SIGN UP</p>"
+          }
+        }
+      },
+      "block_order": [
+        "announcement_RMGb4e",
+        "announcement-bar-0",
+        "announcement_NeeXcE"
+      ],
+      "settings": {
+        "color_scheme": "#70244f",
+        "text_color": "#ffffff",
+        "show_line_separator": false,
+        "show_social": false,
+        "auto_rotate": true,
+        "change_slides_speed": 4,
+        "enable_country_selector": false,
+        "enable_language_selector": false
+      }
+    },
+    "header": {
+      "type": "header",
+      "blocks": {
+        "megamenu_3eLtJf": {
+          "type": "megamenu",
+          "settings": {
+            "parent": "SHOP",
+            "title": "Shop All Products",
+            "url": "shopify://collections/shop",
+            "heading": "BY SYMPTOM",
+            "menu": "shop"
+          }
+        }
+      },
+      "block_order": [
+        "megamenu_3eLtJf"
+      ],
+      "settings": {
+        "logo_position": "middle-center",
+        "menu": "main-menu",
+        "menu_type_desktop": "dropdown",
+        "sticky_header_type": "always",
+        "show_line_separator": true,
+        "mobile_menu": "mobile-tabbed-nav",
+        "title": "Care",
+        "image": "shopify://shop_images/250417-Care-Mobile-Menu.jpg",
+        "description": "Find a menopause provider who gets it.",
+        "button_label": "BROWSE CARE OPTIONS",
+        "button_link": "shopify://pages/find-care",
+        "color_scheme": "scheme-1",
+        "menu_color_scheme": "scheme-1",
+        "enable_country_selector": false,
+        "enable_language_selector": false,
+        "mobile_logo_position": "center",
+        "margin_bottom": 0,
+        "padding_top": 11,
+        "padding_bottom": 11
+      }
+    }
+  },
+  "order": [
+    "announcement-bar",
+    "header"
+  ]
+}

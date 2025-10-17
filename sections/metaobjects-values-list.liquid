@@ -1,0 +1,164 @@
+{% comment %}
+  Section: Blog Articles by Subtopic (custom.subtopics)
+  Caso de uso:
+  - Tipo de metaobject: Subtopic (handle de tipo: "subtopic")
+  - Entry objetivo: "Relatioships & Social Support" (handle: "relatioships-social-support")
+  - En cada artículo: metafield custom.subtopics (list de reference<subtopic>) que incluye esa entry
+  Resultado:
+  - Lista de artículos filtrados y paginados (máx. 50 por página)
+{% endcomment %}
+
+{%- liquid
+  assign blog_setting = section.settings.blog
+  assign per_page = section.settings.per_page | default: 12
+  assign per_page = per_page | at_most: 50
+
+  assign subtopic_type_handle = 'subtopic'
+  assign subtopic_entry_handle = section.settings.subtopic_entry_handle | default: 'relatioships-social-support' | strip
+
+  assign sel_blog = nil
+  if blog_setting != blank
+    assign sel_blog = blogs[blog_setting]
+  endif
+-%}
+
+{%- if sel_blog == nil -%}
+  <div class="prose"><p><strong>Configura el Blog en la sección.</strong></p></div>
+{%- elsif shop.metaobjects[subtopic_type_handle] == blank -%}
+  <div class="prose"><p><strong>Tipo de metaobject no encontrado:</strong> <code>{{ subtopic_type_handle }}</code></p></div>
+{%- else -%}
+  {%- assign target_subtopic = shop.metaobjects[subtopic_type_handle].values | where: 'handle', subtopic_entry_handle | first -%}
+  {%- if target_subtopic == blank -%}
+    <div class="prose"><p><strong>No se encontró la entry</strong> <code>{{ subtopic_entry_handle }}</code> en el tipo <code>{{ subtopic_type_handle }}</code>.</p></div>
+  {%- else -%}
+
+    {%- assign filtered = '' | split: ',' -%}
+    {%- for art in sel_blog.articles -%}
+      {%- assign mf = art.metafields.custom.subtopics -%}
+      {%- assign match = false -%}
+
+      {%- if mf != blank -%}
+        {%- assign mf_val = mf.value | default: mf -%}
+
+        {%- comment -%} referencia única {%- endcomment -%}
+        {%- if mf_val.id -%}
+          {%- if mf_val.handle == subtopic_entry_handle -%}
+            {%- assign match = true -%}
+          {%- endif -%}
+          {%- if match == false and mf_val.id == target_subtopic.id -%}
+            {%- assign match = true -%}
+          {%- endif -%}
+
+        {%- else -%}
+          {%- comment -%} lista de referencias {%- endcomment -%}
+          {%- for ref in mf_val -%}
+            {%- if ref.handle == subtopic_entry_handle -%}
+              {%- assign match = true -%}{%- break -%}
+            {%- endif -%}
+            {%- if match == false and ref.id == target_subtopic.id -%}
+              {%- assign match = true -%}{%- break -%}
+            {%- endif -%}
+          {%- endfor -%}
+        {%- endif -%}
+      {%- endif -%}
+
+      {%- if match -%}
+        {%- assign filtered = filtered | push: art -%}
+      {%- endif -%}
+    {%- endfor -%}
+
+    {%- if filtered.size == 0 -%}
+      <div class="prose">
+        <p>No hay artículos en <strong>{{ sel_blog.title }}</strong> que referencien
+          <code>{{ subtopic_entry_handle }}</code>.</p>
+      </div>
+    {%- else -%}
+      {%- paginate filtered by per_page -%}
+        <div class="articles-grid">
+          {%- for article in paginate.items -%}
+            <article class="article-card">
+              <h3 class="article-card__title">
+                <a href="{{ article.url }}">{{ article.title }}</a>
+              </h3>
+              {%- if article.image -%}
+                <a href="{{ article.url }}" class="article-card__image">
+                  <img
+                    src="{{ article.image | image_url: width: 800 }}"
+                    alt="{{ article.title | escape }}"
+                    loading="lazy">
+                </a>
+              {%- endif -%}
+              <p class="article-card__excerpt">{{ article.excerpt | strip_html | truncate: 140 }}</p>
+              <a class="article-card__readmore" href="{{ article.url }}">Read more →</a>
+            </article>
+          {%- endfor -%}
+        </div>
+
+        {%- if paginate.pages > 1 -%}
+          <nav class="pagination" role="navigation" aria-label="Pagination">
+            <ul class="pagination__list">
+              {%- if paginate.previous -%}
+                <li class="pagination__item"><a href="{{ paginate.previous.url }}" rel="prev">← Prev</a></li>
+              {%- endif -%}
+              {%- for part in paginate.parts -%}
+                <li class="pagination__item">
+                  {%- if part.is_link -%}
+                    <a href="{{ part.url }}">{{ part.title }}</a>
+                  {%- else -%}
+                    <span aria-current="page">{{ part.title }}</span>
+                  {%- endif -%}
+                </li>
+              {%- endfor -%}
+              {%- if paginate.next -%}
+                <li class="pagination__item"><a href="{{ paginate.next.url }}" rel="next">Next →</a></li>
+              {%- endif -%}
+            </ul>
+          </nav>
+        {%- endif -%}
+      {%- endpaginate -%}
+    {%- endif -%}
+  {%- endif -%}
+{%- endif -%}
+
+<style>
+  .articles-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px,1fr));
+    gap: 20px;
+  }
+  .article-card { border: 1px solid rgba(0,0,0,.08); border-radius: 12px; padding: 16px; background: #fff; }
+  .article-card__title { margin: 0 0 8px; font-size: 18px; line-height: 1.2; }
+  .article-card__image img { width: 100%; height: auto; border-radius: 8px; display: block; }
+  .article-card__excerpt { margin: 8px 0 12px; color: #444; }
+  .article-card__readmore { font-weight: 600; text-decoration: none; }
+  .pagination { margin-top: 24px; text-align: center; }
+  .pagination__list { list-style: none; padding: 0; margin: 0; display: inline-flex; gap: 8px; }
+</style>
+
+{% schema %}
+{
+  "name": "Articles by Subtopic",
+  "settings": [
+    { "type": "blog", "id": "blog", "label": "Blog" },
+    {
+      "type": "text",
+      "id": "subtopic_entry_handle",
+      "label": "Handle del Subtopic",
+      "default": "relatioships-social-support",
+      "info": "Handle exacto de la entry de Subtopic a filtrar (tal como figura en el admin)."
+    },
+    {
+      "type": "range",
+      "id": "per_page",
+      "label": "Artículos por página",
+      "min": 1,
+      "max": 50,
+      "step": 1,
+      "default": 12
+    }
+  ],
+  "presets": [
+    { "name": "Articles by Subtopic (custom.subtopics)" }
+  ]
+}
+{% endschema %}

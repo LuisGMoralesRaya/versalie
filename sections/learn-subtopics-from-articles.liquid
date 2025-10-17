@@ -1,0 +1,256 @@
+{{ 'section-multicolumn.css' | asset_url | stylesheet_tag }}
+{{ 'component-slider.css'   | asset_url | stylesheet_tag }}
+
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+  @media screen and (max-width: 749px) {
+    .multicolumn .slider { overflow: scroll; padding-bottom: 20px; scrollbar-width: auto; }
+  }
+  .multicolumn-card__image { object-fit: cover; }
+  .current_topic .multicolumn-card { outline: 2px solid currentColor; }
+{%- endstyle -%}
+
+{%- liquid
+  assign blog_handle  = section.settings.blog_handle    | default: 'learn'
+  assign learn_blog   = blogs[blog_handle]
+
+  # === Namespace y keys configurables ===
+  assign mf_ns_raw    = section.settings.metafield_namespace | default: 'taxonomy'
+  assign mf_key_sub   = section.settings.metafield_key_subtopics | default: 'subtopics'
+
+  # Si el usuario puso "custom.subtopics" como namespace, lo sanitizamos:
+  if mf_ns_raw contains '.'
+    assign parts = mf_ns_raw | split: '.'
+    assign mf_ns = parts | first
+    # Si no se configuró explícitamente el key, toma la 2a parte como key
+    if section.settings.metafield_key_subtopics == blank and parts.size > 1
+      assign mf_key_sub = parts[1]
+    endif
+  else
+    assign mf_ns = mf_ns_raw
+  endif
+
+  assign topic_filter = section.settings.topic_handle | default: ''
+  assign limit_items  = section.settings.limit | plus: 0
+
+  assign show_mobile_slider = false
+  if section.settings.swipe_on_mobile
+    assign show_mobile_slider = true
+  endif
+
+  # Detectar subtopic actual por URL bonita /blogs/learn/{subtopic} o ?subtopic=
+  assign q_subtopic  = request.params.subtopic | default: ''
+  assign path_parts  = request.path | split: '/'
+  assign last_segment = path_parts | last
+  if q_subtopic == '' and path_parts.size >= 3 and path_parts[1] == 'blogs' and path_parts[2] == blog_handle and last_segment != blog_handle and last_segment != 'tagged'
+    assign q_subtopic = last_segment
+  endif
+
+  # Recolectar handles únicos desde los artículos del blog
+  assign found_handles_pipe = '|' 
+  if learn_blog
+    for article in learn_blog.articles
+      assign a_subtopics = article.metafields[mf_ns][mf_key_sub]
+      if a_subtopics and a_subtopics.size > 0
+        for st in a_subtopics
+          assign h = st.handle | append: ''   
+          assign needle = '|' | append: h | append: '|' 
+          unless found_handles_pipe contains needle
+            assign found_handles_pipe = found_handles_pipe | append: h | append: '|'
+          endunless
+        endfor
+      endif
+    endfor
+  endif
+
+  # Armar objetos metaobject subtopic desde los handles recolectados
+  assign handles = found_handles_pipe | split: '|' 
+  assign subtopics_final = '' | split: ','
+
+  for h in handles
+    if h == '' or h == nil
+      continue
+    endif
+    assign s = shop.metaobjects['subtopic'].values | where: 'handle', h | first
+    if s
+      if topic_filter != ''
+        if s.parent_topic and s.parent_topic.handle == topic_filter
+          assign subtopics_final = subtopics_final | push: s
+        endif
+      else
+        assign subtopics_final = subtopics_final | push: s
+      endif
+    endif
+  endfor
+
+  if limit_items > 0
+    assign subtopics_final = subtopics_final | slice: 0, limit_items
+  endif
+-%}
+
+<div class="multicolumn color-{{ section.settings.color_scheme }} gradient{% unless section.settings.background_style == 'none' and settings.text_boxes_border_thickness > 0 or settings.text_boxes_shadow_opacity > 0 %} background-{{ section.settings.background_style }}{% endunless %}{% if section.settings.title == blank %} no-heading{% endif %}">
+  <div class="page-width section-{{ section.id }}-padding isolate{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}" {% if settings.animations_reveal_on_scroll %}data-cascade{% endif %}>
+
+    <div class="rich-text__wrapper rich-text__wrapper--left">
+      <div class="rich-text__blocks left">
+        <div class="rich-text__text rte"><p><strong>{{ section.settings.subtitle }}</strong></p></div>
+        <h2 class="rich-text__heading rte inline-richtext ">{{ section.settings.title }}</h2>
+        <div class="rich-text__text rte"><p>{{ section.settings.content_description }}</p></div>
+      </div>
+    </div>
+
+    <slider-component class="slider-mobile-gutter">
+      <ul
+        class="multicolumn-list contains-content-container grid grid--{{ section.settings.columns_mobile }}-col-tablet-down grid--{{ section.settings.columns_desktop }}-col-desktop{% if show_mobile_slider %} slider slider--tablet grid--peek{% endif %}"
+        id="Slider-{{ section.id }}"
+        role="list"
+      >
+        {%- for s in subtopics_final -%}
+          {%- assign card_link = '/blogs/' | append: blog_handle | append: '/' | append: s.handle -%}
+          {%- assign img = s.image | default: s.hero_image -%}
+          {%- assign is_current = false -%}
+          {%- if q_subtopic != '' and s.handle == q_subtopic -%}{%- assign is_current = true -%}{%- endif -%}
+
+          <li
+            id="Slide-{{ section.id }}-{{ forloop.index }}"
+            class="{% if is_current %}current_topic {% endif %}multicolumn-list__item grid__item{% if section.settings.swipe_on_mobile %} slider__slide{% endif %}{% if section.settings.column_alignment == 'center' %} center{% endif %}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
+            {% if settings.animations_reveal_on_scroll %}data-cascade style="--animation-order: {{ forloop.index }};"{% endif %}
+          >
+            <a href="{{ card_link }}" class="multicolumn-card content-container" style="background: {{ section.settings.card_color }}; text-decoration: none;">
+              {%- if img != blank -%}
+                <div class="multicolumn-card__image-wrapper multicolumn-card__image-wrapper--{{ section.settings.image_width }}-width multicolumn-card-spacing">
+                  <div class="media media--transparent media--{{ section.settings.image_ratio }}">
+                    {{
+                      img
+                      | image_url: width: 3200
+                      | image_tag:
+                        widths: '300, 400, 500, 750, 1000, 1500, 2000, 2500, 3200',
+                        sizes: '(min-width: 1200px) 380px, 70vw',
+                        class: 'multicolumn-card__image',
+                        alt: s.title
+                    }}
+                  </div>
+                </div>
+              {%- endif -%}
+
+              <div style="background: {{ section.settings.border }}; height: 1.25rem; width: 100%; display: block;" class="multicolumn-border"></div>
+
+              <div class="multicolumn-card__info">
+                <h3 class="inline-richtext">{{ s.title }}</h3>
+                {%- if s.parent_topic and s.parent_topic.title != blank -%}
+                  <div class="rte"><p>{{ s.parent_topic.title }}</p></div>
+                {%- endif -%}
+                {%- if section.settings.cta_label != blank -%}
+                  <span class="link multicolumn_link">{{ section.settings.cta_label | escape }}</span>
+                {%- endif -%}
+              </div>
+            </a>
+          </li>
+        {%- endfor -%}
+      </ul>
+
+      {%- if show_mobile_slider -%}
+        <div class="slider-buttons large-up-hide">
+          <button type="button" class="slider-button slider-button--prev"  name="previous" aria-label="{{ 'general.slider.previous_slide' | t }}">{% render 'icon-caret' %}</button>
+          <div class="slider-counter caption">
+            <span class="slider-counter--current">1</span>
+            <span aria-hidden="true"> / </span>
+            <span class="visually-hidden">{{ 'general.slider.of' | t }}</span>
+            <span class="slider-counter--total">{{ subtopics_final.size }}</span>
+          </div>
+          <button type="button" class="slider-button slider-button--next"  name="next" aria-label="{{ 'general.slider.next_slide' | t }}">{% render 'icon-caret' %}</button>
+        </div>
+      {%- endif -%}
+    </slider-component>
+
+    <div class="center{% if show_mobile_slider %} small-hide medium-hide{% endif %}">
+      {%- if section.settings.button_label != blank -%}
+        <a class="button button--primary" href="{{ section.settings.button_link | default: '/blogs/' | append: blog_handle }}">{{ section.settings.button_label | escape }}</a>
+      {%- endif -%}
+    </div>
+  </div>
+</div>
+{% assign topics = shop.metaobjects['primary_topic'].values %}
+<ul>
+  {% for s in topics %}
+    {% assign slug = s.handle | default: s.title | handleize %}
+    <li>
+      <a href="/blogs/learn/{{ slug }}">{{ s.title }}</a>
+      <small style="opacity:.6">[slug: {{ slug }}]</small>
+    </li>
+  {% endfor %}
+</ul>
+{% assign subs = shop.metaobjects['subtopic'].values %}
+<ul>
+  {% for s in subs %}
+    {{ s | json }}
+    {% assign slug = s.handle | default: s.title | handleize %}
+    <li>
+      <a href="/pages/subtopic/{{ slug }}">{{ s.title }}</a>
+      <small style="opacity:.6">[slug: {{ slug }}]</small>
+    </li>
+  {% endfor %}
+</ul>
+
+
+<script>
+  const url = window.location.href;
+  const title = document.querySelector('.rich-text__heading');
+  if (url.includes('/blogs/{{ section.settings.blog_handle | default: "learn" }}/tagged')) {
+    if (title) title.innerText = 'Other Topics';
+  }
+</script>
+
+{% schema %}
+{
+  "name": "Subtopics from Articles",
+  "class": "section multicolumn-section",
+  "tag": "section",
+  "disabled_on": { "groups": ["header", "footer"] },
+  "settings": [
+    { "type": "text", "id": "subtitle", "default": "Explore by Symptom", "label": "Subtitle" },
+    { "type": "text", "id": "title", "default": "Browse Subtopics", "label": "Title" },
+    { "type": "text", "id": "content_description", "default": "Find content curated by symptom.", "label": "Section Description" },
+
+    { "type": "text", "id": "blog_handle", "label": "Blog handle", "default": "learn" },
+
+    { "type": "text", "id": "metafield_namespace", "label": "Metafield namespace (article)", "default": "taxonomy", "info": "Ej: taxonomy, custom_data, etc. Acepta 'custom.subtopics' y se sanitiza." },
+    { "type": "text", "id": "metafield_key_subtopics", "label": "Metafield key (subtopics)", "default": "subtopics" },
+
+    { "type": "text", "id": "topic_handle", "label": "Filter by parent Topic handle (optional)" },
+    { "type": "range", "id": "limit", "min": 0, "max": 60, "step": 1, "default": 12, "label": "Max subtopics (0 = all)" },
+
+    { "type": "select", "id": "image_width", "options": [{"value":"third","label":"1/3"},{"value":"half","label":"1/2"},{"value":"full","label":"Full"}], "default": "full", "label": "Image width" },
+    { "type": "select", "id": "image_ratio", "options": [{"value":"adapt","label":"Adapt"},{"value":"portrait","label":"Portrait"},{"value":"square","label":"Square"},{"value":"circle","label":"Circle"}], "default": "adapt", "label": "Image ratio" },
+
+    { "type": "text", "id": "cta_label", "label": "CTA label", "default": "See posts" },
+    { "type": "text", "id": "button_label", "default": "All articles", "label": "Bottom button label" },
+    { "type": "url",  "id": "button_link", "label": "Bottom button link" },
+
+    { "type": "color", "id": "border", "label": "Top stripe color", "default": "#eaeaea" },
+    { "type": "color", "id": "card_color", "label": "Card background", "default": "#ffffff" },
+    { "type": "select", "id": "column_alignment", "options": [{"value":"left","label":"Left"},{"value":"center","label":"Center"}], "default": "left", "label": "Card alignment" },
+    { "type": "range", "id": "columns_desktop", "min": 1, "max": 6, "step": 1, "default": 3, "label": "Columns (desktop)" },
+    { "type": "select", "id": "columns_mobile", "options": [{"value":"1","label":"1"},{"value":"2","label":"2"}], "default": "1", "label": "Columns (mobile)" },
+    { "type": "checkbox", "id": "swipe_on_mobile", "default": false, "label": "Swipe on mobile" },
+
+    { "type": "select", "id": "background_style", "options": [{"value":"none","label":"None"},{"value":"primary","label":"Primary"}], "default": "primary", "label": "Background style" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Colors", "default": "scheme-1" },
+
+    { "type": "header", "content": "Section padding" },
+    { "type": "range", "id": "padding_top", "min": 0, "max": 100, "step": 4, "unit": "px", "label": "Top padding", "default": 36 },
+    { "type": "range", "id": "padding_bottom", "min": 0, "max": 100, "step": 4, "unit": "px", "label": "Bottom padding", "default": 36 }
+  ],
+  "blocks": [],
+  "presets": [{ "name": "Subtopics from Articles" }]
+}
+{% endschema %}

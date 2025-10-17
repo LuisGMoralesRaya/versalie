@@ -14,14 +14,11 @@
     // console.log('Initial consents:', OnetrustActiveGroups);
     if (consents.includes('C2')) {
       console.log('C2 consent granted. Injecting Microsoft Clarity script.');
-      {% comment %}
-       # CLARITY REMOVED DUE TO PRIVACY CONCERNS #
       (function(c,l,a,r,i,t,y){
         c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
         t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;t.id="c3c825cc-2c0b-4fa5-b831-b1b539c31c5d"
         y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
       })(window, document, "clarity", "script", "kfpnttq7sn");
-      {% endcomment %}
     }
   }
 </script>

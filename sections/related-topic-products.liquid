@@ -1,0 +1,310 @@
+{{ 'component-card.css' | asset_url | stylesheet_tag }}
+{{ 'component-price.css' | asset_url | stylesheet_tag }}
+{{ 'component-slider.css' | asset_url | stylesheet_tag }}
+{{ 'template-collection.css' | asset_url | stylesheet_tag }}
+{{ 'carousel-card.css' | asset_url | stylesheet_tag }}
+
+{% if section.settings.image_shape == 'blob' %}
+  {{ 'mask-blobs.css' | asset_url | stylesheet_tag }}
+{%- endif -%}
+
+{%- unless section.settings.quick_add == 'none' -%}
+  {{ 'quick-add.css' | asset_url | stylesheet_tag }}
+  <script src="{{ 'product-form.js' | asset_url }}" defer="defer"></script>
+{%- endunless -%}
+
+{%- if section.settings.quick_add == 'standard' -%}
+  <script src="{{ 'quick-add.js' | asset_url }}" defer="defer"></script>
+{%- endif -%}
+
+{%- if section.settings.quick_add == 'bulk' -%}
+  <script src="{{ 'quick-add-bulk.js' | asset_url }}" defer="defer"></script>
+  <script src="{{ 'quick-order-list.js' | asset_url }}" defer="defer"></script>
+  <script src="{{ 'quantity-popover.js' | asset_url }}" defer="defer"></script>
+  <script src="{{ 'price-per-item.js' | asset_url }}" defer="defer"></script>
+{%- endif -%}
+
+<script src="{{ 'product-form.js' | asset_url }}" defer="defer"></script>
+
+{%- comment -%}
+Detectar handle del topic desde la URL (último segmento).
+Buscar metaobjeto topic cuyo handle (o title|handleize) coincida.
+Tomar su campo `related_products` (single o list) y renderizar productos.
+{%- endcomment -%}
+{%- assign all_topics = shop.metaobjects.topic.values -%}
+{%- assign current_path = request.path | split:'?' | first | split:'#' | first -%}
+{%- assign url_parts = current_path | split:'/' -%}
+{%- assign page_handle = url_parts | last | handleize -%}
+
+{%- assign matched_topic = nil -%}
+{%- for t in all_topics -%}
+  {%- assign t_handle = t.handle | default: '' | handleize -%}
+  {%- assign t_title_h = t.title | handleize -%}
+  {%- if t_handle == page_handle or t_title_h == page_handle -%}
+    {%- assign matched_topic = t -%}
+    {%- break -%}
+  {%- endif -%}
+{%- endfor -%}
+
+{%- assign __limit = section.settings.products_to_show | default: 4 -%}
+{%- assign __picked_ids_csv = '' -%}
+{%- assign __picked_count = 0 -%}
+
+{%- capture __products_markup -%}
+  {%- if matched_topic and matched_topic.related_products -%}
+    {%- assign rel_mf = matched_topic.related_products -%}
+    {%- assign rel_val = rel_mf.value -%}
+
+    {%- if rel_val != blank -%}
+      {%- comment -%} Caso: referencia única {%- endcomment -%}
+      {%- if rel_val.id != blank -%}
+        {%- assign p = rel_val -%}
+        {%- if p and p.id -%}
+          {%- assign __needle = p.id | append: ',' -%}
+          {%- unless __picked_ids_csv contains __needle -%}
+            <li class="grid__item slider__slide">
+              {% render 'ver-card-product',
+                card_product: p,
+                media_aspect_ratio: section.settings.image_ratio,
+                image_shape: section.settings.image_shape,
+                show_secondary_image: section.settings.show_secondary_image,
+                show_vendor: true,
+                show_rating: section.settings.show_rating,
+                section_id: section.id,
+                quick_add: section.settings.quick_add
+              %}
+            </li>
+            {%- assign __picked_ids_csv = __picked_ids_csv | append: __needle -%}
+            {%- assign __picked_count = __picked_count | plus: 1 -%}
+          {%- endunless -%}
+        {%- endif -%}
+
+      {%- else -%}
+        {%- comment -%} Caso: lista de referencias {%- endcomment -%}
+        {%- for p in rel_val -%}
+          {%- if __picked_count >= __limit -%}{% break %}{%- endif -%}
+          {%- if p and p.id -%}
+            {%- assign __needle = p.id | append: ',' -%}
+            {%- unless __picked_ids_csv contains __needle -%}
+              <li class="grid__item slider__slide">
+                {% render 'ver-card-product',
+                  card_product: p,
+                  media_aspect_ratio: section.settings.image_ratio,
+                  image_shape: section.settings.image_shape,
+                  show_secondary_image: section.settings.show_secondary_image,
+                  show_vendor: true,
+                  show_rating: section.settings.show_rating,
+                  section_id: section.id,
+                  quick_add: section.settings.quick_add
+                %}
+              </li>
+              {%- assign __picked_ids_csv = __picked_ids_csv | append: __needle -%}
+              {%- assign __picked_count = __picked_count | plus: 1 -%}
+            {%- endunless -%}
+          {%- endif -%}
+        {%- endfor -%}
+      {%- endif -%}
+    {%- endif -%}
+  {%- endif -%}
+{%- endcapture -%}
+
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+  @media screen and (max-width: 749px) {
+    .blog-collection .tabs { display: none; }
+    .blog-collection .eyebrow-text { padding-bottom: 0; margin-top: -10px; }
+    .blog-collection .rich-text__text.rte { display: none; }
+    .blog-collection .rich-text__heading { padding-bottom: 5px!important; margin-top: 5px!important; }
+    .section-{{ section.id }}-padding { padding-top: {{ section.settings.padding_top }}px; padding-bottom: {{ section.settings.padding_bottom }}px; }
+    .tabbed-collection_wrapper .rich-text__heading { line-height: 38.4px!important; }
+    .tabbed-collection_wrapper .rte p { font-size: 16px; }
+    .tabbed-collection_wrapper h2 { margin-bottom: 15px; }
+  }
+  .featured-collection .card__media img { background: white; }
+  .bulletin-text p { margin: 0; }
+
+  .collection-content { display: none; }
+  .collection-content.active { display: block; }
+{%- endstyle -%}
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const activeTab = document.querySelector('.active-collection-tab-{{section.id}}');
+    if (!activeTab) return;
+    const slider = activeTab.querySelector('.{{ section.id }}-slider');
+    if (!slider) return;
+    const leftButton = document.querySelector('.{{ section.id }}-left');
+    const rightButton = document.querySelector('.{{ section.id }}-right');
+    if (!leftButton || !rightButton) return;
+
+    const scrollAmount = 300;
+    function updateButtonStates() {
+      leftButton.classList.toggle('inactive', slider.scrollLeft === 0);
+      rightButton.classList.toggle('inactive', slider.scrollLeft + slider.clientWidth >= slider.scrollWidth);
+    }
+    updateButtonStates();
+    leftButton.addEventListener('click', function() { slider.scrollLeft -= scrollAmount; updateButtonStates(); });
+    rightButton.addEventListener('click', function() { slider.scrollLeft += scrollAmount; updateButtonStates(); });
+  });
+
+  document.addEventListener('DOMContentLoaded', function() {
+    const tabs = document.querySelectorAll('.collection-tab');
+    const collections = document.querySelectorAll('.tabbed-collection');
+    tabs.forEach((tab, index) => {
+      tab.addEventListener('click', function() {
+        tabs.forEach(t => t.classList.remove('active'));
+        collections.forEach(c => {
+          c.classList.remove('active');
+          c.classList.remove('active-collection-tab-{{section.id}}')
+        });
+        tab.classList.add('active');
+        collections[index].classList.add('active');
+        collections[index].classList.add('active-collection-tab-{{section.id}}');
+
+        const activeTab = document.querySelector('.active-collection-tab-{{section.id}}');
+        const slider = activeTab.querySelector('.{{ section.id }}-slider');
+        const leftButton = document.querySelector('.{{ section.id }}-left');
+        const rightButton = document.querySelector('.{{ section.id }}-right');
+        const scrollAmount = 300;
+        function updateButtonStates() {
+          leftButton.classList.toggle('inactive', slider.scrollLeft === 0);
+          rightButton.classList.toggle('inactive', slider.scrollLeft + slider.clientWidth >= slider.scrollWidth);
+        }
+        updateButtonStates();
+        leftButton.addEventListener('click', function() { slider.scrollLeft -= scrollAmount; updateButtonStates(); });
+        rightButton.addEventListener('click', function() { slider.scrollLeft += scrollAmount; updateButtonStates(); });
+      });
+    });
+  });
+</script>
+
+<div class="blog-collection color-{{ section.settings.color_scheme }} isolate gradient">
+  <div class="tabbed-collection_wrapper featured-collection section-{{ section.id }}-padding{% if section.settings.full_width %} collection--full-width{% else %} page-width{% endif %}" id="collection-{{ section.id }}" data-id="{{ section.id }}">
+    <div class="rich-text__wrapper rich-text__wrapper--left">
+      <div class="rich-text__blocks left">
+        <strong class="eyebrow-text">SHOP</strong>
+        <h2 class="rich-text__heading rte inline-richtext" style="line-height: 95%;">{{ section.settings.title }}</h2>
+        <div class="rich-text__text rte" style="margin-top: 15px;">
+          <p>{{ section.settings.content_description }}</p>
+          {%- if section.settings.debug and matched_topic -%}
+            <small style="opacity:.7">Topic: <b>{{ matched_topic.title }}</b> · handle: <code>{{ matched_topic.handle | default: matched_topic.title | handleize }}</code></small>
+          {%- endif -%}
+        </div>
+      </div>
+      <div class="button-wrapper button-desktop">
+        <a href="/shop" class="button button--secondary"> SHOP ALL PRODUCTS </a>
+      </div>
+    </div>
+
+    <!-- Único tab (contenido) -->
+    {% unless section.blocks.size > 0 %}
+      <div class="collection-content tabbed-collection active active-collection-tab-{{section.id}}">
+        <slider-component class="slider-mobile-gutter{% if section.settings.full_width %} slider-component-full-width{% endif %}">
+          <ul
+            class="tabbed-collection-slider {{ section.id }}-slider grid product-grid contains-card contains-card--product grid--{{ section.settings.columns_desktop }}-col-desktop grid--{{ section.settings.columns_mobile }}-col-tablet-down slider"
+            role="list"
+            aria-label="{{ 'general.slider.name' | t }}"
+          >
+
+            {%- if __picked_count > 0 -%}
+              {{ __products_markup }}
+            {%- else -%}
+              {%- comment -%} Fallback: collection definida en settings {%- endcomment -%}
+              {%- if section.settings.collection != blank -%}
+                {%- for product in section.settings.collection.products limit: section.settings.products_to_show -%}
+                  <li class="grid__item slider__slide">
+                    {% render 'ver-card-product',
+                      card_product: product,
+                      media_aspect_ratio: section.settings.image_ratio,
+                      image_shape: section.settings.image_shape,
+                      show_secondary_image: section.settings.show_secondary_image,
+                      show_vendor: true,
+                      show_rating: section.settings.show_rating,
+                      section_id: section.id,
+                      quick_add: section.settings.quick_add
+                    %}
+                  </li>
+                {%- endfor -%}
+              {%- else -%}
+                <li class="grid__item slider__slide"><p>No related products.</p></li>
+              {%- endif -%}
+            {%- endif -%}
+
+          </ul>
+        </slider-component>
+      </div>
+    {% else %}
+      {%- comment -%} Si tienes blocks con tabs, se respetan (colecciones manuales) {%- endcomment -%}
+      {%- for block in section.blocks -%}
+      <div class="collection-content tabbed-collection{% if forloop.first %} active active-collection-tab-{{section.id}}{% endif %}">
+        <slider-component class="slider-mobile-gutter{% if section.settings.full_width %} slider-component-full-width{% endif %}">
+          <ul
+            class="tabbed-collection-slider {{ section.id }}-slider grid product-grid contains-card contains-card--product grid--{{ section.settings.columns_desktop }}-col-desktop grid--{{ section.settings.columns_mobile }}-col-tablet-down slider"
+            role="list"
+            aria-label="{{ 'general.slider.name' | t }}"
+          >
+            {%- for product in block.settings.collection.products limit: section.settings.products_to_show -%}
+              <li class="grid__item slider__slide">
+                {% render 'ver-card-product',
+                  card_product: product,
+                  media_aspect_ratio: section.settings.image_ratio,
+                  image_shape: section.settings.image_shape,
+                  show_secondary_image: section.settings.show_secondary_image,
+                  show_vendor: true,
+                  show_rating: section.settings.show_rating,
+                  section_id: section.id,
+                  quick_add: section.settings.quick_add
+                %}
+              </li>
+            {%- endfor -%}
+          </ul>
+        </slider-component>
+      </div>
+      {%- endfor -%}
+    {% endunless %}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Topic Related Products",
+  "tag": "section",
+  "class": "section",
+  "blocks": [
+    {
+      "type": "collection_block",
+      "name": "Collection Tab",
+      "settings": [
+        { "type": "collection", "id": "collection", "label": "Select Collection" },
+        { "type": "text", "id": "tab_title", "label": "Tab Title" }
+      ]
+    }
+  ],
+  "settings": [
+    { "type": "text", "id": "title", "label": "Title", "default": "Recommended for this topic" },
+    { "type": "text", "id": "content_description", "label": "Content Description" },
+    { "type": "collection", "id": "collection", "label": "Related Products Fallback Collection" },
+    { "type": "range", "id": "products_to_show", "label": "Products to Show", "min": 2, "max": 20, "step": 1, "default": 4 },
+    { "type": "range", "id": "columns_desktop", "label": "Columns on Desktop", "min": 1, "max": 5, "step": 1, "default": 4 },
+    { "type": "range", "id": "columns_mobile", "label": "Columns on Mobile", "min": 1, "max": 3, "step": 1, "default": 2 },
+    { "type": "select", "id": "image_shape", "label": "Image Shape", "options": [{ "value": "square", "label": "Square" }, { "value": "circle", "label": "Circle" }, { "value": "blob", "label": "Blob" }], "default": "square" },
+    { "type": "checkbox", "id": "full_width", "label": "Full Width", "default": false },
+    { "type": "checkbox", "id": "show_view_all", "label": "Show View All Button", "default": true },
+    { "type": "color_scheme", "id": "color_scheme", "label": "t:sections.all.colors.label", "info": "t:sections.all.colors.has_cards_info", "default": "scheme-1" },
+    { "type": "checkbox", "id": "debug", "label": "Show debug line under title", "default": false },
+    { "type": "header", "content": "t:sections.all.padding.section_padding_heading" },
+    { "type": "range", "id": "padding_top", "min": 0, "max": 100, "step": 4, "unit": "px", "label": "t:sections.all.padding.padding_top", "default": 36 },
+    { "type": "range", "id": "padding_bottom", "min": 0, "max": 100, "step": 4, "unit": "px", "label": "t:sections.all.padding.padding_bottom", "default": 36 }
+  ],
+  "presets": [{ "name": "Topic Related Products" }]
+}
+{% endschema %}

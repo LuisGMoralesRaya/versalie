@@ -1,1 +1,207 @@
-{"wrapper":".special-offers","sections":{"universal_breadcrumb_C6nT6Q":{"type":"universal-breadcrumb","settings":{"parent":"\/","parent_title":"Home"}},"special_offers_banner_APKh3j":{"type":"special-offers-banner","blocks":{"eyebrow_jgCDQz":{"type":"eyebrow","settings":{"eyebrow":"Eyebrow (optional)"}},"heading_Dy64TF":{"type":"heading","settings":{"heading":"15% Off Your First Purchase","heading_size":"h2"}},"text_BQeday":{"type":"text","settings":{"text":"Sign up for email and receive 15% off your first order.","text_style":"body"}},"buttons_d3Hkt8":{"type":"buttons","settings":{"button_label_1":"Button label","button_link_1":"","button_style_secondary_1":false,"button_label_2":"","button_link_2":"","button_style_secondary_2":false}}},"block_order":["eyebrow_jgCDQz","heading_Dy64TF","text_BQeday","buttons_d3Hkt8"],"custom_css":["@media only screen and (max-width: 600px) {.banner__media-half:first-of-type {display: none; }}","@media only screen and (min-width: 601px) {.banner__media-half:nth-of-type(2n) {display: none; }}",".banner__media-half {width: 100%;}"],"settings":{"image":"shopify:\/\/shop_images\/vers_offers_dsktp_evergreen_2560x1000-C_1.jpg","image_2":"shopify:\/\/shop_images\/special-offer-test.jpg","image_overlay_opacity":0,"image_height":"small","desktop_content_position":"middle-left","show_text_box":false,"desktop_content_alignment":"left","color_scheme":"","image_behavior":"none","mobile_content_alignment":"center","stack_images_on_mobile":false,"show_text_below":true}},"special_offers_banner_cnaCFe":{"type":"special-offers-banner","blocks":{"eyebrow_iitXMQ":{"type":"eyebrow","settings":{"eyebrow":"Eyebrow (optional)"}},"heading_dNc8qV":{"type":"heading","settings":{"heading":"Free Shipping On Orders $65+","heading_size":"h2"}},"text_xAE6Ae":{"type":"text","settings":{"text":"Enjoy free shipping when you spend $65+","text_style":"body"}},"buttons_km9qBW":{"type":"buttons","settings":{"button_label_1":"Button label","button_link_1":"","button_style_secondary_1":false,"button_label_2":"","button_link_2":"","button_style_secondary_2":false}}},"block_order":["eyebrow_iitXMQ","heading_dNc8qV","text_xAE6Ae","buttons_km9qBW"],"custom_css":["@media only screen and (max-width: 600px) {.banner__media-half:first-of-type {display: none; }}","@media only screen and (min-width: 601px) {.banner__media-half:nth-of-type(2n) {display: none; }}",".banner__media-half {width: 100%;}"],"settings":{"image_2":"shopify:\/\/shop_images\/vers_offers_dsktp_15percentOff_2560x1000-B.jpg","image_overlay_opacity":0,"image_height":"small","desktop_content_position":"middle-right","show_text_box":false,"desktop_content_alignment":"right","color_scheme":"","image_behavior":"none","mobile_content_alignment":"center","stack_images_on_mobile":false,"show_text_below":true}},"special_offers_banner_6MW7JH":{"type":"special-offers-banner","blocks":{"eyebrow_DkifKE":{"type":"eyebrow","settings":{"eyebrow":"Eyebrow (optional)"}},"heading_Uzz8tr":{"type":"heading","settings":{"heading":"Image banner","heading_size":"h1"}},"text_J3zngN":{"type":"text","settings":{"text":"Give customers details about the banner image(s) or content on the template.","text_style":"body"}},"buttons_HhMVWp":{"type":"buttons","settings":{"button_label_1":"Button label","button_link_1":"","button_style_secondary_1":false,"button_label_2":"","button_link_2":"","button_style_secondary_2":false}}},"block_order":["eyebrow_DkifKE","heading_Uzz8tr","text_J3zngN","buttons_HhMVWp"],"custom_css":["@media only screen and (max-width: 600px) {.banner__media-half:first-of-type {display: none; }}","@media only screen and (min-width: 601px) {.banner__media-half:nth-of-type(2n) {display: none; }}",".banner__media-half {width: 100%;}"],"settings":{"image_overlay_opacity":0,"image_height":"medium","desktop_content_position":"middle-left","show_text_box":false,"desktop_content_alignment":"left","color_scheme":"","image_behavior":"none","mobile_content_alignment":"center","stack_images_on_mobile":false,"show_text_below":true}}},"order":["universal_breadcrumb_C6nT6Q","special_offers_banner_APKh3j","special_offers_banner_cnaCFe","special_offers_banner_6MW7JH"]}
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "wrapper": ".special-offers",
+  "sections": {
+    "universal_breadcrumb_C6nT6Q": {
+      "type": "universal-breadcrumb",
+      "settings": {
+        "parent": "/",
+        "parent_title": "Home"
+      }
+    },
+    "special_offers_banner_APKh3j": {
+      "type": "special-offers-banner",
+      "blocks": {
+        "eyebrow_jgCDQz": {
+          "type": "eyebrow",
+          "settings": {
+            "eyebrow": "Eyebrow (optional)"
+          }
+        },
+        "heading_Dy64TF": {
+          "type": "heading",
+          "settings": {
+            "heading": "15% Off Your First Purchase",
+            "heading_size": "h2"
+          }
+        },
+        "text_BQeday": {
+          "type": "text",
+          "settings": {
+            "text": "Sign up for email and receive 15% off your first order.",
+            "text_style": "body"
+          }
+        },
+        "buttons_d3Hkt8": {
+          "type": "buttons",
+          "settings": {
+            "button_label_1": "Button label",
+            "button_link_1": "",
+            "button_style_secondary_1": false,
+            "button_label_2": "",
+            "button_link_2": "",
+            "button_style_secondary_2": false
+          }
+        }
+      },
+      "block_order": [
+        "eyebrow_jgCDQz",
+        "heading_Dy64TF",
+        "text_BQeday",
+        "buttons_d3Hkt8"
+      ],
+      "custom_css": [
+        "@media only screen and (max-width: 600px) {.banner__media-half:first-of-type {display: none; }}",
+        "@media only screen and (min-width: 601px) {.banner__media-half:nth-of-type(2n) {display: none; }}",
+        ".banner__media-half {width: 100%;}"
+      ],
+      "settings": {
+        "image": "shopify://shop_images/vers_offers_dsktp_evergreen_2560x1000-C_1.jpg",
+        "image_2": "shopify://shop_images/special-offer-test.jpg",
+        "image_overlay_opacity": 0,
+        "image_height": "small",
+        "desktop_content_position": "middle-left",
+        "show_text_box": false,
+        "desktop_content_alignment": "left",
+        "color_scheme": "",
+        "image_behavior": "none",
+        "mobile_content_alignment": "center",
+        "stack_images_on_mobile": false,
+        "show_text_below": true
+      }
+    },
+    "special_offers_banner_cnaCFe": {
+      "type": "special-offers-banner",
+      "blocks": {
+        "eyebrow_iitXMQ": {
+          "type": "eyebrow",
+          "settings": {
+            "eyebrow": "Eyebrow (optional)"
+          }
+        },
+        "heading_dNc8qV": {
+          "type": "heading",
+          "settings": {
+            "heading": "Free Shipping On Orders $65+",
+            "heading_size": "h2"
+          }
+        },
+        "text_xAE6Ae": {
+          "type": "text",
+          "settings": {
+            "text": "Enjoy free shipping when you spend $65+",
+            "text_style": "body"
+          }
+        },
+        "buttons_km9qBW": {
+          "type": "buttons",
+          "settings": {
+            "button_label_1": "Button label",
+            "button_link_1": "",
+            "button_style_secondary_1": false,
+            "button_label_2": "",
+            "button_link_2": "",
+            "button_style_secondary_2": false
+          }
+        }
+      },
+      "block_order": [
+        "eyebrow_iitXMQ",
+        "heading_dNc8qV",
+        "text_xAE6Ae",
+        "buttons_km9qBW"
+      ],
+      "custom_css": [
+        "@media only screen and (max-width: 600px) {.banner__media-half:first-of-type {display: none; }}",
+        "@media only screen and (min-width: 601px) {.banner__media-half:nth-of-type(2n) {display: none; }}",
+        ".banner__media-half {width: 100%;}"
+      ],
+      "settings": {
+        "image_2": "shopify://shop_images/vers_offers_dsktp_15percentOff_2560x1000-B.jpg",
+        "image_overlay_opacity": 0,
+        "image_height": "small",
+        "desktop_content_position": "middle-right",
+        "show_text_box": false,
+        "desktop_content_alignment": "right",
+        "color_scheme": "",
+        "image_behavior": "none",
+        "mobile_content_alignment": "center",
+        "stack_images_on_mobile": false,
+        "show_text_below": true
+      }
+    },
+    "special_offers_banner_6MW7JH": {
+      "type": "special-offers-banner",
+      "blocks": {
+        "eyebrow_DkifKE": {
+          "type": "eyebrow",
+          "settings": {
+            "eyebrow": "Eyebrow (optional)"
+          }
+        },
+        "heading_Uzz8tr": {
+          "type": "heading",
+          "settings": {
+            "heading": "Image banner",
+            "heading_size": "h1"
+          }
+        },
+        "text_J3zngN": {
+          "type": "text",
+          "settings": {
+            "text": "Give customers details about the banner image(s) or content on the template.",
+            "text_style": "body"
+          }
+        },
+        "buttons_HhMVWp": {
+          "type": "buttons",
+          "settings": {
+            "button_label_1": "Button label",
+            "button_link_1": "",
+            "button_style_secondary_1": false,
+            "button_label_2": "",
+            "button_link_2": "",
+            "button_style_secondary_2": false
+          }
+        }
+      },
+      "block_order": [
+        "eyebrow_DkifKE",
+        "heading_Uzz8tr",
+        "text_J3zngN",
+        "buttons_HhMVWp"
+      ],
+      "custom_css": [
+        "@media only screen and (max-width: 600px) {.banner__media-half:first-of-type {display: none; }}",
+        "@media only screen and (min-width: 601px) {.banner__media-half:nth-of-type(2n) {display: none; }}",
+        ".banner__media-half {width: 100%;}"
+      ],
+      "settings": {
+        "image_overlay_opacity": 0,
+        "image_height": "medium",
+        "desktop_content_position": "middle-left",
+        "show_text_box": false,
+        "desktop_content_alignment": "left",
+        "color_scheme": "",
+        "image_behavior": "none",
+        "mobile_content_alignment": "center",
+        "stack_images_on_mobile": false,
+        "show_text_below": true
+      }
+    }
+  },
+  "order": [
+    "universal_breadcrumb_C6nT6Q",
+    "special_offers_banner_APKh3j",
+    "special_offers_banner_cnaCFe",
+    "special_offers_banner_6MW7JH"
+  ]
+}

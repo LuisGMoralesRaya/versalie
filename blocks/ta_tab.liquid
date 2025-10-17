@@ -1,0 +1,78 @@
+{%- comment -%}
+  Block: Tab (parent)
+  - Pinta el botón de nav y el panel.
+  - Permite hijos ta_tab_article; se renderizan DENTRO del swiper via {% content_for 'blocks' %}.
+{%- endcomment -%}
+
+{%- assign tab_id = block.settings.tab_id | strip -%}
+{%- assign tab_title = block.settings.tab_title | default: tab_id | default: 'Tab' -%}
+
+{%- style -%}
+  #shopify-block-{{ block.id }} .cta__nav-btn{padding:.5rem .75rem;border:0;background:transparent;border-radius:.5rem;cursor:pointer}
+  #shopify-block-{{ block.id }} .tabbed-articles__nav-buttons{display:flex;gap:.5rem;justify-content:flex-end;margin-top:.5rem}
+  #shopify-block-{{ block.id }} .swiper-button{border:1px solid currentColor;background:transparent;border-radius:.5rem;padding:.4rem .6rem;cursor:pointer}
+{%- endstyle -%}
+
+<div id="shopify-block-{{ block.id }}">
+  <!-- NAV ITEM -->
+  <button
+    class="cta__nav-btn"
+    data-cta-el="nav-item"
+    role="tab"
+    aria-selected="false"
+    aria-controls="panel-{{ block.id }}"
+    id="tab-{{ block.id }}"
+    data-tab-id="{{ tab_id | escape }}"
+    {{ block.shopify_attributes }}
+  >
+    {{ tab_title }}
+  </button>
+
+  <!-- PANEL -->
+  <div
+    class="cta__panel"
+    id="panel-{{ block.id }}"
+    data-cta-el="panel"
+    role="tabpanel"
+    aria-labelledby="tab-{{ block.id }}"
+    data-tab-id="{{ tab_id | escape }}"
+    {{ block.shopify_attributes }}
+  >
+    <swiper-container
+      id="swiper-{{ block.id }}"
+      class="slider-mobile-gutter{% if section.settings.fullwidth %} slider-component-full-width{% endif %}"
+      space-between="20"
+      scrollbar="true"
+      scrollbar-draggable="true"
+      mousewheel='{"releaseOnEdges": true, "forceToAxis": true, "sensitivity": 1}'
+      grabCursor="true"
+      navigation='{"nextEl": "[data-swiper-next=\"#swiper-{{ block.id }}\"]", "prevEl": "[data-swiper-prev=\"#swiper-{{ block.id }}\"]"}'
+      breakpoints='{
+        "0":   {"slidesPerView": {{ section.settings.columns_mobile | json | default: 1.5 }},  "slidesOffsetBefore": 20, "slidesOffsetAfter": 20},
+        "769": {"slidesPerView": {{ section.settings.columns_tablet | json | default: 2.5 }}, "slidesOffsetBefore": 60, "slidesOffsetAfter": 60},
+        "1025":{"slidesPerView": {{ section.settings.columns_desktop | json | default: 3.5 }}, "slidesOffsetBefore": 90, "slidesOffsetAfter": 90}
+      }'
+    >
+      {% content_for 'blocks' %}
+    </swiper-container>
+
+    <div class="tabbed-articles__nav-buttons">
+      <button class="swiper-button swiper-button--left"  data-swiper-prev="#swiper-{{ block.id }}" aria-label="Previous"></button>
+      <button class="swiper-button swiper-button--right" data-swiper-next="#swiper-{{ block.id }}" aria-label="Next"></button>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Tab",
+  "blocks": [
+    { "type": "ta_tab_article" }
+  ],
+  "settings": [
+    { "type": "text", "id": "tab_id", "label": "Tab ID (unique, no spaces)", "info": "Example: featured, news, tips" },
+    { "type": "text", "id": "tab_title", "label": "Tab title", "default": "Featured" }
+  ],
+  "presets": [{ "name": "Tab" }]
+}
+{% endschema %}

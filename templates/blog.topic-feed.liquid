@@ -1,0 +1,71 @@
+{%- comment -%}
+templates/blog.topic-feed.liquid
+- Feed mínimo para topic-page:
+  .x-feed (data-pages, data-page, data-total)
+  .js-article por cada artículo
+- Expone primary_topic como:
+  • data-primary-topic-handles='["…","…"]'
+  • data-primary-topic-gids='["gid://…","gid://…"]'
+{%- endcomment -%}
+
+{%- paginate blog.articles by 50 -%}
+<div class="x-feed"
+     data-pages="{{ paginate.pages }}"
+     data-page="{{ paginate.current_page }}"
+     data-total="{{ paginate.items }}">
+
+  {%- for article in blog.articles -%}
+    {%- assign pri_mf  = article.metafields.custom.primary_topic -%}
+    {%- assign pri_val = pri_mf.value -%}
+
+    {%- capture handles_json -%}
+      [
+      {%- if pri_val != blank -%}
+        {%- if pri_mf.type contains 'list.' -%}
+          {%- for p in pri_val -%}
+            {%- assign h = p.handle | default: p.title | handleize -%}
+            {%- if h != blank -%}{{ h | json }}{%- if forloop.last == false -%},{%- endif -%}{%- endif -%}
+          {%- endfor -%}
+        {%- else -%}
+          {%- assign p = pri_val -%}
+          {%- assign h = p.handle | default: p.title | handleize -%}
+          {%- if h != blank -%}{{ h | json }}{%- endif -%}
+        {%- endif -%}
+      {%- endif -%}
+      ]
+    {%- endcapture -%}
+
+    {%- capture gids_json -%}
+      [
+      {%- if pri_val != blank -%}
+        {%- if pri_mf.type contains 'list.' -%}
+          {%- assign first_gid_emitted = false -%}
+          {%- for p in pri_val -%}
+            {%- if p.id != blank -%}
+              {%- if first_gid_emitted -%},{%- endif -%}{{ p.id | json }}{%- assign first_gid_emitted = true -%}
+            {%- endif -%}
+          {%- endfor -%}
+        {%- else -%}
+          {%- assign p = pri_val -%}
+          {%- if p.id != blank -%}{{ p.id | json }}{%- endif -%}
+        {%- endif -%}
+      {%- endif -%}
+      ]
+    {%- endcapture -%}
+
+    <article class="js-article"
+             data-primary-topic-handles='{{ handles_json | strip }}'
+             data-primary-topic-gids='{{ gids_json | strip }}'>
+      {%- render 'article-card',
+        article: article,
+        media_height: 'medium',
+        media_aspect_ratio: article.image.aspect_ratio | default: 1.777,
+        show_image: true,
+        show_date: true,
+        show_author: false,
+        show_excerpt: true
+      -%}
+    </article>
+  {%- endfor -%}
+</div>
+{%- endpaginate -%}

@@ -1722,48 +1722,6 @@
 
 <!-- End View Content -->
 
-<!-- Begin Share Event Tracking -->
-<script>
-  document.addEventListener('DOMContentLoaded', function () {
-    const shareButtons = document.querySelectorAll('.share-button[data-share-method]');
-
-    shareButtons.forEach((button) => {
-      button.addEventListener('click', function () {
-        const method = this.dataset.shareMethod;
-
-        const event_name = 'share';
-        const event_data = {
-          identifier: 'article_share',
-          name: 'article_share',
-          content_type: 'article',
-          item_brand: 'versalie', // REQUIRED - brand name
-          method: method,
-          link_url: window.location.href,
-        };
-
-        // Add optional fields if available
-        const articleTitle = document.querySelector('h1')?.innerText?.trim();
-        if (articleTitle) {
-          event_data.item_name = articleTitle.toLowerCase().replace(/\s+/g, '_');
-        }
-
-        // Get article ID from URL if available (e.g., /blogs/learn/article-slug)
-        const pathParts = window.location.pathname.split('/');
-        if (pathParts.length > 3) {
-          event_data.item_id = pathParts[pathParts.length - 1];
-        }
-
-        if (typeof Shopify !== 'undefined' && Shopify.analytics) {
-          Shopify.analytics.publish(event_name, event_data);
-        }
-
-        console.log('Share event:', event_data);
-      });
-    });
-  });
-</script>
-<!-- End Share Event Tracking -->
-
 <!-- GA4 Loop -->
 
 <script>

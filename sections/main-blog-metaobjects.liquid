@@ -1,0 +1,245 @@
+{{ 'component-article-card.css' | asset_url | stylesheet_tag }}
+{{ 'component-card.css' | asset_url | stylesheet_tag }}
+{{ 'section-main-blog.css' | asset_url | stylesheet_tag }}
+
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+  @media (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+
+  .filters-bar {
+    display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin-bottom: 1rem;
+  }
+  .filter-chip {
+    display: inline-flex; align-items: center; gap: .5rem;
+    border: 1px solid rgba(0,0,0,.1); border-radius: 999px;
+    padding: .4rem .8rem; cursor: pointer; user-select: none;
+    font-size: .9rem; background: #fff;
+  }
+  .filter-chip[aria-pressed="true"] {
+    border-color: rgba(0,0,0,.25); background: #f5f5f5;
+  }
+  .filters-group { display: flex; gap: .5rem; align-items: center; flex-wrap: wrap; }
+  .filters-group__title { font-weight: 600; margin-right: .25rem; }
+
+  .articles-grid {
+    display: grid; gap: 2rem;
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+  }
+  @media (min-width: 750px) { .articles-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 990px) { .articles-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+  .hidden-by-filter { display: none !important; }
+{%- endstyle -%}
+
+{%- liquid
+  assign page_size = section.settings.page_size | default: 24
+  if page_size > 50
+    assign page_size = 1000
+  endif
+
+  assign blog_obj = nil
+
+  if section.settings.blog != blank
+    if section.settings.blog.handle
+      assign blog_handle = section.settings.blog.handle
+    else
+      assign blog_handle = section.settings.blog
+    endif
+    if blog_handle != blank
+      assign blog_obj = blogs[blog_handle]
+    endif
+  endif
+
+  if blog_obj == nil and blog != nil
+    assign blog_obj = blog
+  endif
+-%}
+
+{%- assign topics = shop.metaobjects['topic'].values -%}
+{%- assign subtopics = shop.metaobjects['subtopic'].values -%}
+
+<div class="page-width section-{{ section.id }}-padding">
+  <h1 class="title--primary">
+    {{ section.settings.heading | default: 'Learn' | escape }}
+  </h1>
+
+  {%- if blog_obj -%}
+    <!-- Barra de filtros: Topic + Subtopic -->
+    <div class="filters-bar" data-filters>
+      <div class="filters-group" data-filter-group="topic">
+        <span class="filters-group__title">Topic:</span>
+        <button type="button" class="filter-chip" data-filter-topic="" aria-pressed="true">All</button>
+        {%- for t in topics -%}
+          {%- assign t_title = t.title | default: t.name | default: t.handle | replace: '-', ' ' | capitalize -%}
+          <button type="button" class="filter-chip" data-filter-topic="{{ t.system.handle | escape }}">{{ t_title | escape }}</button>
+        {%- endfor -%}
+      </div>
+
+      <div class="filters-group" data-filter-group="subtopic">
+        <span class="filters-group__title">Subtopic:</span>
+        <button type="button" class="filter-chip" data-filter-subtopic="" aria-pressed="true">All</button>
+        {%- for s in subtopics -%}
+          {%- assign s_title = s.title | default: s.name | default: s.handle | replace: '-', ' ' | capitalize -%}
+          <button type="button" class="filter-chip" data-filter-subtopic="{{ s.system.handle | escape }}">{{ s_title | escape }}</button>
+        {%- endfor -%}
+      </div>
+    </div>
+
+    {%- paginate blog_obj.articles by page_size -%}
+      <div class="articles-grid" id="articlesGrid">
+        {%- for article in blog_obj.articles -%}
+          {%- assign a_topic = article.metafields.taxonomy.primary_topic.value -%}
+          {%- assign a_subs  = article.metafields.taxonomy.subtopics.value -%}
+          {%- assign a_topic_handle = '' -%}
+          {%- if a_topic and a_topic.system and a_topic.system.handle -%}
+            {%- assign a_topic_handle = a_topic.system.handle -%}
+          {%- endif -%}
+
+          {%- assign subs_handles = '' -%}
+          {%- if a_subs and a_subs.size > 0 -%}
+            {%- for sub in a_subs -%}
+              {%- if sub and sub.system and sub.system.handle -%}
+                {%- assign subs_handles = subs_handles | append: sub.system.handle -%}
+                {%- unless forloop.last -%}{%- assign subs_handles = subs_handles | append: ',' -%}{%- endunless -%}
+              {%- endif -%}
+            {%- endfor -%}
+          {%- endif -%}
+
+          <article
+            class="blog-articles__article article"
+            data-article
+            data-topic="{{ a_topic_handle | escape }}"
+            data-subtopics="{{ subs_handles | escape }}"
+          >
+            {%- render 'article-card',
+              article: article,
+              media_height: section.settings.image_height,
+              media_aspect_ratio: article.image.aspect_ratio,
+              show_image: section.settings.show_image,
+              show_date: section.settings.show_date,
+              show_author: section.settings.show_author,
+              show_excerpt: true
+            -%}
+          </article>
+        {%- endfor -%}
+      </div>
+
+      {%- if paginate.pages > 1 -%}
+        {%- render 'pagination', paginate: paginate -%}
+      {%- endif -%}
+    {%- endpaginate -%}
+  {%- else -%}
+    <p style="opacity:.7">Select a blog in the section settings (or use this section inside a blog template).</p>
+  {%- endif -%}
+</div>
+
+<script>
+  (function() {
+    var grid = document.getElementById('articlesGrid');
+    if (!grid) return;
+
+    var topicButtons = document.querySelectorAll('[data-filter-topic]');
+    var subtopicButtons = document.querySelectorAll('[data-filter-subtopic]');
+    var active = { topic: "", subtopic: "" };
+
+    function updatePressed(group, value) {
+      var buttons = group === 'topic' ? topicButtons : subtopicButtons;
+      buttons.forEach(function(btn) {
+        var valAttr = group === 'topic' ? 'data-filter-topic' : 'data-filter-subtopic';
+        var isOn = (btn.getAttribute(valAttr) === value);
+        btn.setAttribute('aria-pressed', isOn ? 'true' : 'false');
+      });
+    }
+
+    function matchSubs(articleSubsCsv, wanted) {
+      if (!wanted) return true; // All
+      if (!articleSubsCsv) return false;
+      var list = articleSubsCsv.split(',').map(function(s){ return s.trim(); }).filter(Boolean);
+      return list.indexOf(wanted) !== -1;
+    }
+
+    function applyFilters() {
+      var cards = grid.querySelectorAll('[data-article]');
+      cards.forEach(function(card) {
+        var aTopic = card.getAttribute('data-topic') || "";
+        var aSubs  = card.getAttribute('data-subtopics') || "";
+        var showByTopic = !active.topic || aTopic === active.topic;
+        var showBySub   = matchSubs(aSubs, active.subtopic);
+        if (showByTopic && showBySub) {
+          card.classList.remove('hidden-by-filter');
+        } else {
+          card.classList.add('hidden-by-filter');
+        }
+      });
+    }
+
+    topicButtons.forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        var value = btn.getAttribute('data-filter-topic') || "";
+        active.topic = (active.topic === value) ? "" : value;
+        updatePressed('topic', active.topic || "");
+        applyFilters();
+      });
+    });
+
+    subtopicButtons.forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        var value = btn.getAttribute('data-filter-subtopic') || "";
+        active.subtopic = (active.subtopic === value) ? "" : value;
+        updatePressed('subtopic', active.subtopic || "");
+        applyFilters();
+      });
+    });
+
+    // Estado inicial
+    updatePressed('topic', "");
+    updatePressed('subtopic', "");
+    applyFilters();
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Topic/Subtopic",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    { "type": "blog", "id": "blog", "label": "Blog" },
+
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Learn" },
+
+    {
+      "type": "select",
+      "id": "image_height",
+      "options": [
+        { "value": "adapt", "label": "Adapt" },
+        { "value": "small", "label": "Small" },
+        { "value": "medium", "label": "Medium" },
+        { "value": "large", "label": "Large" }
+      ],
+      "default": "medium",
+      "label": "Image height"
+    },
+    { "type": "checkbox", "id": "show_image", "default": true, "label": "Show image" },
+    { "type": "checkbox", "id": "show_date", "default": true, "label": "Show date" },
+    { "type": "checkbox", "id": "show_author", "default": false, "label": "Show author" },
+
+    { "type": "range", "id": "page_size", "min": 1, "max": 50, "step": 1, "label": "Articles per page", "default": 24 },
+
+    { "type": "header", "content": "Section padding" },
+    { "type": "range", "id": "padding_top", "min": 0, "max": 100, "step": 4, "unit": "px", "label": "Padding top", "default": 36 },
+    { "type": "range", "id": "padding_bottom", "min": 0, "max": 100, "step": 4, "unit": "px", "label": "Padding bottom", "default": 36 }
+  ],
+  "presets": [
+    { "name": "Blog by Topic/Subtopic (Metaobjects)", "category": "Blog" }
+  ]
+}
+{% endschema %}

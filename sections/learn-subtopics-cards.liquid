@@ -1,0 +1,85 @@
+{%- liquid
+  assign blog_handle = section.settings.blog_handle | default: 'learn'
+  assign learn_blog  = blogs[blog_handle]
+  assign mf_ns       = section.settings.metafield_namespace | default: 'taxonomy'
+
+  assign q_subtopic  = request.params.subtopic | default: ''
+  assign path_parts  = request.path | split: '/'
+  assign last_segment = path_parts | last
+  if q_subtopic == '' and path_parts.size >= 3 and path_parts[1] == 'blogs' and path_parts[2] == blog_handle and last_segment != blog_handle and last_segment != 'tagged'
+    assign q_subtopic = last_segment
+  endif
+  if q_subtopic == '' and section.settings.default_subtopic_handle != blank
+    assign q_subtopic = section.settings.default_subtopic_handle
+  endif
+
+  assign rendered    = 0
+  assign max_articles = section.settings.max_articles | default: 24
+-%}
+
+<section class="learn-subtopic-articles page-width">
+  <header class="section-header">
+    <h1 class="h1">
+      {%- if section.settings.custom_title != blank -%}
+        {{ section.settings.custom_title }}
+      {%- else -%}
+        {%- if q_subtopic != '' -%}{{ q_subtopic | replace: '-', ' ' | capitalize }}{%- else -%}Learn{%- endif -%}
+      {%- endif -%}
+    </h1>
+    {%- if section.settings.subtitle != blank -%}
+      <p class="subtitle">{{ section.settings.subtitle }}</p>
+    {%- endif -%}
+  </header>
+
+  {%- if q_subtopic == '' -%}
+    <p>No subtopic provided.</p>
+  {%- else -%}
+    <div class="grid grid--2-col-tablet grid--3-col-desktop">
+      {%- for article in learn_blog.articles -%}
+        {%- if rendered >= max_articles -%}{%- break -%}{%- endif -%}
+        {%- assign a_subtopics = article.metafields[mf_ns].subtopics -%}
+        {%- assign matches = false -%}
+        {%- if a_subtopics and a_subtopics.size > 0 -%}
+          {%- for st in a_subtopics -%}
+            {%- if st.handle == q_subtopic -%}
+              {%- assign matches = true -%}{%- break -%}
+            {%- endif -%}
+          {%- endfor -%}
+        {%- endif -%}
+
+        {%- if matches -%}
+          {%- assign rendered = rendered | plus: 1 -%}
+          <article class="card">
+            <a href="{{ article.url }}">
+              {%- if article.image -%}
+                <img src="{{ article.image | image_url: width: 720 }}" alt="{{ article.title | escape }}">
+              {%- endif -%}
+              <h3>{{ article.title }}</h3>
+              <p>{{ article.excerpt_or_content | strip_html | truncate: 110 }}</p>
+            </a>
+          </article>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+
+    {%- if rendered == 0 -%}
+      <p>No posts found for “{{ q_subtopic }}”.</p>
+    {%- endif -%}
+  {%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "Learn • Subtopic Articles",
+  "settings": [
+    { "type": "text", "id": "blog_handle", "label": "Blog handle", "default": "learn" },
+    { "type": "text", "id": "metafield_namespace", "label": "Metafield namespace (article)", "default": "taxonomy", "info": "Ej: taxonomy, custom_data, etc." },
+
+    { "type": "text", "id": "custom_title", "label": "Title override" },
+    { "type": "text", "id": "subtitle", "label": "Subtitle" },
+    { "type": "text", "id": "default_subtopic_handle", "label": "Default subtopic handle (fallback)" },
+    { "type": "range", "id": "max_articles", "min": 1, "max": 60, "step": 1, "default": 24, "label": "Max articles" }
+  ],
+  "presets": [{ "name": "Learn • Subtopic Articles" }]
+}
+{% endschema %}
