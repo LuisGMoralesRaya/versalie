@@ -1,0 +1,249 @@
+<script>
+  let emailSignupFormPromiseEmbed = new Promise((resolve) => {
+    const selector = '[data-block-id="{{ block_id }}"] #app-embed';
+    if (document.querySelector(selector)) {
+      return resolve(document.querySelector(selector));
+    }
+    const observer = new MutationObserver(() => {
+      if (document.querySelector(selector)) {
+        resolve(document.querySelector(selector));
+        observer.disconnect();
+      }
+    });
+    observer.observe(document.body, {
+      subtree: true,
+      childList: true,
+    });
+  });
+  emailSignupFormPromiseEmbed.then(() => {
+    const formEmbed = document.querySelector('[data-block-id="{{ block_id }}"] #app-embed');
+    /* ==== SHADOW ROOT STYLES ==== */
+    const style = document.createElement('style');
+    style.innerHTML = `
+            :host{
+              --button-border-radius: 50px;
+              --form-field-border-radius: 5px;
+              --forms-body-font: var(--font-body-family);
+              --forms-heading-font: var(--font-heading-family);
+              --text-body: rgb(var(--color-foreground));
+              --text-heading: #4e5458;
+              --inline-form-alignment: start;
+              --inline-container-max-width: 800px;
+            }
+
+            div._withError_1ydxd_16 {
+              box-shadow: none!important;
+            }
+
+            div._withError_1ydxd_16 input,
+            div._withError_1ydxd_16 > input {
+              box-shadow: 0 0 0 2px var(--form-error-color)!important;
+            }
+            
+            ._selectToggle_1yit2_25 {
+              border-radius: 50px!important;
+            }
+            
+            input[type="radio"],
+            input[type="checkbox"]{
+              width: 19px;
+              height: 19px;
+            }
+            ._selectToggle_1yit2_25 {
+            max-height: none!important;
+            }
+
+            h2 {
+              line-height: 120% !important;
+              font-family: var(--font-heading-family) !important;
+              font-style: var(--font-heading-style) !important;
+              font-weight: var(--font-heading-weight) !important;
+              letter-spacing: calc(var(--font-heading-scale)* .06rem);
+              color: rgb(var(--color-foreground)) !important;
+              line-height: 1.2;
+              word-break: break-word;
+            }
+
+            .shopify-app-block:has([data-current-step="success"]){
+            margin-top: -200px!important;
+            }
+
+            div._textBody_2aowh_10 p {
+              display: none!important;
+            }
+
+            input:focus + label {
+                display: none!important;
+            }
+
+            ._formFieldContainer_1ydxd_5 ._inputFilled_1ydxd_73 {
+            opacity: 0;
+            }
+
+            input._formInputField_237zm_7 {
+            padding-top: 15px!important;
+            border-radius: 50px!important;
+            padding-bottom: 15px!important;
+            }
+
+            @media screen and (max-width: 750px) {
+              [data-current-step="success"] {
+                margin-top: -180px;
+                background: #f6eee2;
+                padding: 20px;
+                padding-left: 0;
+                margin-left: -25px;
+                display: block;
+                position: relative;
+              }
+              h2 {
+                font-size: 32px!important;
+                text-align: left!important;
+                display: block!important;
+              }
+            }
+
+            @media screen and (min-width: 750px) {
+              ._formFieldContainer_1ydxd_5  {
+              width: calc(50% - 13px);
+              background: white;
+              }
+
+              output._formError_1ydxd_20 {
+              width: calc(50% - 13px);
+              }
+
+              div._formFieldContainer_1ydxd_5:nth-of-type(2) + output._formError_1ydxd_20 {
+                float: right;
+                margin-left: calc(50% + 13px);
+                position: absolute;
+                top: 110px;
+              }
+
+              [data-current-step="success"] {
+                margin-top: -200px;
+                margin-left: -30px;
+                background: #f6eee2;
+                padding: 20px;
+                display: block;
+                position: relative;
+              }
+              
+              h2 {
+                font-size: 52px !important;
+                text-align: left!important;
+                display: block!important;
+              }
+                
+              ._formFieldContainer_1ydxd_5:nth-of-type(2) {
+                top: 0;
+                position: absolute;
+                right: 0;
+              }
+            }
+
+            div._formBannerContainer_1t76a_1 {
+              text-align: left;
+            }
+
+            
+            ._formFieldContainer_1ydxd_5 input {
+            width: 100%!important;
+            }
+            .custom-label {
+              position: absolute;
+              top: 0;
+            }
+            ._formFieldContainer_1ydxd_5 {
+              background: none!important;
+              padding-top: 32px;
+              border: none!important;
+            }
+            label._formInputFieldLabel_1ydxd_37 {
+            top: 53px!important;
+            }
+            ._formSubmitButton_1ll8d_81 {
+              width: fit-content!important;
+              padding: 20px 35px!important;
+              font-size: 14px!important;
+              text-transform: uppercase!important;
+              font-weight: 700!important;
+            }
+            fieldset legend {
+            display: none;
+            }
+            fieldset span {
+            font-size: 16px!important;
+            }
+            .hidden {
+              display: none;
+            }
+            .flex-display{
+              display: flex !important;
+            }
+            .space-between{
+              justify-content: space-between !important;
+            }
+
+            
+            form{
+              gap: 20px !important;
+            }
+            ._formFieldContainer_1ydxd_5{
+              flex-direction: row!important;
+              border: 1px solid rgba(118, 118, 118, 1);
+              border-radius: var(--inputs-radius);
+            }
+
+            div._withError_1ydxd_16{
+              box-shadow: 0 0 0 2px var(--form-error-color);
+              border: 0;
+              border-radius: var(--inputs-radius);
+            }
+            input#email::placeholder{
+                opacity: 0;
+            }
+            div._dropdownContainer_1yit2_60,
+            div._optionList_1yit2_83 {
+            max-height: 300px!important;
+            }
+            ._checkboxFieldSet_171zd_1 a {
+            color: #3A01DC!important;
+            }
+            ._checkboxFieldSet_171zd_1 span::before {
+              content: "*";
+              display: inline-block;
+              position: relative;
+              margin-right: 5px;
+            }
+
+            div._formFieldContainer_1ydxd_5:has(#email) {
+            width: 100%!important;
+            }
+
+            ._checkboxFieldSet_171zd_1 span {
+              text-indent: -7px;
+              padding-left: 15px;
+            }
+            `;
+    formEmbed.shadowRoot.appendChild(style);
+    const rootEmbed = formEmbed.shadowRoot.querySelector('#app-embed');
+    const nameLabel = `<label class="custom-label">* First Name</label>`;
+    const lastNameLabel = `<label class="custom-label">* Last Name</label>`;
+    const emailLabel = `<label class="custom-label">* Email</label>`;
+    const spanElem = formEmbed.shadowRoot.querySelector('._checkboxFieldSet_171zd_1 span');
+
+    spanElem.innerHTML = spanElem.innerHTML.replace(
+    'Privacy Policy',
+        '<a href="https://kenvuepro.com/privacy-policy" class="external-link" target="_blank">Privacy Policy</a>'
+    );
+
+    formEmbed.shadowRoot.getElementById('first_name').parentElement.insertAdjacentHTML('beforeend', nameLabel);
+    formEmbed.shadowRoot.getElementById('last_name').parentElement.insertAdjacentHTML('beforeend', lastNameLabel);
+    formEmbed.shadowRoot.getElementById('email').parentElement.insertAdjacentHTML('beforeend', emailLabel);
+    formEmbed.shadowRoot.querySelector('h2').classList.add('rich-text__heading rte inline-richtext');
+
+
+    
+  });
+</script>

@@ -1,0 +1,976 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "sticky_button_QRhQXF": {
+      "type": "sticky-button",
+      "settings": {
+        "button_title": "BOOK AN APPOINTMENT",
+        "button_url": "shopify://pages/leaving-versalie"
+      }
+    },
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "custom_css": [
+        ".pag {display: none;}"
+      ],
+      "settings": {
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "image_with_text_GQ7Lez": {
+      "type": "image-with-text",
+      "blocks": {
+        "icon_jtCPkF": {
+          "type": "icon",
+          "settings": {
+            "image": "shopify://shop_images/Wheel_Logo.png"
+          }
+        },
+        "heading_aBm7Gq": {
+          "type": "heading",
+          "settings": {
+            "heading": "Menopause care for the whole you",
+            "heading_size": "h1"
+          }
+        },
+        "text_RPnWaD": {
+          "type": "text",
+          "settings": {
+            "text": "<ul><li>Clinicians specially trained to care for those in perimenopause or menopause</li><li>Holistic approach to menopause care and treatment</li><li>Private, online visit with a menopause-trained clinician</li></ul>",
+            "text_style": "body"
+          }
+        },
+        "button_with_callout_8gKd4p": {
+          "type": "button-with-callout",
+          "settings": {
+            "button_label": "BOOK AN APPOINTMENT",
+            "button_link": "shopify://pages/leaving-versalie",
+            "button_style_secondary": false,
+            "text": "<p>$92 for your first visit</p>"
+          }
+        }
+      },
+      "block_order": [
+        "icon_jtCPkF",
+        "heading_aBm7Gq",
+        "text_RPnWaD",
+        "button_with_callout_8gKd4p"
+      ],
+      "custom_css": [
+        "li {letter-spacing: 0; margin-bottom: 10px;}",
+        "@media screen and (min-width: 990px) {.image-with-text__content {padding-right: 10px; }}",
+        "@media screen and (max-width: 989px) {.image-with-text_wrapper {padding: 0 !important; } .image-with-text__media-item {order: 3; padding-bottom: 6px; } .button {width: 100%; } .content-container {padding-bottom: 20px; max-width: 555px; margin: auto; } ul {margin-top: 10px; padding-left: 0; } li {font-size: 18px; margin-left: 20px; list-style: disc; }}"
+      ],
+      "settings": {
+        "image": "shopify://shop_images/care-page-image-1224b.jpg",
+        "image2": "shopify://shop_images/care-page-image-1224b.jpg",
+        "height": "medium",
+        "desktop_image_width": "medium",
+        "layout": "text_first",
+        "desktop_content_position": "middle",
+        "desktop_content_alignment": "left",
+        "content_layout": "no-overlap",
+        "section_color_scheme": "scheme-14aa295d-ea27-40b1-a955-a5f5065941da",
+        "color_scheme": "scheme-14aa295d-ea27-40b1-a955-a5f5065941da",
+        "image_behavior": "none",
+        "mobile_content_alignment": "left",
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "rich_text_bEEAPF": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_4qDAcC": {
+          "type": "heading",
+          "settings": {
+            "heading": "HOW DOES VERSALIE CARE WORK?",
+            "heading_size": "h1"
+          }
+        }
+      },
+      "block_order": [
+        "heading_4qDAcC"
+      ],
+      "custom_css": [
+        "h2 {font-family: var(--font-body-family); text-transform: uppercase; font-size: 58px; margin-top: 10px;}",
+        ".rte strong {color: #3a01dc; margin-bottom: 0; font-size: 14px;}",
+        "@media screen and (max-width: 989px) {h2 {font-size: 40px; line-height: 100%; }}",
+        "@media only screen and (min-width: 750px) and (max-width: 989px) {.rich-text__wrapper {max-width: 400px; margin: 0; }}"
+      ],
+      "settings": {
+        "desktop_content_position": "left",
+        "content_alignment": "left",
+        "color_scheme": "scheme-2",
+        "full_width": true,
+        "padding_top": 40,
+        "padding_bottom": 44
+      }
+    },
+    "multicolumn_steps_QD3f7U": {
+      "type": "multicolumn-steps",
+      "blocks": {
+        "column_DHRq6F": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/9d375bc2e8a2ccedc1b21c2eca6cd6f7ad296ab1-96x106.svg",
+            "border": "",
+            "card-color": "",
+            "title": "Schedule First Visit",
+            "text": "<p>Book an in-depth virtual visit with a menopause-trained clinician. Use any device to join your appointment (phone, tablet, computer, etc).</p><p><strong>$92</strong> for Your First Visit</p><p>FSA/HSA Eligible</p>",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column_AtqazN": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/35f19a7caf64531bf84cf292e766a60be2812cf8-88x106.svg",
+            "border": "",
+            "card-color": "",
+            "title": "Get Personalized Care",
+            "text": "<p>Receive custom care plan, which may include Rx, other medications, and lifestyle changes.</p>",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column_hUgG7a": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/cfbe63188a94460ec000b24aaa0ab92787a05825-90x106.svg",
+            "border": "",
+            "card-color": "",
+            "title": "Receive Prescriptions",
+            "text": "<p>Get Rx delivered OR pick up at your local pharmacy.</p>",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column_trUDzX": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/6eecf7169b17b9beea56a938846154f5d086123d-91x106.svg",
+            "border": "",
+            "card-color": "",
+            "title": "Schedule Follow-Ups",
+            "text": "<p>Schedule regular follow-up visits to monitor goals and treatments, or as new issues arise. Message your care team any time for post-visit questions/concerns.</p><p><strong>$54</strong> for each Follow-Up Visit</p><p>FSA/HSA Eligible</p>",
+            "link_label": "",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "column_DHRq6F",
+        "column_AtqazN",
+        "column_hUgG7a",
+        "column_trUDzX"
+      ],
+      "custom_css": [
+        "@media screen and (max-width: 749px) {.multistep-card:last-of-type {border-bottom: none; padding-bottom: 0 !important; } .multi-steps .grid__item:last-of-type {padding-bottom: 0; }}"
+      ],
+      "settings": {
+        "image_width": "third",
+        "image_ratio": "adapt",
+        "columns_desktop": 4,
+        "column_alignment": "left",
+        "background_style": "none",
+        "button_label": "",
+        "button_link": "",
+        "color_scheme": "scheme-2",
+        "columns_mobile": "1",
+        "swipe_on_mobile": false,
+        "padding_top": 0,
+        "padding_bottom": 52
+      }
+    },
+    "icon_grid_7A6chW": {
+      "type": "icon-grid",
+      "blocks": {
+        "column_7KnieM": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/cc949745d0a7cac9dd4e17951a97e49e209821e3-62x62_2354bb21-91da-4ab3-818f-5e1980a5d157.webp",
+            "border": "",
+            "card-color": "",
+            "title": "Hot Flashes / Night Sweats"
+          }
+        },
+        "column_y4BBDM": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/4acd4162da1392f3b2a4cd0a1ea995266e73bb10-62x62_dbc46a5e-95fc-4890-b981-f6be61a03778.webp",
+            "border": "",
+            "card-color": "",
+            "title": "Headaches"
+          }
+        },
+        "column_mEdfmj": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/1ed30694843cea07212a439a7e37656d7801251b-62x62_0b1a559c-9b69-4295-aa5b-15afaddebd51.webp",
+            "border": "",
+            "card-color": "",
+            "title": "Trouble Sleeping"
+          }
+        },
+        "column_QP9LPT": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/9619fe8be0284b4232d615ac639c6fc720c2b07f-62x62_7b15b9e8-240a-480c-8c0a-4b2d6c0e3f69.webp",
+            "border": "",
+            "card-color": "",
+            "title": "Muscle & Joint Pain"
+          }
+        },
+        "column_ULQKgT": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/c2e56cc6696899cbd102ad1cbfb7d6a5f8a39e67-62x62_cdf7624a-0b90-423e-8c17-2ff49eb43002.webp",
+            "border": "",
+            "card-color": "",
+            "title": "Weight Gain"
+          }
+        },
+        "column_RP4dHr": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/7c61fe785b99766be604e804eaa54a4ce7438f5e-62x62_6861d5c1-e685-4f83-a31a-0b3f25568e2b.webp",
+            "border": "",
+            "card-color": "",
+            "title": "Mood Changes"
+          }
+        },
+        "column_pmTawt": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/42317382f07923aff6cc43c61110e82d1e225b48-62x62_be23cc66-0e05-4fff-9cbc-9fbd0d6f0f5f.webp",
+            "border": "",
+            "card-color": "",
+            "title": "Digestive Issues"
+          }
+        },
+        "column_Q8pdLG": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/fcfd26644a1792297132c4ecc8e6f8919b87267f-62x62_d73f6277-c80e-4610-861f-76676f50cc9e.webp",
+            "border": "",
+            "card-color": "",
+            "title": "Exhaustion"
+          }
+        },
+        "column_P9Mify": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/0c1fedaf02133c6f2412129d455eb04872a0c553-62x62_64e88a92-88aa-4cbf-9af8-fe7d44644370.webp",
+            "border": "",
+            "card-color": "",
+            "title": "Brain Fog & Memory Lapses"
+          }
+        },
+        "column_RCgRmk": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/96a9ce837a8bf4821e71400b9391a1298a1bd15d-62x62_51428530-9866-4766-8129-8471047748ee.webp",
+            "border": "",
+            "card-color": "",
+            "title": "Dry/Itchy Skin, Thinning Hair, & Brittle Nails"
+          }
+        },
+        "column_Nq4wk3": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/acca2ad696a6df9b9311174d425ddf17cff6d5dc-62x62_94885e6a-005a-422c-a595-5b352097b2cf.webp",
+            "border": "",
+            "card-color": "",
+            "title": "Painful Sex & Vaginal Dryness"
+          }
+        },
+        "column_DRxLJX": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/c000e19cb032e6297c337ae015fe013001b10b21-62x62_897d9be3-3904-435f-aabd-20fc5839425c.webp",
+            "border": "",
+            "card-color": "",
+            "title": "Bladder Issues"
+          }
+        }
+      },
+      "block_order": [
+        "column_7KnieM",
+        "column_y4BBDM",
+        "column_mEdfmj",
+        "column_QP9LPT",
+        "column_ULQKgT",
+        "column_RP4dHr",
+        "column_pmTawt",
+        "column_Q8pdLG",
+        "column_P9Mify",
+        "column_RCgRmk",
+        "column_Nq4wk3",
+        "column_DRxLJX"
+      ],
+      "custom_css": [
+        "h2 {font-family: var(--font-body-family); text-transform: uppercase; font-size: 58px; margin-top: 10px;}",
+        ".rte strong {color: #3a01dc; margin-bottom: 0; font-size: 14px;}",
+        ".rich-text__wrapper--left {position: relative;}",
+        "@media screen and (min-width: 990px) {.rich-text__blocks {max-width: 65%; } .button {position: absolute; top: 70px; right: 120px; }}",
+        "@media screen and (max-width: 989px) {.rich-text__wrapper {width: 100%; padding: 0; padding-bottom: 30px; } h2 {font-size: 40px; line-height: 100%; }}"
+      ],
+      "settings": {
+        "subtitle": "",
+        "title": "What are possible menopause symptoms?",
+        "content_description": "The rollercoaster ride of menopausal hormones can trigger a wide range of symptoms. Understanding these symptoms can be a game-changer during your initial virtual visit.",
+        "heading_size": "h2",
+        "image_width": "third",
+        "image_ratio": "adapt",
+        "columns_desktop": 4,
+        "column_alignment": "left",
+        "background_style": "primary",
+        "button_label": "GO TO SYMPTOM GUIDES",
+        "button_link": "https://kenvue-versalie-us-prod.myshopify.com/blogs/learn/tagged/sub-topic-symptom-guides",
+        "color_scheme": "scheme-cab65164-9c44-4801-bbf2-15d6d51f7519",
+        "columns_mobile": "1",
+        "swipe_on_mobile": false,
+        "padding_top": 52,
+        "padding_bottom": 52
+      }
+    },
+    "custom_liquid_YDkxQP": {
+      "type": "custom-liquid",
+      "settings": {
+        "custom_liquid": "<style>\n@media screen and (max-width: 749px) {\n   #shopify-section-template--18542119846123__rich_text_nHRQc8 h2 {\n       font-size: 40px !important;\n    }\n}\n@media screen and (min-width: 750px) and (max-width: 989px) {\n    #shopify-section-template--18542119846123__icon_grid_7A6chW,  .rich-text__blocks,     #shopify-section-template--18542119846123__rich_text_TV4V73 {\n        max-width: 100% !important;\n    }\n}\n#shopify-section-template--18587743060203__icon_grid_7A6chW h3 {\n    font-variation-settings: normal;\n}\n</style>",
+        "color_scheme": "",
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "rich_text_TV4V73": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_JCPXx4": {
+          "type": "heading",
+          "settings": {
+            "heading": "WHY CHOOSE VERSALIE CARE?",
+            "heading_size": "h1"
+          }
+        }
+      },
+      "block_order": [
+        "heading_JCPXx4"
+      ],
+      "custom_css": [
+        "h2 {font-family: var(--font-body-family); text-transform: uppercase; font-size: 58px; margin-top: 10px;}",
+        ".rte strong {color: #3a01dc; margin-bottom: 0; font-size: 14px;}",
+        "@media screen and (max-width: 749px) {.rich-text__wrapper {padding-left: 0; } h2 {font-size: 40px; }}",
+        "@media screen and (max-width: 989px) {h2 {line-height: 100%; margin-bottom: -20px; }}"
+      ],
+      "settings": {
+        "desktop_content_position": "left",
+        "content_alignment": "left",
+        "color_scheme": "scheme-3",
+        "full_width": true,
+        "padding_top": 40,
+        "padding_bottom": 0
+      }
+    },
+    "columns_with_icons_QkQLqF": {
+      "type": "columns-with-icons",
+      "blocks": {
+        "column_dzhKzn": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/e159a9e2a59f9617edc26ddcc8f3d1c04cdbd031-52x52_87e2aa08-b6d8-446b-a22f-ac996fefb320.webp",
+            "border": "",
+            "card-color": "",
+            "title": "Medical experts who get it",
+            "text": "<p>Book a virtual visit with a clinician who is trained in menopause care and knows what you're going through.</p>",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column_yAAYDh": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/914949b37da097c5d5dc49922f0c8e243abff1ed-52x52_7b5d58f6-db29-41d1-92b4-5e8240a71696.webp",
+            "border": "",
+            "card-color": "",
+            "title": "Holistic symptom management",
+            "text": "<p>Clinicians take the time to get to know the whole you and help connect the dots between your menopause symptoms.</p>",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column_gA9Bxt": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/8f83892b156a9b26c82c11a89941bc23e9aedf3c-55x56_24ff8120-4ed1-4a71-a892-143bfe162835.webp",
+            "border": "",
+            "card-color": "",
+            "title": "Expert care on your schedule",
+            "text": "<p>Convenient, personalized care and ongoing support that's easy to access when you need it. Now offered in 25 states!</p>",
+            "link_label": "",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "column_dzhKzn",
+        "column_yAAYDh",
+        "column_gA9Bxt"
+      ],
+      "custom_css": [
+        ".media img {width: 40px !important; height: 40px !important; top: 10px !important; left: 10px !important;}",
+        "@media screen and (min-width: 750px) and (max-width: 989px) {.multicolumn-list {flex-wrap: nowrap; } .multicolumn-list .grid__item {width: 33%; padding-top: 0 !important; border-bottom: none; border-left: 1px solid #d1d1d1; padding: 0 25px; } .multicolumn-list .grid__item:first-of-type {padding: 0 5px 25px; border-left: 0; } .columns-with-icons .multicolumn-card {gap: 0px; } .multicolumn-list .grid__item div {flex-direction: column; }}"
+      ],
+      "settings": {
+        "subtitle": "",
+        "title": "",
+        "content_description": "",
+        "heading_size": "h1",
+        "image_width": "full",
+        "image_ratio": "adapt",
+        "columns_desktop": 3,
+        "column_alignment": "left",
+        "background_style": "none",
+        "button_label": "",
+        "button_link": "",
+        "color_scheme": "scheme-3",
+        "columns_mobile": "1",
+        "swipe_on_mobile": false,
+        "padding_top": 0,
+        "padding_bottom": 64
+      }
+    },
+    "rich_text_nHRQc8": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_ehLt6B": {
+          "type": "heading",
+          "settings": {
+            "heading": "WHAT TREATMENTS ARE AVAILABLE?",
+            "heading_size": "h1"
+          }
+        },
+        "text_WYUD8W": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Medications can have many benefits during the menopausal transition. But they can also come with side effects. A discussion with your provider can help you decide what may be right for you.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "heading_ehLt6B",
+        "text_WYUD8W"
+      ],
+      "custom_css": [
+        "h2 {font-family: var(--font-body-family); text-transform: uppercase; font-size: 58px; margin-top: 10px;}",
+        ".rte strong {color: #3a01dc; margin-bottom: 0; font-size: 14px;}",
+        "@media screen and (max-width: 989px) {h2 {line-height: 100%; } .rich-text__wrapper {padding-left: 0; padding-right: 0; margin-bottom: -25px; }}",
+        "@media only screen and (min-width: 750px) and (max-width: 989px) {.rich-text__wrapper--left {justify-content: center; } .rich-text__blocks {max-width: 62rem !important; }}"
+      ],
+      "settings": {
+        "desktop_content_position": "left",
+        "content_alignment": "left",
+        "color_scheme": "scheme-1",
+        "full_width": true,
+        "padding_top": 40,
+        "padding_bottom": 0
+      }
+    },
+    "multicolumn_awGPKK": {
+      "type": "multicolumn",
+      "blocks": {
+        "column_4njAUL": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/e284251a91cf4efe459962ace42c113841fc8d6f-240x240.webp",
+            "border": "",
+            "card-color": "#ffffff",
+            "title": "Hormonal RX",
+            "text": "<p>Hormone therapy is a treatment option that can help alleviate menopause symptoms. It works by mimicki ng the hormones your body is now making less of — estrogen and progesterone.</p>",
+            "link_label": "LEARN MORE",
+            "link": ""
+          }
+        },
+        "column_re4jVH": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/eaf805506791251b17f7ffc4d4425178918d1f93-240x240.webp",
+            "border": "rgba(0,0,0,0)",
+            "card-color": "#ffffff",
+            "title": "Non-Hormonal RX",
+            "text": "<p>As an alternative to hormone therapy, non-hormonal prescriptions can help manage hot flashes and other menopause symptoms.</p>",
+            "link_label": "LEARN MORE",
+            "link": ""
+          }
+        },
+        "column_Vk83CP": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/3b0efe228596cddcc72712c85af7615aa52c1b2d-240x240.webp",
+            "border": "rgba(0,0,0,0)",
+            "card-color": "#ffffff",
+            "title": "Everyday Care",
+            "text": "<p>During your visit, and included in your visit notes, the clinician may provide recommendations for lifestyle changes, such as nutrition, vitamins, exercise, stress management, and improving sleep.</p>",
+            "link_label": "",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "column_4njAUL",
+        "column_re4jVH",
+        "column_Vk83CP"
+      ],
+      "disabled": true,
+      "custom_css": [
+        ".media {padding-bottom: 120px !important; background: #d2deef; width: 120px; border-radius: 100%;}",
+        ".multicolumn-list__item {border: 1.3px solid #cdcdc9; padding: 3.75rem;}",
+        ".multicolumn-card__info {padding: 0;}",
+        "h3 {font-family: var(--font-heading-family); line-height: 100%; font-weight: 400; font-size: 32px; text-transform: none;}"
+      ],
+      "settings": {
+        "subtitle": "",
+        "title": "",
+        "content_description": "",
+        "heading_size": "h1",
+        "image_width": "full",
+        "image_ratio": "adapt",
+        "columns_desktop": 3,
+        "column_alignment": "left",
+        "background_style": "primary",
+        "button_label": "",
+        "button_link": "",
+        "color_scheme": "",
+        "columns_mobile": "1",
+        "swipe_on_mobile": false,
+        "full_width_link": false,
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "available_treatments_MHz7am": {
+      "type": "available-treatments",
+      "blocks": {
+        "column_qFAGix": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/e284251a91cf4efe459962ace42c113841fc8d6f-240x240_5e0ba7d3-1c37-4616-aeda-5b9aa731cf1c.webp",
+            "border": "",
+            "card-color": "",
+            "title": "Hormonal Rx",
+            "text": "<p>Hormone therapy is a treatment option that can help alleviate menopause symptoms. It works by mimicking the hormones your body is now making less of — estrogen and progesterone.</p>",
+            "link_label": "LEARN MORE"
+          }
+        },
+        "column_qdD4cY": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/eaf805506791251b17f7ffc4d4425178918d1f93-240x240_a4c3a8b6-4bc6-47f0-9981-60198bdad020.webp",
+            "border": "",
+            "card-color": "",
+            "title": "Non-Hormonal Rx",
+            "text": "<p>As an alternative to hormone therapy, non-hormonal prescriptions can help manage hot flashes and other menopause symptoms.</p>",
+            "link_label": "LEARN MORE"
+          }
+        },
+        "column_hwenHf": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/everyday-care-250723.jpg",
+            "border": "",
+            "card-color": "",
+            "title": "Everyday Care",
+            "text": "<p>During your visit, and included in your visit notes, the clinician may provide recommendations for lifestyle changes, such as nutrition, vitamins, exercise, stress management, and improving sleep.</p>",
+            "link_label": ""
+          }
+        }
+      },
+      "block_order": [
+        "column_qFAGix",
+        "column_qdD4cY",
+        "column_hwenHf"
+      ],
+      "settings": {
+        "subtitle": "",
+        "title": "",
+        "content_description": "",
+        "heading_size": "h1",
+        "image_width": "full",
+        "image_ratio": "adapt",
+        "columns_desktop": 3,
+        "column_alignment": "left",
+        "background_style": "none",
+        "button_label": "",
+        "button_link": "",
+        "color_scheme": "",
+        "columns_mobile": "1",
+        "swipe_on_mobile": false,
+        "padding_top": 0,
+        "padding_bottom": 36
+      }
+    },
+    "rich_text_imXmV9": {
+      "type": "rich-text",
+      "blocks": {
+        "text_Qwbyhn": {
+          "type": "text",
+          "settings": {
+            "text": "<p>*Prescription medications are not guaranteed as part of a visit. Prescribing decisions are made by clinicians and may include the medications listed here, as well as medications not on this list, based on the provider’s judgement and discussion of your care plan. Medications can have benefits during the menopausal transition, but they’re not right for everyone and can come with potentially serious side effects. A discussion with your provider can help you decide what’s right for you.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "text_Qwbyhn"
+      ],
+      "custom_css": [
+        "p {font-size: 12px; max-width: 60%;}",
+        "@media screen and (max-width: 989px) {p {max-width: 100%; } .rich-text__wrapper {padding-left: 0; padding-right: 0; }}",
+        "@media only screen and (min-width: 750px) and (max-width: 989px) {.rich-text__wrapper--left {justify-content: center; } .rich-text__blocks {max-width: 60rem; }}"
+      ],
+      "settings": {
+        "desktop_content_position": "left",
+        "content_alignment": "left",
+        "color_scheme": "scheme-1",
+        "full_width": true,
+        "padding_top": 16,
+        "padding_bottom": 52
+      }
+    },
+    "rich_text_w6nqBV": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_dQxgmM": {
+          "type": "heading",
+          "settings": {
+            "heading": "EXPERIENCED CLINICIANS WITH MENOPAUSE TRAINING",
+            "heading_size": "h1"
+          }
+        },
+        "text_EcyVTU": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Versalie Care is proud to partner with Wheel, a trusted US-based network of virtual care providers, to bring you high-quality clinical care from board-certified clinicians who have undergone training in menopause care.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "heading_dQxgmM",
+        "text_EcyVTU"
+      ],
+      "custom_css": [
+        "h2 {font-family: var(--font-body-family); text-transform: uppercase; font-size: 58px; margin-top: 10px;}",
+        ".rte strong {color: #3a01dc; margin-bottom: 0; font-size: 14px;}",
+        "@media screen and (max-width: 989px) {h2 {font-size: 40px; line-height: 100%; } .rich-text__wrapper {padding-left: 0; padding-right: 0; margin-bottom: -25px; }}",
+        "@media only screen and (min-width: 750px) and (max-width: 989px) {.rich-text__wrapper--left {justify-content: center; } .rich-text__blocks {max-width: 96%; }}"
+      ],
+      "settings": {
+        "desktop_content_position": "left",
+        "content_alignment": "left",
+        "color_scheme": "scheme-3",
+        "full_width": true,
+        "padding_top": 40,
+        "padding_bottom": 52
+      }
+    },
+    "care_slider_FV4cCx": {
+      "type": "care-slider",
+      "blocks": {
+        "slide_8zVr9y": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/83ca57047a6c7dd64580efd5afee5df9760a8a54-491x530_c755a9de-c6be-440e-8683-757086e5460c.webp",
+            "heading": "\"As a Nurse Practitioner and Clinician Champion at Wheel, my mission is to empower women to advocate for their health and increase access to safe care. Through a personalized approach, I ensure every patient's journey is met with dignity, respect, and optimal well-being. I believe this helps to pave the way for empowered choices and healthier futures.\"",
+            "heading_size": "h1",
+            "subheading": "Ashley Bullock",
+            "cert": "MSN, ARNP, FNP-BC",
+            "box_align": "middle-left",
+            "show_text_box": true,
+            "text_alignment": "left",
+            "image_overlay_opacity": 0,
+            "color_scheme": "scheme-3",
+            "text_alignment_mobile": "center"
+          }
+        },
+        "slide_PxXcAB": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/90038058e1a3d1b3df5d58f754f80ad1420c5e67-814x814_3ece50dc-304c-46c9-83ff-03d203507dfe.webp",
+            "heading": "\"With Versalie, I’m able to continue to expand my mission of bringing women’s healthcare access to more patients. In too many cases it’s difficult, if not impossible, for women to obtain the care they need for basic health issues.\"",
+            "heading_size": "h1",
+            "subheading": "Jessica Isnetto",
+            "cert": "DNP, FNP",
+            "box_align": "middle-center",
+            "show_text_box": true,
+            "text_alignment": "center",
+            "image_overlay_opacity": 0,
+            "color_scheme": "",
+            "text_alignment_mobile": "center"
+          }
+        },
+        "slide_KkxT6V": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/7da3e6313f0c133f4627f1dd9e401c9659c9204a-814x814_1d221728-6373-40c0-bf7b-3aceaa8ed2b6.webp",
+            "heading": "\"I've been a Nurse Practitioner for 26 years, working 100% in Telemedicine for the past 3 years. I enjoy providing care to my clients via the Telemedicine route, as I know it is often difficult finding a provider these days. I'll be happy to help you any way that I can!\"",
+            "heading_size": "h1",
+            "subheading": "Christine Worthy",
+            "cert": "Nurse Practitioner",
+            "box_align": "middle-center",
+            "show_text_box": true,
+            "text_alignment": "center",
+            "image_overlay_opacity": 0,
+            "color_scheme": "scheme-1",
+            "text_alignment_mobile": "center"
+          }
+        }
+      },
+      "block_order": [
+        "slide_8zVr9y",
+        "slide_PxXcAB",
+        "slide_KkxT6V"
+      ],
+      "custom_css": [
+        ".care-quotes .slider-button svg {display: block !important;}"
+      ],
+      "settings": {
+        "color_scheme": "scheme-3",
+        "layout": "grid",
+        "slider_visual": "dots",
+        "auto_rotate": false,
+        "change_slides_speed": 5,
+        "accessibility_info": "Slideshow about our brand"
+      }
+    },
+    "comparison_chart_j6RJjd": {
+      "type": "comparison-chart",
+      "blocks": {
+        "heading_zjnJn4": {
+          "type": "heading",
+          "settings": {
+            "heading": "Clinicians trained in perimenopause and menopause care"
+          }
+        },
+        "heading_xrahXB": {
+          "type": "heading",
+          "settings": {
+            "heading": "Holistic options — lifestyle changes, hormonal & other Rx"
+          }
+        },
+        "heading_FadKDq": {
+          "type": "heading",
+          "settings": {
+            "heading": "Free 24/7 messaging with your care team"
+          }
+        },
+        "heading_LJ396y": {
+          "type": "heading",
+          "settings": {
+            "heading": "No surprise fees! First visit: $92. All other visits: $54"
+          }
+        },
+        "heading_Xw9qeB": {
+          "type": "heading",
+          "settings": {
+            "heading": "100% online menopause care"
+          }
+        },
+        "heading_XjCrXP": {
+          "type": "heading",
+          "settings": {
+            "heading": "Meet with a clinician as early as same-day"
+          }
+        }
+      },
+      "block_order": [
+        "heading_zjnJn4",
+        "heading_xrahXB",
+        "heading_FadKDq",
+        "heading_LJ396y",
+        "heading_Xw9qeB",
+        "heading_XjCrXP"
+      ],
+      "custom_css": [
+        "h2 {margin-bottom: 0;}",
+        "@media screen and (max-width: 989px) {h2 {font-size: 32px; }}",
+        ".versalie-row svg:last-of-type {max-width: 93px;}"
+      ],
+      "settings": {
+        "title": "Versalie vs. Traditional Care",
+        "desktop_content_position": "left",
+        "content_alignment": "left",
+        "color_scheme": "",
+        "full_width": false,
+        "padding_top": 40,
+        "padding_bottom": 52
+      }
+    },
+    "collapsible_content_94My4U": {
+      "type": "collapsible-content",
+      "blocks": {
+        "collapsible_row_Em8G8L": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "What is Wheel Health?",
+            "icon": "none",
+            "row_content": "<p>Wheel Health is a virtual care provider that connects patients to licensed clinicians across the country. By combining board-certified, US-based clinicians and virtual care technology, Wheel helps companies like Versalie Care deliver care that’s timely, convenient, affordable, and equitable so patients receive great virtual care experiences. Wheel powers virtual care for many of the leading brands you likely already know and love!</p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_aFGceP": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "What are the qualifications of the clinicians?",
+            "icon": "none",
+            "row_content": "<p>Wheel Health employs board-certified and licensed clinicians from across the US with a variety of backgrounds, but those on Versalie Care all share a common passion for providing high-quality care for those entering and in menopause. All clinicians practicing on Versalie Care have undergone specialized menopause education to prepare them for offering care.</p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_mfd8Qp": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Where are virtual care visits available?",
+            "icon": "none",
+            "row_content": "<p>Virtual visits can be done from the comfort of your home through a reliable internet connection. Versalie Care virtual visits are offered in 25 states via clinicians licensed to practice in those states. You can currently access Versalie Care in Arizona, Arkansas, California, Connecticut, Delaware, Washington DC, Florida, Georgia, Illinois, Indiana, Maryland, Massachusetts, Minnesota, Montana, New Jersey, New York, North Carolina, Ohio, Pennsylvania, Rhode Island, South Dakota, Texas, Utah, Virginia, and Washington. We’ll continue to explore how we may be able to further extend our reach.</p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_QBCCfC": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "What are the potential advantages of using Versalie Care versus seeing my own healthcare provider?",
+            "icon": "none",
+            "row_content": "<p>Versalie Care clinicians have received specific education on menopause and have a passion for providing care to those going through it. In addition, your first appointment will run 30 - 45 minutes to help your clinician get a comprehensive view of your needs, and follow-up visits are modestly priced for more affordable, ongoing care.</p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_JmfEUJ": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Can I use my insurance?",
+            "icon": "none",
+            "row_content": "<p>Insurance is not accepted at this time, but you may be able to use HSA, HRA, or FSA cards to pay for visits, depending on your plan.</p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_jmBCMr": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "How do I log in to Versalie Care?",
+            "icon": "check_mark",
+            "row_content": "<p>From the Versalie CARE page, click the \"Book an Appointment\" button. This will take you to Versalie Care, powered by Wheel. If you've registered with Versalie Care before, sign in using your registered email. No password needed. If you're a new patient, click “Sign Up” and enter your email address. We’ll send an authentication code to your email to complete account setup.</p>",
+            "page": ""
+          }
+        }
+      },
+      "block_order": [
+        "collapsible_row_Em8G8L",
+        "collapsible_row_aFGceP",
+        "collapsible_row_mfd8Qp",
+        "collapsible_row_QBCCfC",
+        "collapsible_row_JmfEUJ",
+        "collapsible_row_jmBCMr"
+      ],
+      "custom_css": [
+        ".collapsible-none-layout .accordion + .accordion {border-top: 1px solid rgb(209, 209, 209);}",
+        ".accordion__title {font-size: 18px; font-weight: 400;}",
+        ".accordion__content {font-size: 17px; border-top: 1px solid rgb(209, 209, 209); padding-top: 20px;}",
+        "@media screen and (max-width: 989px) {.collapsible-content__heading {line-height: 100%; } .accordion:first-of-type {margin-top: 0px; } .accordion {margin-top: 10px; }}"
+      ],
+      "settings": {
+        "page-width": false,
+        "caption": "",
+        "heading": "Frequently asked questions",
+        "description": "",
+        "heading_size": "h2",
+        "heading_alignment": "left",
+        "layout": "none",
+        "color_scheme": "scheme-2",
+        "container_color_scheme": "",
+        "open_first_collapsible_row": false,
+        "image_ratio": "adapt",
+        "desktop_layout": "image_second",
+        "padding_top": 36,
+        "padding_bottom": 36,
+        "structured_data": false
+      }
+    },
+    "image_with_text_7GK6he": {
+      "type": "image-with-text",
+      "blocks": {
+        "heading_Kxchcz": {
+          "type": "heading",
+          "settings": {
+            "heading": "Unlock the power of personalized menopause care.",
+            "heading_size": "h1"
+          }
+        },
+        "button_R7VmwK": {
+          "type": "button",
+          "settings": {
+            "button_label": "BOOK AN APPOINTMENT",
+            "button_link": "shopify://pages/leaving-versalie",
+            "button_style_secondary": false
+          }
+        }
+      },
+      "block_order": [
+        "heading_Kxchcz",
+        "button_R7VmwK"
+      ],
+      "custom_css": [
+        ".image-with-text {border-top: 10px solid #84d7b9;}",
+        ".image-with-text__grid {border: 1px solid #cdcdc9;}",
+        "h2 {font-size: 50px; margin-bottom: 30px; line-height: 1;}",
+        "@media screen and (min-width: 750px) {.image-with-text__grid--reverse .image-with-text__content {padding-left: 6rem; }}",
+        "@media screen and (max-width: 749px) {h2 {font-size: 32px !important; } .image-with-text_wrapper {padding: 0 20px; }}"
+      ],
+      "settings": {
+        "image": "shopify://shop_images/70f655d22143b80276c1582dadf83607f358b6e6-4128x2615_1_a1b913b7-2aa6-4c12-822b-30bc9b6cdfeb.webp",
+        "image2": "shopify://shop_images/70f655d22143b80276c1582dadf83607f358b6e6-4128x2615_1_190af668-2d3e-4f2f-b7aa-45213eef1207.webp",
+        "height": "adapt",
+        "desktop_image_width": "medium",
+        "layout": "text_first",
+        "desktop_content_position": "middle",
+        "desktop_content_alignment": "left",
+        "content_layout": "no-overlap",
+        "section_color_scheme": "",
+        "color_scheme": "",
+        "image_behavior": "none",
+        "mobile_content_alignment": "left",
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    }
+  },
+  "order": [
+    "sticky_button_QRhQXF",
+    "main",
+    "image_with_text_GQ7Lez",
+    "rich_text_bEEAPF",
+    "multicolumn_steps_QD3f7U",
+    "icon_grid_7A6chW",
+    "custom_liquid_YDkxQP",
+    "rich_text_TV4V73",
+    "columns_with_icons_QkQLqF",
+    "rich_text_nHRQc8",
+    "multicolumn_awGPKK",
+    "available_treatments_MHz7am",
+    "rich_text_imXmV9",
+    "rich_text_w6nqBV",
+    "care_slider_FV4cCx",
+    "comparison_chart_j6RJjd",
+    "collapsible_content_94My4U",
+    "image_with_text_7GK6he"
+  ]
+}

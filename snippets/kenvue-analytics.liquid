@@ -1,0 +1,1844 @@
+<!-- Begin Form View -->
+<script>
+  // Function to observe when a form element is scrolled into view
+  function logMessageOnFormVisible() {
+    // Callback function when the form enters the viewport
+    const callback = (entries, observer) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          const event_name = 'form_view';
+          const event_data = {
+            identifier: entry.target.id,
+            name: entry.target.getAttribute('data-forms-id'),
+            type: 'email',
+          };
+
+          Shopify.analytics.publish(event_name, event_data);
+          console.log(event_data);
+          // Optionally, stop observing after the first trigger
+          observer.unobserve(entry.target);
+        }
+      });
+    };
+
+    // Create a new IntersectionObserver
+    const observer = new IntersectionObserver(callback, {
+      threshold: 0.1, // Adjust this threshold as needed
+    });
+
+    // Select all form elements on the page and observe them
+    const forms = document.querySelectorAll('[data-form-root="true"]');
+    forms.forEach((form) => observer.observe(form));
+  }
+
+  // Initialize the function when the DOM is fully loaded
+  window.addEventListener('DOMContentLoaded', logMessageOnFormVisible);
+</script>
+<!-- End Form Views -->
+
+<!-- Begin Form Start -->
+<script>
+  setTimeout(() => {
+    function listenForClickInShadowRoot() {
+      const appEmbed = document.getElementById('app-embed');
+      if (appEmbed && appEmbed.shadowRoot) {
+        appEmbed.shadowRoot.addEventListener('click', function (event) {
+          const event_name = 'form_start';
+          const event_data = {
+            identifier: appEmbed.parentElement.id,
+            name: appEmbed.parentElement.getAttribute('data-forms-id'),
+            type: 'email',
+          };
+
+          Shopify.analytics.publish(event_name, event_data);
+          console.log(event_data);
+        });
+      }
+    }
+    listenForClickInShadowRoot();
+  }, '3000');
+</script>
+
+<!-- End Form Start -->
+
+<!-- Begin Form Error -->
+<script>
+  setTimeout(() => {
+    function listenForAlertInShadowRoot() {
+      // Get the host element
+      const appEmbed = document.getElementById('app-embed');
+
+      // Ensure the app-embed element exists and has a shadow root
+      if (appEmbed && appEmbed.shadowRoot) {
+        // Create a MutationObserver to watch for new elements
+        const observer = new MutationObserver((mutationsList) => {
+          mutationsList.forEach((mutation) => {
+            // Check for added nodes in the shadow DOM
+            mutation.addedNodes.forEach((node) => {
+              // Ensure the added node is an element and has the role="alert" attribute
+              if (node.nodeType === Node.ELEMENT_NODE && node.getAttribute('role') === 'alert') {
+                const event_name = 'form_error';
+                const event_data = {
+                  error_message: node.innerText, // REQUIRED | string | ex. Phone number should follow the format (xxx) xxx-xxxx, Must be a valid email address
+                  identifier: appEmbed.parentElement.id, // REQUIRED | string | ex. ecp_locator, free_trial
+                  name: appEmbed.parentElement.getAttribute('data-forms-id'), // REQUIRED | string | ex. ecp_locator, free_trial
+                  type: node.previousSibling.firstChild.id,
+                };
+
+                Shopify.analytics.publish(event_name, event_data);
+                console.log(event_data);
+              }
+            });
+          });
+        });
+
+        // Start observing the shadow root for changes in child elements
+        observer.observe(appEmbed.shadowRoot, { childList: true, subtree: true });
+
+        console.log("Observer is set to watch for role='alert' elements.");
+      } else {
+        console.error('No shadow root found for #app-embed');
+      }
+    }
+
+    // Call the function to set up the observer
+    listenForAlertInShadowRoot();
+  }, '1000');
+</script>
+
+<!-- End Form Error -->
+
+<!-- Begin Form Submit -->
+<script>
+  setTimeout(() => {
+    function listenForFormSubmitInShadowRoot() {
+      // Get the host element
+      const appEmbed = document.getElementById("app-embed");
+
+      // Ensure the app-embed element exists and has a shadow root
+      if (appEmbed && appEmbed.shadowRoot) {
+        // Query the form element inside the shadow root
+        const form = appEmbed.shadowRoot.querySelector("form");
+
+        if (form) {
+          // Add a submit event listener to the form
+          form.addEventListener("submit", function(event) {
+
+            const event_name = 'form_complete';
+            const event_data = {
+              identifier: appEmbed.parentElement.id,
+              name: appEmbed.parentElement.getAttribute("data-forms-id"),
+              type: 'email',
+              user_login_state: {% if customer %}'authenticated'{% else %}'anonymous'{% endif %},
+              user_id: {% if customer %}'{% if customer.id %}{{ customer.id }}{% else %}null{% endif %}'{% else %}'null'{% endif %},
+              user_type: {% if customer.orders_count > 0 %}'returning'{% else %}'new'{% endif %},
+              event_form_hashemail: appEmbed.shadowRoot.querySelector("#email").value // contextual | string | ex. b642b4217b34b1e8d3bd915fc65c4452 (MD5)
+            };
+
+            Shopify.analytics.publish(event_name, event_data);
+            console.log(event_data);
+            console.log("Form submitted");
+          });
+
+          console.log("Submit event listener attached to the form.");
+        }
+      }
+    }
+
+    // Call the function to set up the form submit listener
+    listenForFormSubmitInShadowRoot();
+  }, 1000);
+</script>
+
+<!-- End Form Submit -->
+
+<!-- Begin Form Subscribe -->
+<script>
+  setTimeout(() => {
+    function listenForFormSubmitInShadowRoot() {
+      // Get the host element
+      const appEmbed = document.getElementById('app-embed');
+
+      // Ensure the app-embed element exists and has a shadow root
+      if (appEmbed && appEmbed.shadowRoot) {
+        // Query the form element inside the shadow root
+        const form = appEmbed.shadowRoot.querySelector('form');
+
+        if (form) {
+          // Add a submit event listener to the form
+          form.addEventListener('submit', function (event) {
+            const event_name = 'subscribe';
+            const event_data = {
+              identifier: appEmbed.parentElement.id,
+              name: appEmbed.parentElement.getAttribute('data-forms-id'),
+              type: 'newsletter',
+              method: 'email',
+            };
+
+            Shopify.analytics.publish(event_name, event_data);
+            console.log(event_data);
+          });
+
+          console.log('Submit event listener attached to the form.');
+        }
+      }
+    }
+
+    // Call the function to set up the form submit listener
+    listenForFormSubmitInShadowRoot();
+  }, '1000');
+</script>
+
+<!-- End Form Subscribe -->
+
+<!-- Begin View Content -->
+{% if template.name contains 'blog' or template.name contains 'article' %}
+  <script>
+    window.addEventListener('load', (event) => {
+      const event_name = 'view_content';
+      const event_data = {
+        content_type: '{{ template.name }}',
+        identifier: '{{ request.path }}',
+        name: '{% if article.title == blank %}{{ blog.title }}{% else %}{{ article.title }}{% endif %}',
+      };
+
+      Shopify.analytics.publish(event_name, event_data);
+      console.log(event_data);
+    });
+  </script>
+{% endif %}
+
+<!-- End View Content -->
+
+<!-- Begin Select Content -->
+<script>
+  var blog_links = document.querySelectorAll('a[href*="blogs/"]');
+
+  var click = function (a) {
+    const event_name = 'select_content';
+    const event_data = {
+      id: event.target.id,
+      innerText: event.target.innerText,
+      classList: event.target.classList.value,
+      url: event.target.href,
+    };
+
+    Shopify.analytics.publish(event_name, event_data);
+  };
+
+  for (var i = 0; i < blog_links.length; i++) {
+    blog_links[i].addEventListener('click', click, false);
+  }
+</script>
+
+<!-- End Select Content -->
+
+<!-- Begin View Content List -->
+<script>
+  function watchArticleCards() {
+    const observer = new IntersectionObserver((entries, observer) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          const event = new CustomEvent('articleCardInView', { detail: { element: entry.target } });
+          document.dispatchEvent(event);
+          observer.unobserve(entry.target);
+        }
+      });
+    });
+
+    const articleCards = document.querySelectorAll('.article-card');
+    articleCards.forEach((card) => observer.observe(card));
+
+    const mutationObserver = new MutationObserver((mutations) => {
+      mutations.forEach((mutation) => {
+        if (mutation.type === 'childList') {
+          mutation.addedNodes.forEach((node) => {
+            if (node.nodeType === Node.ELEMENT_NODE && node.classList.contains('article-card')) {
+              observer.observe(node);
+            }
+          });
+        }
+      });
+    });
+    mutationObserver.observe(document.body, { childList: true, subtree: true });
+  }
+
+  document.addEventListener('articleCardInView', (event) => {
+    console.log('Article card entered the viewport:', event.detail.element);
+
+    const element = event.detail.element;
+    const elementId = element.id; // Get the element's id
+    const elementText = element.innerText; // Get the element's inner text
+
+    const event_name = 'view_content_list';
+    const event_data = {
+      content_type: 'article',
+      identifier: element.id,
+      name: element.innerText,
+    };
+
+    Shopify.analytics.publish(event_name, event_data);
+    console.log(event_data);
+  });
+
+  watchArticleCards();
+</script>
+<!-- End View Content List -->
+
+<!-- Begin Find Care Click Tracking -->
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    function setupFindCareLinks() {
+      const careLinks = document.querySelectorAll('a[href*="/pages/versalie-care-directory"]');
+
+      careLinks.forEach((link) => {
+        link.addEventListener('click', function (event) {
+          const linkUrl = link.getAttribute('href') || '';
+
+          window.dataLayer = window.dataLayer || [];
+          window.dataLayer.push({ event_data: null });
+          window.dataLayer.push({
+            event: 'find_care_click',
+            event_data: {
+              identifier: link.id || 'find_care_link',
+              name: 'care_directory_find_care_click',
+              link_classes: link.className,
+              link_id: link.id || '',
+              link_text: link.innerText.trim(),
+              link_url: linkUrl,
+              outbound: false,
+              protocol: 'https',
+            },
+          });
+
+          console.log('Find care link clicked:', {
+            name: 'care_directory_find_care_click',
+            link_text: link.innerText.trim(),
+            link_url: linkUrl,
+          });
+
+          if (typeof Shopify !== 'undefined' && Shopify.analytics) {
+            Shopify.analytics.publish('find_care_click', {
+              identifier: link.id || 'find_care_link',
+              name: 'care_directory_find_care_click',
+              url: linkUrl,
+            });
+          }
+        });
+      });
+    }
+
+    function initializeTracking() {
+      console.log('Setting up find care click tracking');
+      setupFindCareLinks();
+    }
+
+    initializeTracking();
+  });
+</script>
+<!-- End Find Care Click Tracking -->
+
+<!-- Begin View Care Listing -->
+<script>
+  function watchServiceCards() {
+    const observer = new IntersectionObserver((entries, observer) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          const event = new CustomEvent('serviceCardInView', { detail: { element: entry.target } });
+          document.dispatchEvent(event);
+          observer.unobserve(entry.target);
+        }
+      });
+    });
+
+    const serviceCards = document.querySelectorAll('li.care-directory__card');
+    console.log('Found service cards:', serviceCards.length);
+    serviceCards.forEach((card) => observer.observe(card));
+
+    const mutationObserver = new MutationObserver((mutations) => {
+      mutations.forEach((mutation) => {
+        if (mutation.type === 'childList') {
+          mutation.addedNodes.forEach((node) => {
+            if (node.nodeType === Node.ELEMENT_NODE && node.classList.contains('care-directory__card')) {
+              observer.observe(node);
+            }
+          });
+        }
+      });
+    });
+    mutationObserver.observe(document.body, { childList: true, subtree: true });
+  }
+
+  document.addEventListener('serviceCardInView', (event) => {
+    console.log('Service card entered the viewport:', event.detail.element);
+
+    const element = event.detail.element;
+    const serviceId = element.id || 'service_card';
+    const serviceName = element.querySelector('.care-directory__card-body-title')?.innerText || 'Care Service';
+
+    const event_name = 'view_content_list';
+    const event_data = {
+      list_type: 'care_directory_service_cards',
+      identifier: serviceId,
+      name: 'care_directory_listing_view',
+    };
+
+    Shopify.analytics.publish(event_name, event_data);
+    console.log(event_data);
+  });
+
+  watchServiceCards();
+</script>
+<!-- End View Care Listing -->
+
+<!-- Begin Care Directory Clicks -->
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    function setupVisitCareLinks() {
+      const visitButtons = document.querySelectorAll('.care-directory__card-header-button');
+
+      visitButtons.forEach((button) => {
+        button.addEventListener('click', function (event) {
+          const serviceCard = button.closest('.care-directory__card');
+          const serviceName =
+            serviceCard?.querySelector('.care-directory__card-body-title')?.innerText || 'Care Service';
+          const linkUrl = button.getAttribute('href') || '';
+
+          window.dataLayer = window.dataLayer || [];
+          window.dataLayer.push({ event_data: null });
+          window.dataLayer.push({
+            event: 'visit_care_click',
+            event_data: {
+              identifier: serviceCard?.id || 'service_card',
+              name: 'care_directory_visit_care_click',
+              link_classes: button.className,
+              link_id: button.id || '',
+              link_text: button.innerText.trim(),
+              link_url: linkUrl,
+              outbound: true,
+              protocol: 'https',
+            },
+          });
+
+          console.log('Visit care link clicked:', {
+            identifier: serviceCard?.id || 'service_card',
+            name: 'care_directory_visit_care_click',
+            link_text: button.innerText.trim(),
+            link_url: linkUrl,
+          });
+
+          if (typeof Shopify !== 'undefined' && Shopify.analytics) {
+            Shopify.analytics.publish('visit_care_link', {
+              identifier: serviceCard?.id || 'service_card',
+              name: 'care_directory_visit_care_click',
+              url: linkUrl,
+            });
+          }
+        });
+      });
+
+      const bannerButton = document.querySelector('.care-directory__banner-button');
+      if (bannerButton) {
+        bannerButton.addEventListener('click', function (event) {
+          const linkUrl = bannerButton.getAttribute('href') || '';
+
+          window.dataLayer = window.dataLayer || [];
+          window.dataLayer.push({ event_data: null });
+          window.dataLayer.push({
+            event: 'visit_care_click',
+            event_data: {
+              identifier: bannerButton.id || 'banner_button',
+              name: 'care_directory_visit_care_click',
+              link_classes: bannerButton.className,
+              link_id: bannerButton.id || '',
+              link_text: bannerButton.innerText.trim(),
+              link_url: linkUrl,
+              outbound: true,
+              protocol: 'https',
+            },
+          });
+
+          if (typeof Shopify !== 'undefined' && Shopify.analytics) {
+            Shopify.analytics.publish('visit_care_link', {
+              identifier: bannerButton.id || 'banner_button',
+              name: 'care_directory_visit_care_click',
+              url: linkUrl,
+            });
+          }
+        });
+      }
+    }
+
+    function setupModalButtons() {
+      const observer = new MutationObserver(function (mutations) {
+        mutations.forEach(function (mutation) {
+          if (mutation.type === 'childList' && mutation.addedNodes.length > 0) {
+            for (let i = 0; i < mutation.addedNodes.length; i++) {
+              const node = mutation.addedNodes[i];
+              if (node.nodeType === Node.ELEMENT_NODE && node.id === 'redirect-consent-modal') {
+                setupModalEventListeners(node);
+                observer.disconnect();
+                break;
+              }
+            }
+          }
+        });
+      });
+
+      observer.observe(document.body, {
+        childList: true,
+        subtree: true,
+      });
+
+      const existingModal = document.getElementById('redirect-consent-modal');
+      if (existingModal) {
+        setupModalEventListeners(existingModal);
+      }
+    }
+
+    function setupModalEventListeners(modal) {
+      console.log('Setting up modal event listeners');
+
+      const proceedButton = modal.querySelector('#proceed-button');
+      if (proceedButton) {
+        proceedButton.addEventListener('click', function () {
+          // Intentamos obtener la URL actual que se está abriendo
+          const currentUrl = window.currentUrl || ''; // Asumiendo que tu script almacena la URL actual en window.currentUrl
+
+          window.dataLayer = window.dataLayer || [];
+          window.dataLayer.push({ event_data: null });
+          window.dataLayer.push({
+            event: 'click',
+            event_data: {
+              identifier: 'proceed-button',
+              name: 'care_directory_vendor_exit',
+              link_classes: proceedButton.className,
+              link_id: 'proceed-button',
+              link_text: "Yes, Let's Go",
+              link_url: currentUrl,
+              outbound: true,
+              protocol: 'https',
+            },
+          });
+
+          console.log('Vendor exit confirmed:', {
+            name: 'care_directory_vendor_exit',
+            link_text: "Yes, Let's Go",
+            link_url: currentUrl,
+          });
+
+          if (typeof Shopify !== 'undefined' && Shopify.analytics) {
+            Shopify.analytics.publish('care_vendor_exit', {
+              identifier: 'proceed-button',
+              name: 'care_directory_vendor_exit',
+              url: currentUrl,
+            });
+          }
+        });
+      }
+
+      const stayButton = modal.querySelector('#stay-button');
+      if (stayButton) {
+        stayButton.addEventListener('click', function () {
+          window.dataLayer = window.dataLayer || [];
+          window.dataLayer.push({ event_data: null });
+          window.dataLayer.push({
+            event: 'click',
+            event_data: {
+              identifier: 'stay-button',
+              name: 'care_directory_back_to_care',
+              link_classes: stayButton.className,
+              link_id: 'stay-button',
+              link_text: 'No, Go Back',
+              link_url: window.location.href,
+              outbound: false,
+              protocol: 'https',
+            },
+          });
+
+          console.log('Back to care clicked:', {
+            name: 'care_directory_back_to_care',
+            link_text: 'No, Go Back',
+          });
+
+          if (typeof Shopify !== 'undefined' && Shopify.analytics) {
+            Shopify.analytics.publish('return_to_care_click', {
+              identifier: 'stay-button',
+              name: 'care_directory_back_to_care',
+            });
+          }
+        });
+      }
+    }
+
+    function patchModalScript() {
+      window.currentUrl = '';
+    }
+
+    function initializeTracking() {
+      if (
+        document.querySelector('.care-directory__card') ||
+        document.querySelector('.care-directory') ||
+        window.location.pathname.includes('care')
+      ) {
+        console.log('Setting up care directory click tracking');
+        patchModalScript();
+        setupVisitCareLinks();
+        setupModalButtons();
+      }
+    }
+
+    initializeTracking();
+  });
+</script>
+<!-- End Care Directory Clicks -->
+
+<!-- Begin View Content -->
+<script>
+  var article_links = document.querySelectorAll('a[href*="blogs/learn"]');
+
+  var click = function (event) {
+    const event_name = 'view_content';
+    const event_data = {
+      content_type: 'article',
+      identifier: event.target.href,
+      name: event.target.innerText,
+    };
+
+    Shopify.analytics.publish(event_name, event_data);
+    console.log(event_data);
+  };
+
+  for (var i = 0; i < article_links.length; i++) {
+    article_links[i].addEventListener('click', click, false);
+  }
+</script>
+
+<!-- End View Content -->
+
+<!-- GA4 Loop -->
+
+<script>
+  /**
+   * Generates a unique hash for a given object.
+   * This is used to identify events uniquely and avoid processing duplicates.
+   *
+   * @param {Object} obj - The object to hash.
+   * @returns {string} The generated hash as a hexadecimal string.
+   */
+  function hashObject(obj) {
+    const str = JSON.stringify(obj);
+    let hash1 = 5381,
+      hash2 = 52711;
+    for (let i = 0; i < str.length; i++) {
+      hash1 = (hash1 * 33) ^ str.charCodeAt(i);
+      hash2 = (hash2 * 33) ^ str.charCodeAt(i);
+    }
+    return ((hash1 >>> 0).toString(16) + (hash2 >>> 0).toString(16)).padStart(16, '0');
+  }
+
+  /**
+   * Sets up a listener for the DOMContentLoaded event to monitor the dataLayer
+   * for new events and publish unique events to Shopify analytics.
+   */
+  document.addEventListener('DOMContentLoaded', () => {
+    // Set to keep track of processed data layer event IDs.
+    const processedDataLayerEvents = new Set();
+
+    // Monitor the dataLayer every second for new events.
+    setInterval(() => {
+      const dataLayer = window.dataLayer || [];
+
+      dataLayer.forEach((dataLayerEvent) => {
+        // Generate a unique ID for the dataLayer event.
+        const dataLayerEventId = hashObject(dataLayerEvent);
+
+        // Check if the event has already been processed.
+        if (!processedDataLayerEvents.has(dataLayerEventId)) {
+          processedDataLayerEvents.add(dataLayerEventId);
+
+          let ignoreDataLayerEvent = false;
+
+          // Conditions to ignore specific dataLayer events based on their name.
+          if (
+            dataLayerEvent?.event &&
+            typeof dataLayerEvent.event === 'string' &&
+            (dataLayerEvent.event.toLowerCase().includes('onetrust') ||
+              dataLayerEvent.event.toLowerCase().includes('optanon'))
+          ) {
+            ignoreDataLayerEvent = true;
+          }
+
+          // Ignore consent events.
+          if (dataLayerEvent?.[0] === 'consent') ignoreDataLayerEvent = true;
+
+          // Ignore Yieldify events.
+          if (
+            dataLayerEvent?.event &&
+            typeof dataLayerEvent.event === 'string' &&
+            dataLayerEvent.event.toLowerCase().startsWith('yieldify_')
+          ) {
+            ignoreDataLayerEvent = true;
+          }
+
+          // Define the event name and data to be published.
+          const event_name = 'propagate_data_layer_event';
+          const event_data = { dataLayerEvent: JSON.stringify(dataLayerEvent) };
+
+          // Publish the event to Shopify analytics if available and not ignored.
+          if (typeof Shopify !== 'undefined' && Shopify.analytics && !ignoreDataLayerEvent) {
+            Shopify.analytics.publish(event_name, event_data);
+          }
+        }
+      });
+    }, 1000);
+  });
+</script>
+<!-- Begin Form View -->
+<script>
+  // Function to observe when a form element is scrolled into view
+  function logMessageOnFormVisible() {
+    // Callback function when the form enters the viewport
+    const callback = (entries, observer) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          const event_name = 'form_view';
+          const event_data = {
+            identifier: entry.target.id,
+            name: entry.target.getAttribute('data-forms-id'),
+            type: 'email',
+          };
+
+          Shopify.analytics.publish(event_name, event_data);
+          console.log(event_data);
+          // Optionally, stop observing after the first trigger
+          observer.unobserve(entry.target);
+        }
+      });
+    };
+
+    // Create a new IntersectionObserver
+    const observer = new IntersectionObserver(callback, {
+      threshold: 0.1, // Adjust this threshold as needed
+    });
+
+    // Select all form elements on the page and observe them
+    const forms = document.querySelectorAll('[data-form-root="true"]');
+    forms.forEach((form) => observer.observe(form));
+  }
+
+  // Initialize the function when the DOM is fully loaded
+  window.addEventListener('DOMContentLoaded', logMessageOnFormVisible);
+</script>
+<!-- End Form Views -->
+
+<!-- Begin Form Start -->
+<script>
+  setTimeout(() => {
+    function listenForClickInShadowRoot() {
+      const appEmbed = document.getElementById('app-embed');
+      if (appEmbed && appEmbed.shadowRoot) {
+        appEmbed.shadowRoot.addEventListener('click', function (event) {
+          const event_name = 'form_start';
+          const event_data = {
+            identifier: appEmbed.parentElement.id,
+            name: appEmbed.parentElement.getAttribute('data-forms-id'),
+            type: 'email',
+          };
+
+          Shopify.analytics.publish(event_name, event_data);
+          console.log(event_data);
+        });
+      }
+    }
+    listenForClickInShadowRoot();
+  }, '3000');
+</script>
+
+<!-- End Form Start -->
+
+<!-- Begin Form Error -->
+<script>
+  setTimeout(() => {
+    function listenForAlertInShadowRoot() {
+      // Get the host element
+      const appEmbed = document.getElementById('app-embed');
+
+      // Ensure the app-embed element exists and has a shadow root
+      if (appEmbed && appEmbed.shadowRoot) {
+        // Create a MutationObserver to watch for new elements
+        const observer = new MutationObserver((mutationsList) => {
+          mutationsList.forEach((mutation) => {
+            // Check for added nodes in the shadow DOM
+            mutation.addedNodes.forEach((node) => {
+              // Ensure the added node is an element and has the role="alert" attribute
+              if (node.nodeType === Node.ELEMENT_NODE && node.getAttribute('role') === 'alert') {
+                const event_name = 'form_error';
+                const event_data = {
+                  error_message: node.innerText, // REQUIRED | string | ex. Phone number should follow the format (xxx) xxx-xxxx, Must be a valid email address
+                  identifier: appEmbed.parentElement.id, // REQUIRED | string | ex. ecp_locator, free_trial
+                  name: appEmbed.parentElement.getAttribute('data-forms-id'), // REQUIRED | string | ex. ecp_locator, free_trial
+                  type: node.previousSibling.firstChild.id,
+                };
+
+                Shopify.analytics.publish(event_name, event_data);
+                console.log(event_data);
+              }
+            });
+          });
+        });
+
+        // Start observing the shadow root for changes in child elements
+        observer.observe(appEmbed.shadowRoot, { childList: true, subtree: true });
+
+        console.log("Observer is set to watch for role='alert' elements.");
+      } else {
+        console.error('No shadow root found for #app-embed');
+      }
+    }
+
+    // Call the function to set up the observer
+    listenForAlertInShadowRoot();
+  }, '1000');
+</script>
+
+<!-- End Form Error -->
+
+<!-- Begin Form Submit -->
+<script>
+  setTimeout(() => {
+    function listenForFormSubmitInShadowRoot() {
+      // Get the host element
+      const appEmbed = document.getElementById("app-embed");
+
+      // Ensure the app-embed element exists and has a shadow root
+      if (appEmbed && appEmbed.shadowRoot) {
+        // Query the form element inside the shadow root
+        const form = appEmbed.shadowRoot.querySelector("form");
+
+        if (form) {
+          // Add a submit event listener to the form
+          form.addEventListener("submit", function(event) {
+
+            const event_name = 'form_complete';
+            const event_data = {
+              identifier: appEmbed.parentElement.id,
+              name: appEmbed.parentElement.getAttribute("data-forms-id"),
+              type: 'email',
+              user_login_state: {% if customer %}'authenticated'{% else %}'anonymous'{% endif %},
+              user_id: {% if customer %}'{% if customer.id %}{{ customer.id }}{% else %}null{% endif %}'{% else %}'null'{% endif %},
+              user_type: {% if customer.orders_count > 0 %}'returning'{% else %}'new'{% endif %},
+              event_form_hashemail: appEmbed.shadowRoot.querySelector("#email").value // contextual | string | ex. b642b4217b34b1e8d3bd915fc65c4452 (MD5)
+            };
+
+            Shopify.analytics.publish(event_name, event_data);
+            console.log(event_data);
+            console.log("Form submitted");
+          });
+
+          console.log("Submit event listener attached to the form.");
+        }
+      }
+    }
+
+    // Call the function to set up the form submit listener
+    listenForFormSubmitInShadowRoot();
+  }, 1000);
+</script>
+
+<!-- End Form Submit -->
+
+<!-- Begin Form Subscribe -->
+<script>
+  setTimeout(() => {
+    function listenForFormSubmitInShadowRoot() {
+      // Get the host element
+      const appEmbed = document.getElementById('app-embed');
+
+      // Ensure the app-embed element exists and has a shadow root
+      if (appEmbed && appEmbed.shadowRoot) {
+        // Query the form element inside the shadow root
+        const form = appEmbed.shadowRoot.querySelector('form');
+
+        if (form) {
+          // Add a submit event listener to the form
+          form.addEventListener('submit', function (event) {
+            const event_name = 'subscribe';
+            const event_data = {
+              identifier: appEmbed.parentElement.id,
+              name: appEmbed.parentElement.getAttribute('data-forms-id'),
+              type: 'newsletter',
+              method: 'email',
+            };
+
+            Shopify.analytics.publish(event_name, event_data);
+            console.log(event_data);
+          });
+
+          console.log('Submit event listener attached to the form.');
+        }
+      }
+    }
+
+    // Call the function to set up the form submit listener
+    listenForFormSubmitInShadowRoot();
+  }, '1000');
+</script>
+
+<!-- End Form Subscribe -->
+
+<!-- Begin View Content -->
+{% if template.name contains 'blog' or template.name contains 'article' %}
+  <script>
+    window.addEventListener('load', (event) => {
+      const event_name = 'view_content';
+      const event_data = {
+        content_type: '{{ template.name }}',
+        identifier: '{{ request.path }}',
+        name: '{% if article.title == blank %}{{ blog.title }}{% else %}{{ article.title }}{% endif %}',
+      };
+
+      Shopify.analytics.publish(event_name, event_data);
+      console.log(event_data);
+    });
+  </script>
+{% endif %}
+
+<!-- End View Content -->
+
+<!-- Begin Select Content -->
+<script>
+  var blog_links = document.querySelectorAll('a[href*="blogs/"]');
+
+  var click = function (a) {
+    const event_name = 'select_content';
+    const event_data = {
+      id: event.target.id,
+      innerText: event.target.innerText,
+      classList: event.target.classList.value,
+      url: event.target.href,
+    };
+
+    Shopify.analytics.publish(event_name, event_data);
+  };
+
+  for (var i = 0; i < blog_links.length; i++) {
+    blog_links[i].addEventListener('click', click, false);
+  }
+</script>
+
+<!-- End Select Content -->
+
+<!-- Begin View Content List -->
+<script>
+  function watchArticleCards() {
+    const observer = new IntersectionObserver((entries, observer) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          const event = new CustomEvent('articleCardInView', { detail: { element: entry.target } });
+          document.dispatchEvent(event);
+          observer.unobserve(entry.target);
+        }
+      });
+    });
+
+    const articleCards = document.querySelectorAll('.article-card');
+    articleCards.forEach((card) => observer.observe(card));
+
+    const mutationObserver = new MutationObserver((mutations) => {
+      mutations.forEach((mutation) => {
+        if (mutation.type === 'childList') {
+          mutation.addedNodes.forEach((node) => {
+            if (node.nodeType === Node.ELEMENT_NODE && node.classList.contains('article-card')) {
+              observer.observe(node);
+            }
+          });
+        }
+      });
+    });
+    mutationObserver.observe(document.body, { childList: true, subtree: true });
+  }
+
+  document.addEventListener('articleCardInView', (event) => {
+    console.log('Article card entered the viewport:', event.detail.element);
+
+    const element = event.detail.element;
+    const elementId = element.id; // Get the element's id
+    const elementText = element.innerText; // Get the element's inner text
+
+    const event_name = 'view_content_list';
+    const event_data = {
+      content_type: 'article',
+      identifier: element.id,
+      name: element.innerText,
+    };
+
+    Shopify.analytics.publish(event_name, event_data);
+    console.log(event_data);
+  });
+
+  watchArticleCards();
+</script>
+<!-- End View Content List -->
+
+<!-- Begin Find Care Click Tracking -->
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    function setupFindCareLinks() {
+      const careLinks = document.querySelectorAll('a[href*="/pages/versalie-care-directory"]');
+
+      careLinks.forEach((link) => {
+        link.addEventListener('click', function (event) {
+          const linkUrl = link.getAttribute('href') || '';
+
+          window.dataLayer = window.dataLayer || [];
+          window.dataLayer.push({ event_data: null });
+          window.dataLayer.push({
+            event: 'find_care_click',
+            event_data: {
+              identifier: link.id || 'find_care_link',
+              name: 'care_directory_find_care_click',
+              link_classes: link.className,
+              link_id: link.id || '',
+              link_text: link.innerText.trim(),
+              link_url: linkUrl,
+              outbound: false,
+              protocol: 'https',
+            },
+          });
+
+          console.log('Find care link clicked:', {
+            name: 'care_directory_find_care_click',
+            link_text: link.innerText.trim(),
+            link_url: linkUrl,
+          });
+
+          if (typeof Shopify !== 'undefined' && Shopify.analytics) {
+            Shopify.analytics.publish('find_care_click', {
+              identifier: link.id || 'find_care_link',
+              name: 'care_directory_find_care_click',
+              url: linkUrl,
+            });
+          }
+        });
+      });
+    }
+
+    function initializeTracking() {
+      console.log('Setting up find care click tracking');
+      setupFindCareLinks();
+    }
+
+    initializeTracking();
+  });
+</script>
+<!-- End Find Care Click Tracking -->
+
+<!-- Begin View Care Listing -->
+<script>
+  function watchServiceCards() {
+    const observer = new IntersectionObserver((entries, observer) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          const event = new CustomEvent('serviceCardInView', { detail: { element: entry.target } });
+          document.dispatchEvent(event);
+          observer.unobserve(entry.target);
+        }
+      });
+    });
+
+    const serviceCards = document.querySelectorAll('li.care-directory__card');
+    console.log('Found service cards:', serviceCards.length);
+    serviceCards.forEach((card) => observer.observe(card));
+
+    const mutationObserver = new MutationObserver((mutations) => {
+      mutations.forEach((mutation) => {
+        if (mutation.type === 'childList') {
+          mutation.addedNodes.forEach((node) => {
+            if (node.nodeType === Node.ELEMENT_NODE && node.classList.contains('care-directory__card')) {
+              observer.observe(node);
+            }
+          });
+        }
+      });
+    });
+    mutationObserver.observe(document.body, { childList: true, subtree: true });
+  }
+
+  document.addEventListener('serviceCardInView', (event) => {
+    console.log('Service card entered the viewport:', event.detail.element);
+
+    const element = event.detail.element;
+    const serviceId = element.id || 'service_card';
+    const serviceName = element.querySelector('.care-directory__card-body-title')?.innerText || 'Care Service';
+
+    const event_name = 'view_content_list';
+    const event_data = {
+      list_type: 'care_directory_service_cards',
+      identifier: serviceId,
+      name: 'care_directory_listing_view',
+    };
+
+    Shopify.analytics.publish(event_name, event_data);
+    console.log(event_data);
+  });
+
+  watchServiceCards();
+</script>
+<!-- End View Care Listing -->
+
+<!-- Begin Care Directory Clicks -->
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    function setupVisitCareLinks() {
+      const visitButtons = document.querySelectorAll('.care-directory__card-header-button');
+
+      visitButtons.forEach((button) => {
+        button.addEventListener('click', function (event) {
+          const serviceCard = button.closest('.care-directory__card');
+          const serviceName =
+            serviceCard?.querySelector('.care-directory__card-body-title')?.innerText || 'Care Service';
+          const linkUrl = button.getAttribute('href') || '';
+
+          window.dataLayer = window.dataLayer || [];
+          window.dataLayer.push({ event_data: null });
+          window.dataLayer.push({
+            event: 'visit_care_click',
+            event_data: {
+              identifier: serviceCard?.id || 'service_card',
+              name: 'care_directory_visit_care_click',
+              link_classes: button.className,
+              link_id: button.id || '',
+              link_text: button.innerText.trim(),
+              link_url: linkUrl,
+              outbound: true,
+              protocol: 'https',
+            },
+          });
+
+          console.log('Visit care link clicked:', {
+            identifier: serviceCard?.id || 'service_card',
+            name: 'care_directory_visit_care_click',
+            link_text: button.innerText.trim(),
+            link_url: linkUrl,
+          });
+
+          if (typeof Shopify !== 'undefined' && Shopify.analytics) {
+            Shopify.analytics.publish('visit_care_link', {
+              identifier: serviceCard?.id || 'service_card',
+              name: 'care_directory_visit_care_click',
+              url: linkUrl,
+            });
+          }
+        });
+      });
+
+      const bannerButton = document.querySelector('.care-directory__banner-button');
+      if (bannerButton) {
+        bannerButton.addEventListener('click', function (event) {
+          const linkUrl = bannerButton.getAttribute('href') || '';
+
+          window.dataLayer = window.dataLayer || [];
+          window.dataLayer.push({ event_data: null });
+          window.dataLayer.push({
+            event: 'visit_care_click',
+            event_data: {
+              identifier: bannerButton.id || 'banner_button',
+              name: 'care_directory_visit_care_click',
+              link_classes: bannerButton.className,
+              link_id: bannerButton.id || '',
+              link_text: bannerButton.innerText.trim(),
+              link_url: linkUrl,
+              outbound: true,
+              protocol: 'https',
+            },
+          });
+
+          if (typeof Shopify !== 'undefined' && Shopify.analytics) {
+            Shopify.analytics.publish('visit_care_link', {
+              identifier: bannerButton.id || 'banner_button',
+              name: 'care_directory_visit_care_click',
+              url: linkUrl,
+            });
+          }
+        });
+      }
+    }
+
+    function setupModalButtons() {
+      const observer = new MutationObserver(function (mutations) {
+        mutations.forEach(function (mutation) {
+          if (mutation.type === 'childList' && mutation.addedNodes.length > 0) {
+            for (let i = 0; i < mutation.addedNodes.length; i++) {
+              const node = mutation.addedNodes[i];
+              if (node.nodeType === Node.ELEMENT_NODE && node.id === 'redirect-consent-modal') {
+                setupModalEventListeners(node);
+                observer.disconnect();
+                break;
+              }
+            }
+          }
+        });
+      });
+
+      observer.observe(document.body, {
+        childList: true,
+        subtree: true,
+      });
+
+      const existingModal = document.getElementById('redirect-consent-modal');
+      if (existingModal) {
+        setupModalEventListeners(existingModal);
+      }
+    }
+
+    function setupModalEventListeners(modal) {
+      console.log('Setting up modal event listeners');
+
+      const proceedButton = modal.querySelector('#proceed-button');
+      if (proceedButton) {
+        proceedButton.addEventListener('click', function () {
+          // Intentamos obtener la URL actual que se está abriendo
+          const currentUrl = window.currentUrl || ''; // Asumiendo que tu script almacena la URL actual en window.currentUrl
+
+          window.dataLayer = window.dataLayer || [];
+          window.dataLayer.push({ event_data: null });
+          window.dataLayer.push({
+            event: 'click',
+            event_data: {
+              identifier: 'proceed-button',
+              name: 'care_directory_vendor_exit',
+              link_classes: proceedButton.className,
+              link_id: 'proceed-button',
+              link_text: "Yes, Let's Go",
+              link_url: currentUrl,
+              outbound: true,
+              protocol: 'https',
+            },
+          });
+
+          console.log('Vendor exit confirmed:', {
+            name: 'care_directory_vendor_exit',
+            link_text: "Yes, Let's Go",
+            link_url: currentUrl,
+          });
+
+          if (typeof Shopify !== 'undefined' && Shopify.analytics) {
+            Shopify.analytics.publish('care_vendor_exit', {
+              identifier: 'proceed-button',
+              name: 'care_directory_vendor_exit',
+              url: currentUrl,
+            });
+          }
+        });
+      }
+
+      const stayButton = modal.querySelector('#stay-button');
+      if (stayButton) {
+        stayButton.addEventListener('click', function () {
+          window.dataLayer = window.dataLayer || [];
+          window.dataLayer.push({ event_data: null });
+          window.dataLayer.push({
+            event: 'click',
+            event_data: {
+              identifier: 'stay-button',
+              name: 'care_directory_back_to_care',
+              link_classes: stayButton.className,
+              link_id: 'stay-button',
+              link_text: 'No, Go Back',
+              link_url: window.location.href,
+              outbound: false,
+              protocol: 'https',
+            },
+          });
+
+          console.log('Back to care clicked:', {
+            name: 'care_directory_back_to_care',
+            link_text: 'No, Go Back',
+          });
+
+          if (typeof Shopify !== 'undefined' && Shopify.analytics) {
+            Shopify.analytics.publish('return_to_care_click', {
+              identifier: 'stay-button',
+              name: 'care_directory_back_to_care',
+            });
+          }
+        });
+      }
+    }
+
+    function patchModalScript() {
+      window.currentUrl = '';
+    }
+
+    function initializeTracking() {
+      if (
+        document.querySelector('.care-directory__card') ||
+        document.querySelector('.care-directory') ||
+        window.location.pathname.includes('care')
+      ) {
+        console.log('Setting up care directory click tracking');
+        patchModalScript();
+        setupVisitCareLinks();
+        setupModalButtons();
+      }
+    }
+
+    initializeTracking();
+  });
+</script>
+<!-- End Care Directory Clicks -->
+
+<!-- Begin Search Event Tracking -->
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    console.log('Setting up search event tracking');
+
+    // Function to publish search event to Shopify Analytics
+    function publishSearchEvent(searchTerm, source) {
+      if (!searchTerm || !searchTerm.trim()) {
+        console.log('Search event not published: empty search term');
+        return;
+      }
+
+      const cleanTerm = searchTerm.trim();
+      console.log(`Search initiated from ${source} with term:`, cleanTerm);
+
+      if (typeof Shopify !== 'undefined' && Shopify.analytics) {
+        const event_name = 'search_submitted';
+        const event_data = {
+          search_term: cleanTerm,
+        };
+
+        Shopify.analytics.publish(event_name, event_data);
+        console.log('Search event published to Shopify Analytics:', event_data);
+      } else {
+        console.log('Shopify Analytics not available');
+      }
+    }
+
+    // Track search form submissions (Enter key + search button clicks)
+    function setupSearchFormTracking() {
+      const searchForms = document.querySelectorAll('form[action*="/search"]');
+
+      searchForms.forEach((form) => {
+        const searchInput = form.querySelector('input[type="search"], input[name="q"]');
+
+        if (searchInput) {
+          // Track form submission (covers Enter key)
+          form.addEventListener('submit', function (event) {
+            const searchTerm = searchInput.value;
+            if (searchTerm && searchTerm.trim()) {
+              publishSearchEvent(searchTerm, 'form_submit');
+            }
+          });
+
+          // Track search button clicks
+          const searchButton = form.querySelector('button[type="submit"], .search__button');
+          if (searchButton) {
+            searchButton.addEventListener('click', function (event) {
+              const searchTerm = searchInput.value;
+              if (searchTerm && searchTerm.trim()) {
+                publishSearchEvent(searchTerm, 'search_button');
+              }
+            });
+          }
+        }
+      });
+
+      console.log(`Search form tracking set up for ${searchForms.length} forms`);
+    }
+
+    // Track "See all results" link clicks
+    function setupSeeAllResultsTracking() {
+      // Function to setup click tracking for "See all results" links
+      function attachSeeAllResultsListeners() {
+        const seeAllLinks = document.querySelectorAll('a[href*="/search"]');
+
+        seeAllLinks.forEach((link) => {
+          // Check if this link contains "See all results" or similar text
+          if (
+            link.textContent.toLowerCase().includes('see all') ||
+            link.textContent.toLowerCase().includes('view all') ||
+            link.classList.contains('predictive-search__item') ||
+            link.closest('.predictive-search__results-count')
+          ) {
+            // Avoid adding multiple listeners
+            if (!link.hasAttribute('data-search-tracked')) {
+              link.setAttribute('data-search-tracked', 'true');
+
+              link.addEventListener('click', function (event) {
+                // Extract search term from URL
+                const url = new URL(link.href);
+                const searchTerm = url.searchParams.get('q');
+
+                if (searchTerm) {
+                  publishSearchEvent(searchTerm, 'see_all_results');
+                }
+              });
+            }
+          }
+        });
+      }
+
+      // Initial setup
+      attachSeeAllResultsListeners();
+
+      // Watch for dynamically added content (predictive search results)
+      const observer = new MutationObserver((mutations) => {
+        mutations.forEach((mutation) => {
+          if (mutation.type === 'childList' && mutation.addedNodes.length > 0) {
+            // Check if predictive search results were added
+            mutation.addedNodes.forEach((node) => {
+              if (node.nodeType === Node.ELEMENT_NODE) {
+                if (
+                  node.querySelector &&
+                  (node.querySelector('.predictive-search') ||
+                    node.classList.contains('predictive-search') ||
+                    node.querySelector('a[href*="/search"]'))
+                ) {
+                  // Re-attach listeners to new content
+                  setTimeout(attachSeeAllResultsListeners, 100);
+                }
+              }
+            });
+          }
+        });
+      });
+
+      observer.observe(document.body, {
+        childList: true,
+        subtree: true,
+      });
+
+      console.log('See all results tracking set up with mutation observer');
+    }
+
+    // Track predictive search interactions
+    function setupPredictiveSearchTracking() {
+      // Track clicks on search suggestions/queries
+      document.addEventListener('click', function (event) {
+        const target = event.target;
+        const searchItem = target.matches('.predictive-search__item')
+          ? target
+          : target.closest('.predictive-search__item');
+
+        if (searchItem) {
+          let searchTerm = '';
+          let searchSource = 'predictive_search_suggestion';
+
+          // Extraer término de la URL (más confiable)
+          if (searchItem.href) {
+            try {
+              const url = new URL(searchItem.href);
+              searchTerm = url.searchParams.get('q');
+            } catch (e) {
+              console.log('Error parsing URL:', e);
+            }
+          }
+
+          // Fallback: extraer del texto pero limpiarlo
+          if (!searchTerm) {
+            searchTerm = searchItem.textContent.trim();
+            // Limpiar texto con formato o HTML
+            searchTerm = searchTerm.replace(/\s+/g, ' ').trim();
+          }
+
+          // Determinar el tipo de click más específico
+          if (searchItem.closest('.suggested-terms-initial')) {
+            searchSource = 'popular_search_term';
+          } else if (searchItem.closest('#predictive-search-results-queries-list')) {
+            searchSource = 'search_suggestion_query';
+          } else if (searchItem.closest('.predictive-search__results-count')) {
+            searchSource = 'see_all_results';
+          }
+
+          if (searchTerm) {
+            console.log(`Predictive search click detected - Source: ${searchSource}, Term: "${searchTerm}"`);
+            publishSearchEvent(searchTerm, searchSource);
+          }
+        }
+      });
+
+      console.log('Predictive search interaction tracking set up');
+    }
+
+    // Initialize all tracking
+    function initializeSearchTracking() {
+      setupSearchFormTracking();
+      setupSeeAllResultsTracking();
+      setupPredictiveSearchTracking();
+
+      console.log('Search event tracking fully initialized');
+    }
+
+    // Start tracking
+    initializeSearchTracking();
+
+    // Re-initialize on page changes (for SPA-like behavior)
+    let lastUrl = location.href;
+    new MutationObserver(() => {
+      const url = location.href;
+      if (url !== lastUrl) {
+        lastUrl = url;
+        setTimeout(initializeSearchTracking, 500);
+      }
+    }).observe(document, { subtree: true, childList: true });
+  });
+</script>
+<!-- End Search Event Tracking -->
+
+<!-- Begin View Search Results Tracking -->
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    console.log('Setting up view search results tracking');
+
+    // Function to extract search data from URL and page
+    function extractSearchData() {
+      const urlParams = new URLSearchParams(window.location.search);
+
+      // Extract search term
+      const searchTerm = urlParams.get('q') || '';
+
+      // Extract number of items from page
+      let numberOfItems = 0;
+      const countElement = document.querySelector('#ProductCount, .search-results__count [role="status"]');
+      if (countElement) {
+        const countText = countElement.textContent || '';
+        // Extract number from text like "24 results found" or "Showing 24 results"
+        const numberMatch = countText.match(/(\d+)/);
+        numberOfItems = numberMatch ? parseInt(numberMatch[1]) : 0;
+      }
+
+      // Extract and format facets
+      const facets = extractFacetsFromURL(urlParams);
+
+      return {
+        search_term: searchTerm,
+        number_of_items: numberOfItems,
+        facets: facets,
+        search_type: 'site',
+      };
+    }
+
+    // Function to extract and format facets from URL parameters
+    function extractFacetsFromURL(urlParams) {
+      const facetPairs = [];
+
+      // Extract content type filter
+      const contentType = urlParams.get('type');
+      if (contentType && contentType !== '') {
+        facetPairs.push(`type:${contentType}`);
+      }
+
+      // Extract sort_by as part of facets
+      const sortBy = urlParams.get('sort_by');
+      if (sortBy && sortBy !== 'relevance') {
+        facetPairs.push(`sort:${sortBy}`);
+      }
+
+      // Extract symptoms (filter.p.tag)
+      const symptoms = urlParams.getAll('filter.p.tag');
+      symptoms.forEach((symptom) => {
+        if (symptom) {
+          facetPairs.push(`symptom:${symptom}`);
+        }
+      });
+
+      // Extract brands (filter.p.m.custom.brand)
+      const brands = urlParams.getAll('filter.p.m.custom.brand');
+      brands.forEach((brand) => {
+        if (brand) {
+          facetPairs.push(`brand:${brand}`);
+        }
+      });
+
+      // Extract other custom filters if needed
+      for (const [key, value] of urlParams.entries()) {
+        if (key.startsWith('filter.') && !key.includes('filter.p.tag') && !key.includes('filter.p.m.custom.brand')) {
+          // Handle other filter types
+          const filterName = key
+            .replace(/^filter\.p\.m\.custom\./, '')
+            .replace(/^filter\.p\./, '')
+            .replace(/^filter\./, '');
+          if (value) {
+            facetPairs.push(`${filterName}:${value}`);
+          }
+        }
+      }
+
+      // Join with delimiter (~)
+      return facetPairs.join('~');
+    }
+
+    // Function to publish view search results event
+    function publishViewSearchResultsEvent(data) {
+      console.log('View search results detected with data:', data);
+
+      if (typeof Shopify !== 'undefined' && Shopify.analytics) {
+        Shopify.analytics.publish('view_search_results_triggered', data);
+        console.log('View search results event published to Shopify Analytics:', data);
+      } else {
+        console.log('Shopify Analytics not available');
+      }
+    }
+
+    // Function to check if we're on a search results page
+    function isSearchResultsPage() {
+      return window.location.pathname.includes('/search') && new URLSearchParams(window.location.search).get('q');
+    }
+
+    // Main function to handle search results page tracking
+    function handleSearchResultsTracking() {
+      if (isSearchResultsPage()) {
+        // Wait a bit for the page to fully load and render results count
+        setTimeout(() => {
+          const searchData = extractSearchData();
+          if (searchData.search_term) {
+            console.log('Initial page load tracking for search results');
+            publishViewSearchResultsEvent(searchData);
+          }
+        }, 800); // Increased delay to ensure AJAX system is ready
+      }
+    }
+
+    // Hook into AJAX functions for precise tracking
+    function setupAJAXTracking() {
+      let lastEventData = null; // Store last event to prevent duplicates
+
+      // Hook into the existing renderAllSections function
+      if (typeof FacetFiltersForm !== 'undefined' && FacetFiltersForm.renderAllSections) {
+        const originalRenderAllSections = FacetFiltersForm.renderAllSections;
+
+        FacetFiltersForm.renderAllSections = function (html, event) {
+          // Call original function first
+          originalRenderAllSections.call(this, html, event);
+
+          // Then trigger our tracking after content is updated
+          setTimeout(() => {
+            if (isSearchResultsPage()) {
+              const searchData = extractSearchData();
+
+              // Check if this is the same as the last event to prevent duplicates
+              const eventKey = `${searchData.search_term}-${searchData.number_of_items}-${searchData.facets}`;
+
+              if (searchData.search_term && eventKey !== lastEventData) {
+                lastEventData = eventKey;
+                console.log('AJAX content updated, tracking search results view');
+                publishViewSearchResultsEvent(searchData);
+              } else if (eventKey === lastEventData) {
+                console.log('Duplicate event detected, skipping:', eventKey);
+              }
+            }
+          }, 100);
+        };
+      }
+
+      // Also hook into updateURLHash for URL changes
+      if (typeof FacetFiltersForm !== 'undefined' && FacetFiltersForm.updateURLHash) {
+        const originalUpdateURLHash = FacetFiltersForm.updateURLHash;
+
+        FacetFiltersForm.updateURLHash = function (searchParams) {
+          // Call original function first
+          originalUpdateURLHash.call(this, searchParams);
+          console.log('URL updated via AJAX:', window.location.href);
+        };
+      }
+
+      // Listen for popstate events (back/forward navigation)
+      window.addEventListener('popstate', () => {
+        if (isSearchResultsPage()) {
+          setTimeout(() => {
+            const searchData = extractSearchData();
+            if (searchData.search_term) {
+              lastEventData = null; // Reset on navigation
+              publishViewSearchResultsEvent(searchData);
+            }
+          }, 300);
+        }
+      });
+    }
+
+    // Track form submissions for filters and sorting
+    function setupFilterFormTracking() {
+      // Track filter form submissions
+      const filterForms = document.querySelectorAll('#FacetFiltersForm, #FacetSortForm');
+      filterForms.forEach((form) => {
+        form.addEventListener('submit', function (event) {
+          console.log('Filter/sort form submitted');
+          // The form submission will change the URL, which will be caught by URL tracking
+        });
+      });
+
+      // Track filter checkbox/radio changes
+      document.addEventListener('change', function (event) {
+        if (
+          event.target.matches('input[type="checkbox"], input[type="radio"]') &&
+          event.target.closest('#FacetFiltersForm, .search-results__filters')
+        ) {
+          console.log('Filter option changed:', event.target.name, event.target.value);
+          // Auto-submit forms or detect URL changes as needed
+        }
+      });
+    }
+
+    // Initialize tracking
+    function initializeViewSearchResultsTracking() {
+      // Initial page load tracking
+      handleSearchResultsTracking();
+
+      // Set up AJAX tracking (hook into existing functions)
+      setupAJAXTracking();
+
+      console.log('View search results tracking fully initialized');
+    }
+
+    // Start tracking
+    initializeViewSearchResultsTracking();
+  });
+</script>
+<!-- End View Search Results Tracking -->
+
+<!-- Begin View Content -->
+<script>
+  var article_links = document.querySelectorAll('a[href*="blogs/learn"]');
+
+  var click = function (event) {
+    const event_name = 'view_content';
+    const event_data = {
+      content_type: 'article',
+      identifier: event.target.href,
+      name: event.target.innerText,
+    };
+
+    Shopify.analytics.publish(event_name, event_data);
+    console.log(event_data);
+  };
+
+  for (var i = 0; i < article_links.length; i++) {
+    article_links[i].addEventListener('click', click, false);
+  }
+</script>
+
+<!-- End View Content -->
+
+<!-- Begin Share Event Tracking -->
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const shareButtons = document.querySelectorAll('.share-button[data-share-method]');
+
+    shareButtons.forEach((button) => {
+      button.addEventListener('click', function () {
+        const method = this.dataset.shareMethod;
+
+        const event_name = 'share';
+        const event_data = {
+          identifier: 'article_share',
+          name: 'article_share',
+          content_type: 'article',
+          item_brand: 'versalie', // REQUIRED - brand name
+          method: method,
+          link_url: window.location.href,
+        };
+
+        // Add optional fields if available
+        const articleTitle = document.querySelector('h1')?.innerText?.trim();
+        if (articleTitle) {
+          event_data.item_name = articleTitle.toLowerCase().replace(/\s+/g, '_');
+        }
+
+        // Get article ID from URL if available (e.g., /blogs/learn/article-slug)
+        const pathParts = window.location.pathname.split('/');
+        if (pathParts.length > 3) {
+          event_data.item_id = pathParts[pathParts.length - 1];
+        }
+
+        if (typeof Shopify !== 'undefined' && Shopify.analytics) {
+          Shopify.analytics.publish(event_name, event_data);
+        }
+
+        console.log('Share event:', event_data);
+      });
+    });
+  });
+</script>
+<!-- End Share Event Tracking -->
+
+<!-- GA4 Loop -->
+
+<script>
+  /**
+   * Generates a unique hash for a given object.
+   * This is used to identify events uniquely and avoid processing duplicates.
+   *
+   * @param {Object} obj - The object to hash.
+   * @returns {string} The generated hash as a hexadecimal string.
+   */
+  function hashObject(obj) {
+    const str = JSON.stringify(obj);
+    let hash1 = 5381,
+      hash2 = 52711;
+    for (let i = 0; i < str.length; i++) {
+      hash1 = (hash1 * 33) ^ str.charCodeAt(i);
+      hash2 = (hash2 * 33) ^ str.charCodeAt(i);
+    }
+    return ((hash1 >>> 0).toString(16) + (hash2 >>> 0).toString(16)).padStart(16, '0');
+  }
+
+  /**
+   * Sets up a listener for the DOMContentLoaded event to monitor the dataLayer
+   * for new events and publish unique events to Shopify analytics.
+   */
+  document.addEventListener('DOMContentLoaded', () => {
+    // Set to keep track of processed data layer event IDs.
+    const processedDataLayerEvents = new Set();
+
+    // Monitor the dataLayer every second for new events.
+    setInterval(() => {
+      const dataLayer = window.dataLayer || [];
+
+      dataLayer.forEach((dataLayerEvent) => {
+        // Generate a unique ID for the dataLayer event.
+        const dataLayerEventId = hashObject(dataLayerEvent);
+
+        // Check if the event has already been processed.
+        if (!processedDataLayerEvents.has(dataLayerEventId)) {
+          processedDataLayerEvents.add(dataLayerEventId);
+
+          let ignoreDataLayerEvent = false;
+
+          // Conditions to ignore specific dataLayer events based on their name.
+          if (
+            dataLayerEvent?.event &&
+            typeof dataLayerEvent.event === 'string' &&
+            (dataLayerEvent.event.toLowerCase().includes('onetrust') ||
+              dataLayerEvent.event.toLowerCase().includes('optanon'))
+          ) {
+            ignoreDataLayerEvent = true;
+          }
+
+          // Ignore consent events.
+          if (dataLayerEvent?.[0] === 'consent') ignoreDataLayerEvent = true;
+
+          // Ignore Yieldify events.
+          if (
+            dataLayerEvent?.event &&
+            typeof dataLayerEvent.event === 'string' &&
+            dataLayerEvent.event.toLowerCase().startsWith('yieldify_')
+          ) {
+            ignoreDataLayerEvent = true;
+          }
+
+          // Define the event name and data to be published.
+          const event_name = 'propagate_data_layer_event';
+          const event_data = { dataLayerEvent: JSON.stringify(dataLayerEvent) };
+
+          // Publish the event to Shopify analytics if available and not ignored.
+          if (typeof Shopify !== 'undefined' && Shopify.analytics && !ignoreDataLayerEvent) {
+            Shopify.analytics.publish(event_name, event_data);
+          }
+        }
+      });
+    }, 1000);
+  });
+</script>

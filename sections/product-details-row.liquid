@@ -1,0 +1,54 @@
+<div class="multicolumn color-{{ section.settings.color_scheme }} gradient{% unless section.settings.background_style == 'none' and settings.text_boxes_border_thickness > 0 or settings.text_boxes_shadow_opacity > 0 %} background-{{ section.settings.background_style }}{% endunless %}{% if section.settings.title == blank %} no-heading{% endif %}">
+  <div
+    class="page-width product-details-wrap section-{{ section.id }}-padding isolate{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
+    {% if settings.animations_reveal_on_scroll %}
+      data-cascade
+    {% endif %}
+  >
+
+    <div class="detail-tile tag-tile">
+      <h3>SUPPORTS:</h3>
+
+      <div class="tag-row">
+        {% for value in product.metafields.custom.supports.value %}
+            <div class="support-block">
+              {% assign tag_name = value | downcase %}
+              
+              <div class="product-icon-wrap">
+                {% render 'icons', icon_name: tag_name, class: 'icon' %}
+              </div>
+              <p class="detail-title">{{ value }}</p>
+            </div>
+        {% endfor %}
+      </div>
+    </div>
+    
+    <div class="detail-tile highlights">
+      <h3>HIGHLIGHTS:</h3>
+      <ul>
+        {% for highlight in product.metafields.custom.highlights.value %}
+          <li>{{ highlight }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Product Details Row",
+  "class": "section",
+  "tag": "section",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+  ],
+  "presets": [
+    {
+      "name": "Product Details Row"
+    }
+  ]
+}
+{% endschema %}

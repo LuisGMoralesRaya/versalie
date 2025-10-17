@@ -1,0 +1,70 @@
+<div class="uni-breadcrumb-wrapper">
+  <div class="uni-breadcrumb page-width">
+    {% if section.settings.icon %}
+      <img src="{{ section.settings.icon | image_url }}" width="16" height="16" alt="Breadcrumb Icon">
+    {% endif %}
+
+    <span>
+      <a href="/" class="breadcrumb__link">Home</a>
+    </span>
+
+    {% if section.settings.parent != blank %}
+      <span>•</span>
+      <span>
+        <a href="{{ section.settings.parent }}" class="breadcrumb__link">{{ section.settings.parent_title }}</a>
+      </span>
+    {% endif %}
+
+    <span>•</span>
+    <span class="breadcrumb__current">
+      {% case template.name %}
+        {% when 'search' %}
+          {{- 'templates.search.breadcrumb.search' | t -}}
+        {% when 'collection' %}
+          {{ collection.title }}
+        {% when 'product' %}
+          {{ product.title }}
+        {% when 'article' %}
+          {{ article.title }}
+        {% when 'blog' %}
+          {{ blog.title }}
+        {% when 'page' %}
+          {{ page.title }}
+        {% else %}
+          {{ page.title | default: template.name | capitalize }}
+      {% endcase %}
+    </span>
+  </div>
+</div>
+{% schema %}
+{
+  "name": "t:sections.breadcrumb.name",
+  "tag": "section",
+  "class": "section",
+  "disabled_on": {
+    "groups": ["header"]
+  },
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "icon",
+      "label": "t:sections.breadcrumb.settings.icon.label"
+    },
+    {
+      "type": "url",
+      "id": "parent",
+      "label": "t:sections.breadcrumb.settings.root_link.label"
+    },
+    {
+      "type": "text",
+      "id": "parent_title",
+      "label": "t:sections.breadcrumb.settings.root_title.label"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Universal Breadcrumb"
+    }
+  ]
+}
+{% endschema %}

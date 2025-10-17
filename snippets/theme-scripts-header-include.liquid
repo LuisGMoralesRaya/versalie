@@ -1,0 +1,12 @@
+{% comment %}
+  Includes any global (non-environment specific) custom scripts including hotjar, pricespider, conductrics, yieldify, etc. to include in the document header.
+
+  Usage:
+  {% render 'theme-scripts-header-include' %}
+{% endcomment %}
+
+{% if theme.role != 'main' %}
+  {% render 'theme-scripts-header-include-non-production' %}
+{% else %}
+  {% render 'theme-scripts-header-include-production' %}
+{% endif %}

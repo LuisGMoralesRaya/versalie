@@ -1,0 +1,45 @@
+{%- if section.settings.video_id != blank -%}
+  <style>
+    .product-video__wrapper {
+      padding: 20px 0;
+    }
+    @media only screen and (min-width: 750px) {
+      .product-video__wrapper {
+        padding: 50px 0;
+      }
+    }
+  </style>
+  <section id="{{ section.id }}" class="page-width">
+    <div class="product-video__wrapper animate--slide-in">
+      <iframe
+        src="https://www.youtube.com/embed/{{ section.settings.video_id }}"
+        title="YouTube video player"
+        frameborder="0"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        allowfullscreen
+        style="width: 100%; aspect-ratio: 16 / 9"
+      ></iframe>
+    </div>
+  </section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Product Video",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "video_id",
+      "label": "YouTube Video ID"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Product Video"
+    }
+  ]
+}
+{% endschema %}

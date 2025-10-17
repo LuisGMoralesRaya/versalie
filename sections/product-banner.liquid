@@ -1,0 +1,261 @@
+{%- style -%}
+  .product-banner {
+    display: flex;
+    padding: 0 90px;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    min-height: {{ section.settings.banner_height_desktop }}px;
+  }
+
+  @media screen and (max-width: 1024px) {
+    .product-banner {
+      padding: 0 5rem;
+    }
+  }
+
+  @media screen and (max-width: 768px) {
+    .product-banner {
+      padding: 0 20px;
+      justify-content: end;
+      min-height: {{ section.settings.banner_height_mobile }}px;
+    }
+  }
+
+  .product-banner__media-desktop {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    right: 0;
+    bottom: 0;
+    overflow: hidden;
+  }
+
+  @media screen and (max-width: 768px) {
+    .product-banner__media-desktop {
+      display: none;
+    }
+  }
+
+  .product-banner__media-desktop img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .product-banner__media-mobile {
+    display: none;
+  }
+
+  @media screen and (max-width: 768px) {
+    .product-banner__media-mobile {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 100%;
+      right: 0;
+      bottom: 0;
+      overflow: hidden;
+      display: block;
+    }
+  }
+
+  .product-banner__media-mobile img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .product-banner__content {
+    max-width: 650px;
+    z-index: 1;
+    text-align: {{ section.settings.desktop_text_alignment }};
+    {% if section.settings.desktop_text_alignment == 'center' %}
+      margin-left: auto;
+      margin-right: auto;
+    {% elsif section.settings.desktop_text_alignment == 'right' %}
+      margin-left: auto;
+      margin-right: 0;
+    {% else %}
+      margin-left: 0;
+      margin-right: auto;
+    {% endif %}
+  }
+
+  @media screen and (max-width: 768px) {
+    .product-banner__content {
+      margin-bottom: 24px;
+      text-align: {{ section.settings.mobile_text_alignment }};
+      {% if section.settings.mobile_text_alignment == 'center' %}
+        margin-left: auto;
+        margin-right: auto;
+      {% elsif section.settings.mobile_text_alignment == 'right' %}
+        margin-left: auto;
+        margin-right: 0;
+      {% else %}
+        margin-left: 0;
+        margin-right: auto;
+      {% endif %}
+    }
+  }
+
+  .product-banner__title {
+    color: #050505;
+    font-size: 52px;
+    font-weight: 400;
+    margin: 0 0 32px 0;
+  }
+
+  @media screen and (max-width: 768px) {
+    .product-banner__title {
+      font-size: 32px;
+      margin-bottom: 24px;
+    }
+  }
+
+  .product-banner__button {
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 500;
+    text-transform: uppercase;
+    text-decoration: none;
+    display: inline-block;
+    padding: 16px 32px;
+    background-color: #1b1b1b;
+    border-radius: 30px;
+    transition: all 0.3s ease;
+    max-width: fit-content;
+  }
+
+  .product-banner__button:hover {
+    opacity: 0.85;
+  }
+{%- endstyle -%}
+
+{% assign product_banner = product.metafields.custom.product_banner.value %}
+{% if product_banner != blank %}
+  <div id="{{ section.id }}" class="{{ section.id }}">
+    <div class="product-banner">
+      {% if product_banner.desktop_image != blank %}
+        <div class="product-banner__media-desktop">
+          <img
+            src="{{ product_banner.desktop_image | image_url }}"
+            alt="{{ product_banner.title | escape }}"
+            loading="lazy"
+            width="{{ product_banner.desktop_image.width }}"
+            height="{{ product_banner.desktop_image.height }}"
+          >
+        </div>
+      {% endif %}
+
+      {% if product_banner.mobile_image != blank %}
+        <div class="product-banner__media-mobile">
+          <img
+            src="{{ product_banner.mobile_image | image_url }}"
+            alt="{{ product_banner.title | escape }}"
+            loading="lazy"
+            width="{{ product_banner.mobile_image.width }}"
+            height="{{ product_banner.mobile_image.height }}"
+          >
+        </div>
+      {% endif %}
+
+      <div class="product-banner__content">
+        <h2 class="product-banner__title">{{ product_banner.title }}</h2>
+        {% if product_banner.button_label != blank and product_banner.button_url != blank %}
+          <a href="{{ product_banner.button_url }}" class="product-banner__button">
+            {{ product_banner.button_label }}
+          </a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+{% endif %}
+
+{% schema %}
+{
+  "name": "t:sections.product-banner.name",
+  "class": "section",
+  "tag": "section",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "header",
+      "content": "t:sections.product-banner.settings.banner_height.content"
+    },
+    {
+      "type": "range",
+      "id": "banner_height_desktop",
+      "min": 200,
+      "max": 800,
+      "step": 20,
+      "unit": "px",
+      "label": "t:sections.product-banner.settings.banner_height_desktop.label",
+      "default": 560
+    },
+    {
+      "type": "range",
+      "id": "banner_height_mobile",
+      "min": 200,
+      "max": 600,
+      "step": 20,
+      "unit": "px",
+      "label": "t:sections.product-banner.settings.banner_height_mobile.label",
+      "default": 500
+    },
+    {
+      "type": "header",
+      "content": "t:sections.product-banner.settings.text_alignment.content"
+    },
+    {
+      "type": "select",
+      "id": "desktop_text_alignment",
+      "options": [
+        {
+          "value": "left",
+          "label": "t:sections.product-banner.settings.desktop_text_alignment.options__1.label"
+        },
+        {
+          "value": "center",
+          "label": "t:sections.product-banner.settings.desktop_text_alignment.options__2.label"
+        },
+        {
+          "value": "right",
+          "label": "t:sections.product-banner.settings.desktop_text_alignment.options__3.label"
+        }
+      ],
+      "default": "left",
+      "label": "t:sections.product-banner.settings.desktop_text_alignment.label"
+    },
+    {
+      "type": "select",
+      "id": "mobile_text_alignment",
+      "options": [
+        {
+          "value": "left",
+          "label": "t:sections.product-banner.settings.mobile_text_alignment.options__1.label"
+        },
+        {
+          "value": "center",
+          "label": "t:sections.product-banner.settings.mobile_text_alignment.options__2.label"
+        },
+        {
+          "value": "right",
+          "label": "t:sections.product-banner.settings.mobile_text_alignment.options__3.label"
+        }
+      ],
+      "default": "left",
+      "label": "t:sections.product-banner.settings.mobile_text_alignment.label"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.product-banner.presets.name",
+      "category": "Custom Content"
+    }
+  ]
+}
+{% endschema %}

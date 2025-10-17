@@ -1,0 +1,40 @@
+<div class="search-article-card">
+  <div class="search-article-card__image">
+    <a href="{{ article.url }}">
+      {%- if article.image -%}
+        <img
+          src="{{ article.image | image_url: width: 400 }}"
+          alt="{{ article.image.alt | escape }}"
+          {% if lazy_load %}
+            loading="lazy"
+          {% endif %}
+          width="400"
+          height="400"
+        >
+      {%- else -%}
+        <img
+          src="{{ 'placeholder-image.svg' | asset_url }}"
+          alt="{{- 'templates.search.placeholders.article_image_not_vailable' | t -}}"
+          width="400"
+          height="400"
+        >
+      {%- endif -%}
+    </a>
+  </div>
+  <div class="search-article-card__content">
+    {%- if article.tags.size > 0 -%}
+      <div class="search-article-card__category">{{- 'templates.search.article_card.category' | t -}}</div>
+    {%- endif -%}
+    <h3 class="search-article-card__title">
+      <a href="{{ article.url }}">
+        {{ article.title | escape }}
+      </a>
+    </h3>
+    <div class="search-article-card__date">
+      {{ article.metafields.custom.publish_date | date: '%B %d, %Y' }}
+    </div>
+    <a class="search-article-card__read-more" href="{{ article.url }}">
+      {{- 'templates.search.article_card.read_more' | t -}}
+    </a>
+  </div>
+</div>

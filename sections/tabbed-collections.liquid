@@ -1,0 +1,339 @@
+{{ 'component-card.css' | asset_url | stylesheet_tag }}
+{{ 'component-price.css' | asset_url | stylesheet_tag }}
+{{ 'component-slider.css' | asset_url | stylesheet_tag }}
+{{ 'template-collection.css' | asset_url | stylesheet_tag }}
+{{ 'carousel-card.css' | asset_url | stylesheet_tag }}
+
+{% if section.settings.image_shape == 'blob' %}
+  {{ 'mask-blobs.css' | asset_url | stylesheet_tag }}
+{%- endif -%}
+
+{%- unless section.settings.quick_add == 'none' -%}
+  {{ 'quick-add.css' | asset_url | stylesheet_tag }}
+  <script src="{{ 'product-form.js' | asset_url }}" defer="defer"></script>
+{%- endunless -%}
+
+{%- if section.settings.quick_add == 'standard' -%}
+  <script src="{{ 'quick-add.js' | asset_url }}" defer="defer"></script>
+{%- endif -%}
+
+{%- if section.settings.quick_add == 'bulk' -%}
+  <script src="{{ 'quick-add-bulk.js' | asset_url }}" defer="defer"></script>
+  <script src="{{ 'quick-order-list.js' | asset_url }}" defer="defer"></script>
+  <script src="{{ 'quantity-popover.js' | asset_url }}" defer="defer"></script>
+  <script src="{{ 'price-per-item.js' | asset_url }}" defer="defer"></script>
+{%- endif -%}
+
+<script src="{{ 'product-form.js' | asset_url }}" defer="defer"></script>
+
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+
+  @media screen and (max-width: 749px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+
+    .tabbed-collection_wrapper .rich-text__heading {
+      line-height: 38.4px!important;
+    }
+
+    .tabbed-collection_wrapper .rte p {
+      font-size: 16px;
+    }  
+    
+    .tabbed-collection_wrapper h2 {
+      margin-bottom: 15px;
+    }
+  }
+
+  .featured-collection .card__media img {
+    background: white;
+  }
+
+  .bulletin-text p {
+    margin: 0;
+  }
+
+  .collection-content {
+    display: none;
+  }
+  .collection-content.active {
+    display: block;
+  }
+
+{%- endstyle -%}
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const activeTab = document.querySelector('.active-collection-tab-{{section.id}}');
+    const slider = activeTab.querySelector('.{{ section.id }}-slider');
+    const leftButton = document.querySelector('.{{ section.id }}-left');
+    const rightButton = document.querySelector('.{{ section.id }}-right');
+    const scrollAmount = 300; // Adjust this value based on the width of your slider items
+
+    // Function to check scroll position and update button states
+    function updateButtonStates() {
+      leftButton.classList.toggle('inactive', slider.scrollLeft === 0);
+      rightButton.classList.toggle('inactive', slider.scrollLeft + slider.clientWidth >= slider.scrollWidth);
+    }
+
+    // Initial check on load
+    updateButtonStates();
+
+    leftButton.addEventListener('click', function() {
+      slider.scrollLeft -= scrollAmount;
+      updateButtonStates();
+    });
+
+    rightButton.addEventListener('click', function() {
+      slider.scrollLeft += scrollAmount;
+      updateButtonStates();
+    });
+  });
+  
+  document.addEventListener('DOMContentLoaded', function() {
+    const tabs = document.querySelectorAll('.collection-tab');
+    const collections = document.querySelectorAll('.tabbed-collection');
+
+    tabs.forEach((tab, index) => {
+      tab.addEventListener('click', function() {
+        // Remove active state from all tabs and collections
+        tabs.forEach(t => t.classList.remove('active'));
+        collections.forEach(c => c.classList.remove('active'));
+        collections.forEach(c => c.classList.remove('active-collection-tab-{{section.id}}'));
+
+        // Add active state to clicked tab and corresponding collection
+        tab.classList.add('active');
+        collections[index].classList.add('active');
+        collections[index].classList.add('active-collection-tab-{{section.id}}');
+        
+        const activeTab = document.querySelector('.active-collection-tab-{{section.id}}');
+        const slider = activeTab.querySelector('.{{ section.id }}-slider');
+        const leftButton = document.querySelector('.{{ section.id }}-left');
+        const rightButton = document.querySelector('.{{ section.id }}-right');
+        const scrollAmount = 300; // Adjust this value based on the width of your slider items
+    
+        // Function to check scroll position and update button states
+        function updateButtonStates() {
+          leftButton.classList.toggle('inactive', slider.scrollLeft === 0);
+          rightButton.classList.toggle('inactive', slider.scrollLeft + slider.clientWidth >= slider.scrollWidth);
+        }
+    
+        // Initial check on load
+        updateButtonStates();
+    
+        leftButton.addEventListener('click', function() {
+          slider.scrollLeft -= scrollAmount;
+          updateButtonStates();
+        });
+    
+        rightButton.addEventListener('click', function() {
+          slider.scrollLeft += scrollAmount;
+          updateButtonStates();
+        });
+      });
+    });
+  });
+</script>
+
+<div class="color-{{ section.settings.color_scheme }} isolate gradient">
+  <div class="tabbed-collection_wrapper featured-collection section-{{ section.id }}-padding{% if section.settings.full_width %} collection--full-width{% else %} page-width{% endif %}" id="collection-{{ section.id }}" data-id="{{ section.id }}">
+    <div class="rich-text__wrapper rich-text__wrapper--left">
+      <div class="rich-text__blocks left">
+        <h2 class="rich-text__heading rte inline-richtext" style="line-height: 95%;">{{ section.settings.title }}</h2>
+        <div class="rich-text__text rte" style="margin-top: 15px;">
+          <p>{{ section.settings.content_description }}</p>
+        </div>
+      </div>
+      <div class="button-wrapper button-desktop">
+        <a href="/shop" class="button button--secondary"> SHOP ALL PRODUCTS </a>
+      </div>
+    </div>
+
+    <!-- Tab Headers -->
+    <div class="tabs">
+      {%- for block in section.blocks -%}
+        <span class="tab collection-tab{% if forloop.first %} active{% endif %}">{{ block.settings.tab_title }}</span>
+      {%- endfor -%}
+      
+        <div class="tabbed-slider-nav slider-navigation">
+          <button class="slider-button slider-button--left {{ section.id }}-left" aria-label="Previous Slide"><svg width="7" height="14" viewBox="0 0 7 14" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6 13L0.75 6.96979L6 0.940879" stroke="white" stroke-width="1.3" stroke-linecap="square" stroke-linejoin="round"/></svg></button>
+          <button class="slider-button slider-button--right {{ section.id }}-right" aria-label="Next Slide"><svg width="7" height="14" viewBox="0 0 7 14" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 1L6.25 7.03021L1 13.0591" stroke="white" stroke-width="1.3" stroke-linecap="square" stroke-linejoin="round"/></svg></button>
+      </div>
+    </div>
+
+    <!-- Collection Contents -->
+    {%- for block in section.blocks -%}
+    <div class="collection-content tabbed-collection{% if forloop.first %} active active-collection-tab-{{section.id}}{% endif %}">
+      <slider-component class="slider-mobile-gutter{% if section.settings.full_width %} slider-component-full-width{% endif %}">
+        <ul
+          class="tabbed-collection-slider {{ section.id }}-slider grid product-grid contains-card contains-card--product grid--{{ section.settings.columns_desktop }}-col-desktop grid--{{ section.settings.columns_mobile }}-col-tablet-down slider"
+          role="list"
+          aria-label="{{ 'general.slider.name' | t }}"
+        >
+          {%- for product in block.settings.collection.products limit: section.settings.products_to_show -%}
+          <li class="grid__item slider__slide">
+            {% render 'ver-card-product',
+              card_product: product,
+              media_aspect_ratio: section.settings.image_ratio,
+              image_shape: section.settings.image_shape,
+              show_secondary_image: section.settings.show_secondary_image,
+              show_vendor: true,
+              show_rating: section.settings.show_rating,
+              section_id: section.id,
+              quick_add: section.settings.quick_add
+            %}
+          </li>
+          {%- endfor -%}
+        </ul>
+      </slider-component>
+    </div>
+    {%- endfor -%}
+    
+      <div class="button-wrapper button-mobile">
+        <a href="/shop" class="button button--secondary" style="width: 100%; margin-top: 30px;"> SHOP ALL PRODUCTS </a>
+      </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Tabbed Collections",
+  "tag": "section",
+  "class": "section",
+  "blocks": [
+    {
+      "type": "collection_block",
+      "name": "Collection Tab",
+      "settings": [
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Select Collection"
+        },
+        {
+          "type": "text",
+          "id": "tab_title",
+          "label": "Tab Title"
+        }
+      ]
+    }
+  ],
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "Our Collections"
+    },
+    {
+      "type": "text",
+      "id": "content_description",
+      "label": "Content Description"
+    },
+    {
+      "type": "range",
+      "id": "products_to_show",
+      "label": "Products to Show",
+      "min": 2,
+      "max": 20,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "type": "range",
+      "id": "columns_desktop",
+      "label": "Columns on Desktop",
+      "min": 1,
+      "max": 5,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "type": "range",
+      "id": "columns_mobile",
+      "label": "Columns on Mobile",
+      "min": 1,
+      "max": 3,
+      "step": 1,
+      "default": 2
+    },
+    {
+      "type": "select",
+      "id": "image_shape",
+      "label": "Image Shape",
+      "options": [
+        {
+          "value": "square",
+          "label": "Square"
+        },
+        {
+          "value": "circle",
+          "label": "Circle"
+        }
+      ],
+      "default": "square"
+    },
+    {
+      "type": "checkbox",
+      "id": "full_width",
+      "label": "Full Width",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "show_view_all",
+      "label": "Show View All Button",
+      "default": true
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.all.colors.label",
+      "info": "t:sections.all.colors.has_cards_info",
+      "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.padding.section_padding_heading"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_top",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_bottom",
+      "default": 36
+    }
+  ],
+  "presets": [
+    {
+      "name": "Tabbed Collections"
+    }
+  ]
+}
+{% endschema %}

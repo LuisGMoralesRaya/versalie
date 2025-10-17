@@ -1,0 +1,147 @@
+{% style %}
+    #{{ section.id }}{
+        margin-bottom: 50px;
+        margin-top: 50px;
+     }
+
+  .real-results__wrapper {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  .real-results__result-wrapper {
+    flex: 1;
+    background-color: rgb(250, 250, 245);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 3rem;
+    padding: 20px;
+  }
+  .real-results-wrapper__media {
+    height: 100%;
+    overflow: hidden;
+  }
+  .real-results-result {
+    text-align: center;
+  }
+  .result-metric {
+    font-weight: 800;
+    font-size: 3.625rem;
+    letter-spacing: 0px;
+    line-height: 56.84px;
+  }
+  .real-results-wrapper__media img {
+    max-width: 200%;
+    position: relative;
+  }
+
+  @media only screen and (min-width: 751px) {
+    .real-results__wrapper {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+    }
+  }
+
+  @media only screen and (max-width: 750px) {
+    .real-results-wrapper__media img {
+      width: 100%;
+    }
+  }
+    @media only screen and (min-width: 751px) and (max-width: 1199px) {
+  .real-results-wrapper__media img {
+    left: -150px;
+    height: 90%;
+  }
+  .real-results__result-wrapper {
+    gap: 0;
+    justify-content: flex-start;
+    }
+  }
+{% endstyle %}
+
+{% if section.blocks.size > 0 %}
+  <section id="{{ section.id }}" class="page-width">
+    {%- if section.settings.section_title -%}
+      <h2>{{ section.settings.section_title }}</h2>
+    {%- endif -%}
+    <div class="real-results__wrapper">
+      <div class="real-results__image">
+        {%- if section.settings.img != blank -%}
+          <div class="real-results-wrapper__media animate--slide-in">
+            <img
+              src="{{ product.metafields.custom.results_image | image_url }}"
+            >
+          </div>
+        {%- endif -%}
+      </div>
+      <div class="real-results__result-wrapper">
+        {%- for block in section.blocks -%}
+          <div class="real-results-result">
+            <span class="result-metric">{{ block.settings['result-metric'] }}</span>
+            <p class="result-details">{{ block.settings['result-details'] }}</p>
+          </div>
+        {%- endfor -%}
+      </div>
+    </div>
+  </section>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Real Results",
+  "class": "real-results",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "section_title",
+      "label": "Title",
+      "default": "Real Results "
+    },
+    {
+      "type": "image_picker",
+      "id": "img",
+      "label": "Image"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "result",
+      "name": "Result",
+      "limit": 6,
+      "settings": [
+        {
+          "type": "text",
+          "id": "result-metric",
+          "default": "48 hours",
+          "label": "Result Metric"
+        },
+        {
+          "type": "richtext",
+          "id": "result-details",
+          "default": "<p>Clincally-proven continuous hours of hydration</p>",
+          "label": "Result Details"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Real Results",
+      "blocks": [
+        {
+          "type": "result"
+        },
+        {
+          "type": "result"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

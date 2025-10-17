@@ -1,0 +1,35 @@
+.list-menu--right {
+  right: 0;
+}
+
+.list-menu--disclosure {
+  position: absolute;
+  min-width: 100%;
+  left: -100%;
+  top: 56px;
+  border-style: none !important;
+  width: 50rem;
+  background: rgb(250, 250, 245);
+}
+
+.list-menu--disclosure:focus {
+  outline: none;
+}
+
+.list-menu--disclosure.localization-selector {
+  max-height: 18rem;
+  overflow: auto;
+  width: 10rem;
+  padding: 0.5rem;
+}
+
+.header__inline-menu .list-menu--disclosure {
+    position: absolute;
+    min-width: 100%;
+    left: 0;
+    top: 73px;
+    border-top: 1px solid #CDCDC9;
+    border-style: solid !important;
+    width: 100vw;
+    background: #fafaf5;
+}

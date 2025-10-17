@@ -1,0 +1,88 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "padding_top": 28,
+        "padding_bottom": 28
+      }
+    },
+    "rich_text_TzFbkq": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_HPTadw": {
+          "type": "heading",
+          "settings": {
+            "heading": "You’re leaving Versalie and will be taken to Versalie Care, powered by Wheel.",
+            "heading_size": "h2"
+          }
+        },
+        "text_RUEhXM": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Versalie Care is operated by our third-party partner Wheel. Your interactions with and any information you provide on Versalie Care will not be shared with Versalie and are subject to Wheel’s <a href=\"https://care.versalie.com/care/legals/terms-of-use\">Terms of Use</a> and are governed by Wheel’s <a href=\"https://care.versalie.com/care/legals/privacy-policy\">Privacy Policy</a>.</p><p>By clicking “Yes, Let’s Go” and continuing to Versalie Care, you confirm that you understand and agree to the above.</p>"
+          }
+        },
+        "button_VHAzUq": {
+          "type": "button",
+          "disabled": true,
+          "settings": {
+            "button_label": "",
+            "button_link": "https://versalie.sandbox01.wheel.health/",
+            "button_style_secondary": false,
+            "button_label_2": "NO, GO BACK",
+            "button_link_2": "shopify://pages/versalie-care",
+            "button_style_secondary_2": true
+          }
+        },
+        "button_HkyTqm": {
+          "type": "button",
+          "settings": {
+            "button_label": "YES, LET'S GO",
+            "button_link": "https://care.versalie.com/",
+            "button_style_secondary": false,
+            "button_label_2": "NO, GO BACK",
+            "button_link_2": "shopify://pages/versalie-care",
+            "button_style_secondary_2": true
+          }
+        }
+      },
+      "block_order": [
+        "heading_HPTadw",
+        "text_RUEhXM",
+        "button_VHAzUq",
+        "button_HkyTqm"
+      ],
+      "custom_css": [
+        "h2 {font-size: 32px;}",
+        ".rich-text__text {font-size: 12px; margin-top: 40px; margin-bottom: 30px;}",
+        ".rich-text__text a {color: rgb(58, 1, 220); text-decoration: none;}",
+        ".button--primary {color: white;}",
+        "@media screen and (min-width: 990px) {.rich-text__blocks {max-width: 40vw; }}",
+        "@media screen and (max-width: 989px) {h2 {font-size: 28px; } .rich-text__buttons {padding: 0 40px; }}"
+      ],
+      "settings": {
+        "desktop_content_position": "center",
+        "content_alignment": "center",
+        "color_scheme": "scheme-3",
+        "full_width": true,
+        "padding_top": 100,
+        "padding_bottom": 100
+      }
+    }
+  },
+  "order": [
+    "main",
+    "rich_text_TzFbkq"
+  ]
+}

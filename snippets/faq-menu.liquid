@@ -1,0 +1,109 @@
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const faqMenuDiv = document.querySelector('.faq-menu');
+    const initialOffsetTop = faqMenuDiv.offsetTop;
+    const navList = document.createElement('ul');
+
+    document.querySelectorAll('.collapsible-content__heading').forEach((element, index) => {
+      let uniqueId = element.textContent.trim().replace(/\s+/g, '-').toLowerCase();
+      element.id = uniqueId;
+      const listItem = document.createElement('li');
+      const linkItem = document.createElement('a');
+      linkItem.href = `#${uniqueId}`;
+      linkItem.textContent = element.textContent.trim();
+      listItem.appendChild(linkItem);
+      navList.appendChild(listItem);
+    });
+
+    faqMenuDiv.appendChild(navList);
+
+    function debounce(func, wait) {
+      let timeout;
+      return function (...args) {
+        clearTimeout(timeout);
+        timeout = setTimeout(() => func.apply(this, args), wait);
+      };
+    }
+
+    window.addEventListener(
+      'scroll',
+      debounce(() => {
+        document.querySelectorAll('.collapsible-content__wrapper').forEach((element, index) => {
+          const rect = element.getBoundingClientRect();
+          const listItem = navList.children[index];
+
+          if (rect.top <= 150 && rect.bottom >= 150) {
+            listItem.classList.add('active');
+          } else {
+            listItem.classList.remove('active');
+          }
+        });
+      }, 8)
+    );
+  });
+</script>
+
+<style>
+  .faq-menu ul {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    list-style: none;
+    padding: 0;
+    background-color: #f3f3ec;
+    border-top: 1px solid #cdcdc9;
+    border-bottom: 1px solid #cdcdc9;
+    width: 100%;
+    min-height: 48px;
+    flex-wrap: wrap;
+    margin: 0;
+  }
+  .faq-menu li {
+    padding: 10px;
+  }
+  .faq-menu a {
+    font-size: 13px;
+    line-height: 15.6px;
+    font-weight: 700;
+    color: #1b1b1b;
+    text-transform: uppercase;
+  }
+  .faq-menu a:link {
+    text-decoration: none;
+  }
+  .faq-menu li.active a {
+    border-bottom: 4px solid #1b1b1b;
+  }
+  
+  @media only screen and (min-width: 750px) {
+    .faq-menu ul {
+      justify-content: space-evenly;
+    }
+  }
+
+  @media only screen and (max-width: 750px) {
+    .faq-menu li {
+      padding: 0 5px;
+    }
+
+    .faq-menu ul {
+      flex-wrap: nowrap;
+      padding-left: 20px;
+      justify-content: flex-start;
+      gap: 20px;
+    }
+
+    .faq-menu a {
+          text-wrap: nowrap;
+    }
+    
+    .faq-menu.page-width {
+      padding: 0;
+      max-width: 100vw!important;
+      margin: 0;
+      overflow: scroll;
+    }
+  }
+</style>
+
+<div class="faq-menu page-width"></div>

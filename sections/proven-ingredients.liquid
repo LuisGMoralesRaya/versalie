@@ -1,0 +1,174 @@
+{% style %}
+  #{{ section.id }}{
+      background-color: rgb(224, 234, 249);
+      padding: 50px 0;
+  }
+  .proven-ingredients-wrapper__inner {
+    display: flex;
+    gap: 50px;
+  }
+  .proven-ingredients-wrapper__ingredients_wrapper,
+  .proven-ingredients-wrapper__media-wrapper {
+    flex: 1;
+  }
+  .proven_ingredients .accordion summary, .proven_ingredients .accordion__content{
+    background: unset;
+  }
+  .proven_ingredients .grid__item{
+    margin-top: 2.5rem;
+  }
+  .proven_ingredients .accordion{
+    border:0;
+    border-bottom: 1px solid rgb(205, 205, 201);
+    margin-top:0;
+  }
+  .proven_ingredients .accordion__title{
+    font-family: var(--font-body-family);
+    font-size: 23px;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    line-height: 27.6px;
+    text-align: left;
+    text-transform: uppercase;
+  }
+  .proven_ingredients .accordion__content{
+    padding: 0 20px;
+    border-top: 0;
+    padding-bottom: 1rem;
+  }
+  .ingredient-wrap p{
+    font-family: var(--font-body-family);
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 25.2px;
+    text-align: left;
+  }
+  @media screen and (max-width: 989px) {
+    .proven-ingredients-wrapper__inner{
+        flex-direction: column-reverse;
+    }
+    .proven-ingredients-wrapper__media img{
+        width: 100%;
+    }
+    .proven_ingredients .accordion__title{
+        font-size: 20px;
+        line-height: 24px;
+    }
+    .ingredient-wrap p{
+      font-size: 16px;
+      line-height: 23.68px;
+    }
+  }
+{% endstyle %}
+{% if section.blocks.size > 0 %}
+  <section id="{{ section.id }}">
+    <div class="proven-ingredients-wrapper page-width">
+      <div class="proven-ingredients-wrapper__inner_wrapper">
+        {%- if section.settings.section_title -%}
+          <h2>{{ section.settings.section_title }}</h2>
+        {%- endif -%}
+        <div class="proven-ingredients-wrapper__inner">
+          <div class="proven-ingredients-wrapper__ingredients_wrapper">
+            <div class="grid grid--1-col grid--2-col-tablet collapsible-content__grid collapsible-content__grid--reverse scroll-trigger animate--slide-in">
+              <div class="grid__item">
+                {%- for block in section.blocks -%}
+                  <div class="accordion">
+                    <details
+                      id="Details-{{ block.id }}-{{ section.id }}"
+                    >
+                      <summary id="Summary-{{ block.id }}-{{ section.id }}">
+                        <h3 class="accordion__title inline-richtext h4">
+                          {{ block.settings.ingredient }}
+                        </h3>
+                      </summary>
+                      <div
+                        class="accordion__content rte"
+                        id="CollapsibleAccordion-{{ block.id }}-{{ section.id }}"
+                        role="region"
+                        aria-labelledby="Summary-{{ block.id }}-{{ section.id }}"
+                      >
+                        {%- if block.settings.ingredient_details -%}
+                          <div class="ingredient-wrap">
+                            <p>{{ block.settings.ingredient_details }}</p>
+                          </div>
+                        {%- endif -%}
+                      </div>
+                    </details>
+                  </div>
+                {%- endfor -%}
+              </div>
+            </div>
+          </div>
+          <div class="proven-ingredients-wrapper__media-wrapper">
+            <div class="proven-ingredients-wrapper__media animate--slide-in">
+              {%- if product.metafields.custom.proven_ingredients_image != blank -%}
+                <img
+                  src="{{ product.metafields.custom.proven_ingredients_image | image_url }}"
+                >
+              {%- else -%}
+                <img
+                  src="https://cdn.shopify.com/s/files/1/0702/6855/1403/files/744168a28ed3ce9e45101e30cfee93ded277b664-630x354.webp?v=1724640518"
+                >
+              {%- endif -%}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+{% endif %}
+{% schema %}
+{
+  "name": "Proven Ingredients",
+  "class": "proven_ingredients",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "section_title",
+      "label": "Title",
+      "default": "Proven Ingredients "
+    },
+    {
+      "type": "image_picker",
+      "id": "img",
+      "label": "Image"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "ingredient",
+      "name": "Ingredient",
+      "limit": 6,
+      "settings": [
+        {
+          "type": "text",
+          "id": "ingredient",
+          "default": "Glycerin",
+          "label": "Ingredient Name"
+        },
+        {
+          "type": "richtext",
+          "id": "ingredient_details",
+          "label": "Ingredient Details"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Proven Ingredients",
+      "blocks": [
+        {
+          "type": "ingredient"
+        },
+        {
+          "type": "ingredient"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

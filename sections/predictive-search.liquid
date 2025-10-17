@@ -1,0 +1,272 @@
+{% comment %}theme-check-disable ImgLazyLoading{% endcomment %}
+
+{%- if predictive_search.performed -%}
+  {% assign first_column_results_size = predictive_search.resources.queries.size
+    | plus: predictive_search.resources.articles.size
+  %}
+  <div id="predictive-search-results" class="predictive-search__columns-wrapper" role="listbox">
+    {%- if first_column_results_size > 0 or predictive_search.resources.products.size > 0 -%}
+      <div
+        id="predictive-search-results-groups-wrapper"
+        class="predictive-search__results-groups-wrapper{% unless predictive_search.resources.products.size > 0 %} predictive-search__results-groups-wrapper--no-products{% endunless %}{% unless predictive_search.resources.queries.size > 0 %} predictive-search__results-groups-wrapper--no-suggestions{% endunless %}"
+      >
+    {%- endif -%}
+
+    <div class="predictive-search__column-left">
+      {%- if first_column_results_size > 0 -%}
+        <div class="predictive-search__result-group">
+      {%- endif -%}
+
+      {%- if predictive_search.performed
+        and predictive_search.terms != '___init___'
+        and predictive_search.terms != blank
+      -%}
+        {%- assign search_url = routes.search_url
+          | append: '?q='
+          | append: predictive_search.terms
+          | url_param_escape
+        -%}
+
+        <div
+          class="predictive-search__results-count"
+          data-search-counter
+          data-search-term="{{ predictive_search.terms | escape }}"
+        >
+          <p>
+            <span data-results-count>{{ 'general.search.loading' | t }}</span>
+            <a href="{{ search_url }}">{{ 'general.search.see_all_results' | t }}</a>
+          </p>
+        </div>
+      {%- endif -%}
+
+      {%- if predictive_search.terms == '___init___' -%}
+        <div class="suggested-terms-initial">
+          <h4 class="predictive-search__heading">{{ 'general.search.popular_searches' | t }}</h4>
+          {% assign ordered_entries = shop.metaobjects.suggested_search_terms.values | sort: 'order' %}
+          <ul class="predictive-search__results-list">
+            {% for entrie in ordered_entries %}
+              <li class="predictive-search__list-item">
+                <a class="predictive-search__item" href="{{ entrie.url.value }}">
+                  {{- entrie.term.value -}}
+                </a>
+              </li>
+            {% endfor %}
+          </ul>
+        </div>
+      {%- elsif predictive_search.resources.queries.size > 0 -%}
+        <div>
+          <h4 id="predictive-search-queries" class="predictive-search__heading">
+            {{ 'general.search.best_matches' | t }}
+          </h4>
+          <ul
+            id="predictive-search-results-queries-list"
+            class="predictive-search__results-list list-unstyled"
+            role="group"
+            aria-labelledby="predictive-search-queries"
+          >
+            {%- for query in predictive_search.resources.queries -%}
+              <li
+                id="predictive-search-option-query-{{ forloop.index }}"
+                class="predictive-search__list-item"
+                role="option"
+                aria-selected="false"
+              >
+                <a
+                  href="{{ query.url }}"
+                  class="predictive-search__item link"
+                  tabindex="-1"
+                  aria-label="{{ query.text }}"
+                >
+                  {{ query.styled_text }}
+                </a>
+              </li>
+            {%- endfor -%}
+          </ul>
+        </div>
+      {%- endif -%}
+
+      {%- if predictive_search.terms == '___init___' -%}
+        <div class="suggested-articles-initial">
+          <h4 class="predictive-search__heading">{{ 'general.search.popular_articles' | t }}</h4>
+          {% assign ordered_articles = shop.metaobjects.suggested_search_articles.values | sort: 'order' %}
+          <ul class="predictive-search__results-list">
+            {% for article in ordered_articles %}
+              <li class="predictive-search__list-item">
+                <a class="predictive-search__item" href="{{ article.url.value }}">
+                  {{- article.title.value -}}
+                </a>
+              </li>
+            {% endfor %}
+          </ul>
+        </div>
+      {%- else -%}
+        {%- if predictive_search.resources.articles.size > 0 -%}
+          <div class="predictive-search__pages-wrapper">
+            <h4 id="predictive-search-pages-desktop" class="predictive-search__heading">
+              {{ 'general.search.articles' | t }}
+            </h4>
+            <ul
+              id="predictive-search-results-pages-list-desktop"
+              class="predictive-search__results-list"
+              role="group"
+              aria-labelledby="predictive-search-pages-desktop"
+            >
+              {%- for article in predictive_search.resources.articles -%}
+                <li
+                  id="predictive-search-option-article-desktop-{{ forloop.index }}"
+                  class="predictive-search__list-item"
+                  role="option"
+                  aria-selected="false"
+                >
+                  <a href="{{ article.url }}" class="predictive-search__item link" tabindex="-1">
+                    {{ article.title | escape }}
+                  </a>
+                </li>
+              {%- endfor -%}
+            </ul>
+          </div>
+        {%- endif -%}
+      {%- endif -%}
+      {%- if first_column_results_size > 0 -%}
+        </div>
+      {%- endif -%}
+    </div>
+    <div class="predictive-search__column-right">
+      {%- if predictive_search.resources.products.size > 0 -%}
+        <div class="predictive-search__result-group">
+          <div
+            class="swiper swiper-carousel"
+            data-swiper-type="predictive-search"
+            id="predictive-seacrh__results-slider"
+          >
+            <h3 class="predictive-search__heading-mobile">
+              {{ 'general.search.top_results_for' | t: terms: predictive_search.terms }}
+            </h3>
+            <div class="predictive-search__heading-wrapper">
+              <h3 class="predictive-search__heading-desktop">
+                {{ 'general.search.top_results_for' | t: terms: predictive_search.terms }}
+              </h3>
+              <div class="swiper-controls">
+                <button class="swiper-button-prev" aria-label="Next Slide">
+                  <img src="{{ 'icon-chevron-left.svg' | asset_url }}" alt="Previous Icon" width="7" height="14">
+                </button>
+                <div class="swiper-pagination swiper-pagination-bullets"></div>
+                <div class="swiper-pagination swiper-pagination-fraction"></div>
+                <button class="swiper-button-next" aria-label="Previous Slide">
+                  <img src="{{ 'icon-chevron-right.svg' | asset_url }}" alt="Next Icon" width="7" height="14">
+                </button>
+              </div>
+            </div>
+            <div class="swiper-wrapper">
+              {%- for product in predictive_search.resources.products -%}
+                <div class="swiper-slide">
+                  {% render 'card-product-search', product: product, lazy_load: true, show_view_product: true %}
+                </div>
+              {%- endfor -%}
+            </div>
+          </div>
+        </div>
+      {%- else -%}
+        <div
+          class="swiper swiper-carousel"
+          data-swiper-type="predictive-search"
+          id="predictive-search__trending-slider"
+        >
+          <h3 class="predictive-search__heading-mobile">{{ 'general.search.trending_products' | t }}</h3>
+          <div class="predictive-search__heading-wrapper">
+            <h3 class="predictive-search__heading-desktop">{{ 'general.search.trending_products' | t }}</h3>
+            <div class="swiper-controls">
+              <button class="swiper-button-prev" aria-label="Previous Slide">
+                <img src="{{ 'icon-chevron-left.svg' | asset_url }}" alt="Previous" width="7" height="14">
+              </button>
+              <div class="swiper-pagination swiper-pagination-bullets"></div>
+              <div class="swiper-pagination swiper-pagination-fraction"></div>
+              <button class="swiper-button-next" aria-label="Next Slide">
+                <img src="{{ 'icon-chevron-right.svg' | asset_url }}" alt="Previous" width="7" height="14">
+              </button>
+            </div>
+          </div>
+          <div class="swiper-wrapper">
+            {%- assign collection = collections['top-sellers'] -%}
+            {%- if collection != blank and collection.products.size > 0 -%}
+              {%- for product in collection.products limit: 8 -%}
+                <div class="swiper-slide" id="Trending-Slide-{{ product.id }}">
+                  {% render 'card-product-search', product: product, lazy_load: true, show_view_product: false %}
+                </div>
+              {%- endfor -%}
+            {%- endif -%}
+          </div>
+        </div>
+      {%- endif -%}
+    </div>
+    {%- if first_column_results_size > 0 or predictive_search.resources.products.size > 0 -%}
+      </div>
+    {%- endif -%}
+
+    {%- if predictive_search.terms == '___init___' -%}
+      <div class="suggested-articles-initial">
+        <h4 class="predictive-search__heading">{{ 'general.search.popular_articles' | t }}</h4>
+        {% assign ordered_articles = shop.metaobjects.suggested_search_articles.values | sort: 'order' %}
+        <ul class="predictive-search__results-list">
+          {% for article in ordered_articles %}
+            <li class="predictive-search__list-item">
+              <a class="predictive-search__item" href="{{ article.url.value }}">
+                {{- article.title.value -}}
+              </a>
+            </li>
+          {% endfor %}
+        </ul>
+      </div>
+    {%- else -%}
+      <div class="predictive-search__pages-wrapper">
+        {%- if predictive_search.resources.articles.size > 0 -%}
+          <h4 id="predictive-search-pages-desktop" class="predictive-search__heading">
+            {{ 'general.search.articles' | t }}
+          </h4>
+          <ul
+            id="predictive-search-results-pages-list-desktop"
+            class="predictive-search__results-list"
+            role="group"
+            aria-labelledby="predictive-search-pages-desktop"
+          >
+            {%- for article in predictive_search.resources.articles -%}
+              <li
+                id="predictive-search-option-article-desktop-{{ forloop.index }}"
+                class="predictive-search__list-item"
+                role="option"
+                aria-selected="false"
+              >
+                <a href="{{ article.url }}" class="predictive-search__item link" tabindex="-1">
+                  {{ article.title | escape }}
+                </a>
+              </li>
+            {%- endfor -%}
+          </ul>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
+    {%- comment -%}{%- render 'loading-spinner', class: 'predictive-search__loading-state' -%}{%- endcomment -%}
+  </div>
+
+  <span class="hidden" data-predictive-search-live-region-count-value>
+    {% liquid
+      assign total_results = predictive_search.resources.products.size | plus: first_column_results_size
+      if total_results == 0
+        echo 'templates.search.no_results' | t: terms: predictive_search.terms
+      else
+        echo 'templates.search.results_with_count' | t: count: total_results | append: ': '
+        if predictive_search.resources.queries.size > 0
+          assign count = predictive_search.resources.queries.size
+          echo 'templates.search.results_suggestions_with_count' | t: count: count | append: ', '
+        endif
+        if predictive_search.resources.articles.size > 0
+          echo 'templates.search.results_pages_with_count' | t: count: predictive_search.resources.articles.size | append: ', '
+        endif
+        if predictive_search.resources.products.size > 0
+          echo 'templates.search.results_products_with_count' | t: count: predictive_search.resources.products.size
+        endif
+      endif
+    %}
+  </span>
+{%- endif -%}

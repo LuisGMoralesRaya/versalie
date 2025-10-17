@@ -1,0 +1,237 @@
+.faq-menu.page-width {
+  background: white;
+  border-top: 1px solid #cdcdc9;
+  border-bottom: 1px solid #cdcdc9;
+}
+
+.faq-menu ul {
+  background: white;
+  border-top: none;
+  border-bottom: none;
+}
+
+.page-width {
+  max-width: 95vw !important;
+}
+
+.multicolumn_article-card .card__information {
+  display: flex;
+  align-content: center;
+  flex-direction: column;
+  justify-content: center;
+  padding: 20px !important;
+}
+
+.multicolumn_product-card .multicolumn-card__info {
+  padding: 20px;
+  display: flex;
+  margin-bottom: 60px;
+  flex-direction: column;
+}
+
+.multicolumn_article-card .card__inner {
+  --ratio-percent: 66.75% !important;
+}
+
+.multicolumn_product-card,
+.multicolumn_article-card {
+  border: 1px solid #E8E8E8;
+}
+
+.content-carousel slider-component {
+  padding-bottom: 20px;
+  margin-bottom: 40px;
+}
+
+.content-carousel slider-component {
+  overflow-x: scroll;
+}
+
+.rte-author {
+  font-size: 14px;
+  line-height: 19px;
+  text-transform: uppercase;
+}
+
+.multicolumn_title-card h4 {
+  font-family: var(--font-body-family);
+  font-size: 23px;
+  font-weight: 600;
+  margin-bottom: 5px;
+}
+
+.multicolumn_title-card .multicolumn-card__info {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.multicolumn_quote-card .multicolumn-card__info {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.multicolumn_title-card .subcopy {
+  font-size: 12px;
+}
+
+.accordion {
+  margin-bottom: 0;
+  border-left: 0;
+  border-right: 0;
+  border-top: 0;
+}
+
+.accordion__title {
+  font-weight: bold;
+  font-size: 14px;
+  text-transform: uppercase;
+}
+
+.content-carousel_container {
+  padding-left: 5vw !important;
+}
+
+.multicolumn_quote-card .rte {
+  font-family: var(--font-heading-family);
+  font-size: 18px;
+}
+
+.multicolumn_article-card h3 {
+  font-family: var(--font-heading-family);
+  font-size: 23px !important;
+  line-height: 120% !important;
+  text-decoration: none !important;
+  text-transform: none !important;
+  margin-bottom: 20px !important;
+}
+
+.multicolumn_title-card .multicolumn-card,
+.multicolumn_quote-card .multicolumn-card {
+  display: flex;
+  background: #e0eaf9;
+  align-content: center;
+  align-items: center;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.multicolumn_product-card .vendor {
+  color: #3A01DC;
+  text-transform: uppercase;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.multicolumn_product-card .product-column_title {
+  font-family: var(--font-heading-family);
+  font-size: 23px;
+  line-height: 120% !important;
+  margin-top: 0;
+}
+
+.multicolumn_product-card .button {
+  margin-top: 0 !important;
+  margin: 20px;
+  min-height: 40px;
+  position: absolute;
+  bottom: 0;
+}
+
+.multicolumn_product-card .multicolumn-card {
+  position: relative;
+}
+
+.multicolumn_product-card .inline-richtext {
+  font-size: 16px;
+  line-height: 22.5px !important;
+  line-height: 100%;
+}
+
+@media screen and (max-width: 749px) {
+  .content-carousel_container .multicolumn-list__item {
+    min-width: 70vw !important;
+  }
+
+  .content-carousel_container {
+    scroll-snap-type: none !important;
+  }
+
+  .carousel-wrap {
+    max-width: 100vw !important;
+  }
+
+  .multicolumn_title-card h3 {
+    font-size: 40px;
+    line-height: 39px;
+  }
+
+  .multicolumn_title-card .multicolumn-card__info {
+    gap: 25px !important;
+  }
+
+  .multicolumn_title-card h4 {
+    font-size: 20px;
+    line-height: 24px;
+  }
+
+  .multicolumn_title-card .rte p {
+    font-size: 14px;
+    line-height: 16.8px;
+  }
+
+  .multicolumn_title-card .subcopy {
+    font-size: 12px;
+    line-height: 16.8px;
+  }
+
+  .multicolumn_product-card .product-column_title {
+    font-size: 20px;
+    line-height: 24px;
+    margin-top: 5px;
+  }
+
+  .multicolumn_product-card .inline-richtext {
+    font-size: 14px;
+    line-height: 16.8px !important;
+    margin-top: 5px;
+  }
+}
+
+@media screen and (min-width: 750px) {
+
+  .multicolumn_product-card .multicolumn-card__info {
+    gap: 5px;
+  }
+
+
+  .content-carousel_container li:last-child {
+    margin-right: 5vw;
+  }
+
+  .content-carousel slider-component {
+    width: 100vw;
+    margin-left: -5vw;
+  }
+
+  .faq-menu {
+    max-width: none !important;
+    padding: 0 !important;
+  }
+
+  .content-carousel_container {
+    display: inline-flex;
+    flex-wrap: nowrap;
+  }
+
+  .multicolumn_product-card,
+  .multicolumn_article-card {
+    width: 28vw !important;
+  }
+
+  .multicolumn_title-card,
+  .multicolumn_quote-card {
+    width: 20vw !important;
+  }
+}

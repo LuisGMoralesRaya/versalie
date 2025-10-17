@@ -1,0 +1,25 @@
+<style>
+  #shopify-section-{{ section.id }} {
+      z-index: 40;
+      width: 100%;
+      position: sticky !important;
+      top: 75px;
+      background: #fafaf5;
+  }
+  html{
+      scroll-behavior: smooth;
+  }
+  .collapsible-content__heading{
+      scroll-margin-top: 120px;
+
+  }
+  @media only screen and (max-width: 750px) {
+    #shopify-section-{{ section.id }} {
+      top: 62px;
+    }
+    .collapsible-content__heading{
+      scroll-margin-top: 145px;
+     }
+  }
+</style>
+{% render 'faq-menu' %}

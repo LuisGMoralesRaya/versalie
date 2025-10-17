@@ -1,0 +1,40 @@
+.totals {
+  display: grid;
+  padding-top: 40px;
+  grid-template-columns: 1fr;
+  justify-content: space-between;
+  justify-items: stretch;
+}
+
+.totals>* {
+  font-size: 1.6rem;
+  margin: 0;
+}
+
+.total_line {
+  border-bottom: 1px solid rgba(27, 27, 27, 0.1);
+  display: flex;
+  justify-content: space-between;
+  align-content: center;
+  align-items: center;
+  flex-direction: row;
+}
+
+.totals h2 {
+  font-family: var(--font-body-family);
+  font-size: 18px;
+  font-weight: 400;
+}
+
+.totals * {
+  line-height: 1;
+}
+
+.totals__total-value {
+  font-family: var(--font-body-family);
+  font-size: 18px;
+}
+
+.cart__ctas+.totals {
+  margin-top: 2rem;
+}

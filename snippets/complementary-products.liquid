@@ -1,0 +1,93 @@
+{% comment %}
+  Complementary Products Snippet
+
+  This snippet displays complementary product recommendations for the current product
+  using Shopify’s Search & Discovery API. It renders a section that includes a list of
+  complementary products, each showing the product image, brand (from the custom metafield "custom.brand"),
+  title, tagline (from the custom metafield "custom.tagline"), and a quick add button.
+
+  Parameters:
+  - product: {Object} The product Liquid object for which complementary recommendations are displayed.
+
+  Example usage:
+  {% render 'complementary-products', product: product %}
+{% endcomment %}
+
+{{ 'component-complementary-products.css' | asset_url | stylesheet_tag }}
+
+<product-recommendations
+  data-mode="complementary"
+  data-section-id="{{ section.id }}"
+  data-product-id="{{ product.id }}"
+  data-limit="3"
+  class="complementary-products"
+>
+  {% if recommendations.performed and recommendations.products_count > 0 %}
+    <h2 class="complementary-products__title">Frequently bought with</h2>
+
+    <swiper-container
+      slides-per-view="1"
+      id="complementary-products-slider"
+      navigation='{"nextEl": "#nav-wrapper .swiper-button-next", "prevEl": "#nav-wrapper .swiper-button-prev"}'
+      pagination='{"type": "fraction", "el": "#nav-wrapper .swiper-pagination"}'
+      class="complementary-products__container"
+    >
+      {% for comp_product in recommendations.products %}
+        <swiper-slide id="Slide-{{ comp_product.id }}" class="complementary-products__item">
+          <a href="{{ comp_product.url }}" class="complementary-products__image-wrapper">
+            {{
+              comp_product.featured_image
+              | image_url: width: 140, height: 140
+              | image_tag:
+                width: 140,
+                height: 140,
+                class: 'complementary-products__image',
+                alt: comp_product.featured_image.alt,
+                loading: 'lazy'
+            -}}
+          </a>
+
+          <div class="complementary-products__content-wrapper">
+            {% if comp_product.metafields.custom.brand != blank %}
+              <h6 class="complementary-products__brand">
+                {{ comp_product.metafields.custom.brand | strip_html | truncate: 20 }}
+              </h6>
+            {% endif %}
+            <a href="{{ comp_product.url }}" class="complementary-products__product-title-link">
+              <h4 class="complementary-products__product-title">
+                {{ comp_product.title | strip_html | truncate: 58 }}
+              </h4>
+            </a>
+            {% if comp_product.metafields.custom.tagline != blank %}
+              <p class="complementary-products__tagline">
+                {{ comp_product.metafields.custom.tagline | strip_html | truncate: 56 }}
+              </p>
+            {% endif %}
+            {% if comp_product.price %}
+              <p class="complementary-products__price">{{ comp_product.price | money }}</p>
+            {% endif %}
+          </div>
+
+          <div class="complementary-products__button-wrapper">
+            {% render 'ver-atc-form', product: comp_product, is_presell: false, is_icon_mode: true %}
+          </div>
+        </swiper-slide>
+      {% endfor %}
+      {% if recommendations.products_count > 1 %}
+        <div slot="container-end" id="nav-wrapper">
+          <div class="swiper-button-prev">
+            <svg width="7" height="14" viewBox="0 0 7 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M6 13L0.75 6.96979L6 0.940879" stroke="white" stroke-width="1.3" stroke-linecap="square" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="swiper-pagination"></div>
+          <div class="swiper-button-next">
+            <svg width="7" height="14" viewBox="0 0 7 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M1 1L6.25 7.03021L1 13.0591" stroke="white" stroke-width="1.3" stroke-linecap="square" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        </div>
+      {% endif %}
+    </swiper-container>
+  {% endif %}
+</product-recommendations>

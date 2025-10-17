@@ -1,0 +1,165 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "custom_liquid_7x9djj": {
+      "type": "custom-liquid",
+      "custom_css": [
+        ".contact-heading {font-family: var(--font-body-family); font-size: 58px; line-height: 56.84px; text-align: left;}",
+        "@media screen and (max-width: 750px) {.contact-heading {font-size: 50px; }}"
+      ],
+      "settings": {
+        "custom_liquid": "<h1 class=\"contact-heading page-width\">CONTACT US</h1>",
+        "color_scheme": "scheme-f6c10832-5ca2-419c-b704-fbb57d20a205",
+        "padding_top": 40,
+        "padding_bottom": 0
+      }
+    },
+    "collapsible_content_iVGNrb": {
+      "type": "collapsible-content",
+      "blocks": {
+        "collapsible_row_Hr9LPt": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "What is Versalie?",
+            "icon": "check_mark",
+            "row_content": "<p>Versalie is a one-stop-shop for your menopause needs. We offer a combination of expert-reviewed and authored content to help you learn more about menopause, curated products we’ve hand-selected, and access to menopause-specific telehealth.</p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_iGLtxj": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Is Versalie right for me?",
+            "icon": "check_mark",
+            "row_content": "<p>Versalie welcomes everyone — from all life stages and backgrounds. Whether you’re experiencing menopause or supporting someone who is, you are welcome here. When more of us can think and talk about the menopausal experience in a more open, informed, and welcoming way, we can change the way menopause is understood. </p><p>Our LEARN content is completely free and provides valuable information about the experience and science of menopause, all written or reviewed by experts.</p><p>Our SHOP contains products curated specifically for people who are experiencing symptoms related to menopause. </p><p>And Versalie CARE, our connection to telehealth services, is available for those ages 40 to 65.  </p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_GWTdqG": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Is Versalie available where I live?",
+            "icon": "check_mark",
+            "row_content": "<p>All Versalie services and products are available nationwide, in all 50 US States + the District of Columbia. Educational content is available regardless of location, but we do not ship products from the Versalie Store internationally, nor can Versalie Care telehealth services be provided to users residing outside the U.S.</p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_YVjK4x": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "How does Versalie keep my information safe?",
+            "icon": "check_mark",
+            "row_content": "<p>Please refer to the “Security” section of our Privacy Policy to learn more. If you have reason to believe that your interaction with us is no longer secure (for example, if you feel that the security of any account you have with us has been compromised), please immediately notify us in accordance with the “Contacting Us” section of our Privacy Policy.</p>",
+            "page": ""
+          }
+        }
+      },
+      "block_order": [
+        "collapsible_row_Hr9LPt",
+        "collapsible_row_iGLtxj",
+        "collapsible_row_GWTdqG",
+        "collapsible_row_YVjK4x"
+      ],
+      "settings": {
+        "page-width": false,
+        "caption": "",
+        "heading": "Frequently asked questions",
+        "heading_size": "h2",
+        "heading_alignment": "left",
+        "layout": "none",
+        "color_scheme": "scheme-f6c10832-5ca2-419c-b704-fbb57d20a205",
+        "container_color_scheme": "",
+        "open_first_collapsible_row": false,
+        "image_ratio": "adapt",
+        "desktop_layout": "image_second",
+        "padding_top": 36,
+        "padding_bottom": 36,
+        "structured_data": false
+      }
+    },
+    "rich_text_8C4aHA": {
+      "type": "rich-text",
+      "blocks": {
+        "text_8rmTPx": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Don’t see your question? Visit our FAQ page.</p>"
+          }
+        },
+        "button_ygyb6U": {
+          "type": "button",
+          "settings": {
+            "button_label": "GO TO FAQS",
+            "button_link": "shopify://pages/faqs",
+            "button_style_secondary": false,
+            "button_label_2": "",
+            "button_link_2": "",
+            "button_style_secondary_2": false
+          }
+        }
+      },
+      "block_order": [
+        "text_8rmTPx",
+        "button_ygyb6U"
+      ],
+      "settings": {
+        "desktop_content_position": "left",
+        "content_alignment": "left",
+        "color_scheme": "scheme-f6c10832-5ca2-419c-b704-fbb57d20a205",
+        "full_width": true,
+        "padding_top": 0,
+        "padding_bottom": 52
+      }
+    },
+    "card": {
+      "type": "contact-cards",
+      "blocks": {
+        "card_j6nAfB": {
+          "type": "card",
+          "settings": {
+            "icon": "shopify://shop_images/CALL_idle.svg",
+            "heading": "Call Us",
+            "text": "<p>Our Customer Support team is ready to answer your questions about Versalie.</p>",
+            "phone": true,
+            "disclaimer": "<p>If you need medical advice, contact your healthcare provider. To report an adverse event, product quality complaint, or side effect from products, please contact the manufacturer directly using the information on the product label or 'About the Brand' section of the product page.</p>",
+            "text2": "<p>Monday – Friday, 9:00am –  5:30pm ET</p>",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "card_NfFGgV": {
+          "type": "card",
+          "settings": {
+            "icon": "shopify://shop_images/ICON.svg",
+            "heading": "Email Us",
+            "text": "<p>We love to hear from you! Emails are intended for comments, questions, and feedback about our products. Please note that our response time is typically 48-72 hours.</p>",
+            "phone": false,
+            "disclaimer": "",
+            "text2": "",
+            "link_label": "EMAIL US",
+            "link": "https://globalconsumercare.com/ContactUs/s/ContactForm?language=en_US&id=a29KB0000000FR0"
+          }
+        }
+      },
+      "block_order": [
+        "card_j6nAfB",
+        "card_NfFGgV"
+      ],
+      "settings": {}
+    }
+  },
+  "order": [
+    "custom_liquid_7x9djj",
+    "collapsible_content_iVGNrb",
+    "rich_text_8C4aHA",
+    "card"
+  ]
+}

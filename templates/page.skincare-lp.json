@@ -1,0 +1,871 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "universal_breadcrumb_AwDHgN": {
+      "type": "universal-breadcrumb",
+      "settings": {
+        "parent": "/",
+        "parent_title": "Home"
+      }
+    },
+    "image_with_text_wBMkCE": {
+      "type": "image-with-text",
+      "blocks": {
+        "heading_NzJUnD": {
+          "type": "heading",
+          "settings": {
+            "heading": "Menopause Changes Your Skin",
+            "heading_size": "h1"
+          }
+        },
+        "text_6ha7Fw": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Perimenopause and menopause bring changes in hormone levels. These changes combined with the natural process of aging can have a big impact on the skin. When estrogen levels drop, it’s harder for your skin to stay firm, elastic, and hydrated.</p>",
+            "text_style": "body"
+          }
+        },
+        "button_V6NVEr": {
+          "type": "button",
+          "settings": {
+            "button_label": "SHOP SKIN CARE",
+            "button_link": "shopify://collections/skin-care",
+            "button_style_secondary": false
+          }
+        }
+      },
+      "block_order": [
+        "heading_NzJUnD",
+        "text_6ha7Fw",
+        "button_V6NVEr"
+      ],
+      "custom_css": [
+        "@media screen and (min-width: 750px) {.image-with-text_wrapper {max-width: none !important; padding: 0 !important; } .image-with-text__content {padding-left: 5vw; } .image-with-text__text-item {aspect-ratio: 4/3; } .image-with-text__media--medium {height: 100%; min-height: 46rem; max-height: none; }}",
+        "@media screen and (max-width: 750px) {.image-with-text_wrapper {max-width: 100vw !important; } .image-with-text__media-item {aspect-ratio: 3 / 2; }}"
+      ],
+      "settings": {
+        "image": "shopify://shop_images/Hero-Image.jpg",
+        "image2": "shopify://shop_images/Hero-Image.jpg",
+        "height": "medium",
+        "desktop_image_width": "medium",
+        "layout": "text_first",
+        "desktop_content_position": "middle",
+        "desktop_content_alignment": "left",
+        "content_layout": "no-overlap",
+        "section_color_scheme": "scheme-2",
+        "color_scheme": "scheme-2",
+        "image_behavior": "none",
+        "mobile_content_alignment": "left",
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "faq-menu": {
+      "type": "faq-menu",
+      "settings": {}
+    },
+    "collapsible_content_BGNiF9": {
+      "type": "collapsible-content",
+      "blocks": {
+        "collapsible_row_UpXUUf": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "What causes itchy skin?",
+            "icon": "none",
+            "row_content": "<p>During perimenopause, fluctuating estrogen levels result in less natural oil and collagen production. Less oil makes the skin feel drier and less collagen makes the skin feel thinner. And these 2 combined make the skin feel itchy. Itchy skin can be felt on any part of the body. </p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_MyEaRn": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Caring for itchy skin",
+            "icon": "none",
+            "row_content": "<p>Itchy skin during perimenopause and menopause can often be managed with a few lifestyle changes.</p><p><strong>Lifestyle</strong></p><ul><li><strong>Avoid very hot showers and baths</strong> because they can dry out the skin.</li><li><strong>Stay hydrated</strong> to help keep the skin moisturized and reduce the itching sensation. </li><li><strong>Natural moisturizers like aloe vera gel and coconut oil</strong> are well known for their skin-soothing properties.</li></ul><p><strong>Products for Itchy Skin</strong></p><ul><li><strong>Switch to mild cleansers and soaps</strong> that don’t have harsh chemicals or fragrances. </li><li>Moisturizers with <strong>ingredients like glycerin and hyaluronic acid</strong> help moisturize skin. </li><li><strong>Colloidal oatmeal </strong>(oatmeal in a fine powder form) can be added to a bath to help soften and soothe skin.<br/></li></ul><p></p>",
+            "page": ""
+          }
+        }
+      },
+      "block_order": [
+        "collapsible_row_UpXUUf",
+        "collapsible_row_MyEaRn"
+      ],
+      "settings": {
+        "page-width": false,
+        "caption": "",
+        "heading": "Itchy Skin",
+        "description": "You may get itchy skin when you start perimenopause, even if you’ve never had it before. The constant discomfort can make you feel irritable and self-conscious but know that you’re not alone. Let’s navigate this together and help you feel more at ease in your skin.",
+        "heading_size": "h2",
+        "heading_alignment": "left",
+        "layout": "none",
+        "color_scheme": "scheme-cab65164-9c44-4801-bbf2-15d6d51f7519",
+        "container_color_scheme": "",
+        "open_first_collapsible_row": false,
+        "image_ratio": "adapt",
+        "desktop_layout": "image_second",
+        "padding_top": 52,
+        "padding_bottom": 0,
+        "structured_data": true
+      }
+    },
+    "content_carousel_JFEhFm": {
+      "type": "content-carousel",
+      "blocks": {
+        "product_npxt6i": {
+          "type": "product",
+          "settings": {
+            "product": "aveeno-skin-relief-moisturizing-lotion-fragrance-free-18-oz",
+            "image": "shopify://shop_images/Product-Aveeno-SkinReliefLotion_c8b3a474-3a07-4e2a-8f27-7e3711a3e2ba.jpg",
+            "title": "Skin Relief  Moisturizing Lotion",
+            "description": "Moisturize very dry skin with this fragrance free lotion with a triple oat & shea butter formula. The lotion provides clinically proven soothing relief for itchy, dry skin with 48-hour moisture.",
+            "card-color": "#ffffff"
+          }
+        },
+        "title_xMnCd4": {
+          "type": "title",
+          "settings": {
+            "card-color": "#e0eaf9",
+            "title": "IT'S NOT JUST YOU",
+            "subheader": "<h4>21%</h4><p>of females between 40-65 experience itchy skin*</p>",
+            "description": "*Data from Attitudes & Usage study conducted in August 2021 with 4,578 female participants ages 40-65. Funded by Kenvue"
+          }
+        },
+        "article_DVckw7": {
+          "type": "article",
+          "settings": {
+            "article": "learn/why-menopause-itchy-skin",
+            "card-color": "#ffffff"
+          }
+        },
+        "quote_BC4HzA": {
+          "type": "quote",
+          "settings": {
+            "image": "shopify://shop_images/Dr_Jill_Liss_OB-GYN_6.jpg",
+            "card-color": "#e0eaf9",
+            "text": "<p>\"During menopause, the skin often becomes dry and itchy due to hormonal changes that decrease the skin's ability to hold moisture. This dryness can lead to a sensation of tightness and persistent itching, particularly on the face and body.\"</p>",
+            "title": "<strong>dr. liss, ob-gyn, versalie advisor</strong>"
+          }
+        },
+        "product_xaUPLK": {
+          "type": "product",
+          "settings": {
+            "product": "aveeno-skin-relief-body-wash-fragrance-free-18-fl-oz",
+            "image": "shopify://shop_images/Aveeno-BodyWash-Thumb.jpg",
+            "title": "Skin Relief Body Wash, Fragrance Free",
+            "description": "Skin relief body wash leaves itchy, dry skin soothed & feeling moisturized all day.",
+            "card-color": "#ffffff"
+          }
+        },
+        "quote_kp8gzj": {
+          "type": "quote",
+          "settings": {
+            "image": "shopify://shop_images/Tevia-forblog.jpg",
+            "card-color": "#e0eaf9",
+            "text": "<p>“I've experienced a number of symptoms — the itchy dry skin, the aching of the joints, the anxiety, as well as the hot flashes”</p>",
+            "title": "<strong>tevia, 45, versalie ambassador</strong>"
+          }
+        },
+        "product_3adxL8": {
+          "type": "product",
+          "disabled": true,
+          "settings": {
+            "product": "aveeno-skin-relief-moisture-repair-cream-11-oz",
+            "image": "shopify://shop_images/Product-Aveeno-SkinReliefIntense.jpg",
+            "title": "Skin Relief Intense Relief Overnight Cream",
+            "description": "Relieve itchy skin throughout the night.",
+            "card-color": "#ffffff"
+          }
+        }
+      },
+      "block_order": [
+        "product_npxt6i",
+        "title_xMnCd4",
+        "article_DVckw7",
+        "quote_BC4HzA",
+        "product_xaUPLK",
+        "quote_kp8gzj",
+        "product_3adxL8"
+      ],
+      "settings": {
+        "image_width": "full",
+        "image_ratio": "adapt",
+        "columns_desktop": 3,
+        "column_alignment": "left",
+        "background_style": "primary",
+        "button_label": "Button label",
+        "button_link": "",
+        "color_scheme": "#f6eee2",
+        "columns_mobile": "1",
+        "swipe_on_mobile": true,
+        "full_width_link": false,
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
+    "collapsible_content_QCzej9": {
+      "type": "collapsible-content",
+      "blocks": {
+        "collapsible_row_WVpzDk": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "What causes dry skin?",
+            "icon": "none",
+            "row_content": "<p>The hormone estrogen helps make collagen and elastin, which help keep the skin firm and supple. Collagen, specifically, is a protein that helps maintain skin volume and moisture. As estrogen levels decrease, the body makes less collagen. With less collagen, the skin can’t retain as much moisture. Your skin can also become thinner and unable to hold as much moisture, leading to drier skin.</p><p>Estrogen and progesterone affect glands that make a type of oil called sebum. Sebum keeps skin moist. When hormone levels go down, the body makes less sebum and the skin can't retain moisture as well, making the skin dry. </p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_mwe3bj": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "CARING FOR DRY SKIN",
+            "icon": "none",
+            "row_content": "<p>Dry skin can be frustrating, but it’s something that can be managed with the right knowledge, routines, and nutrition.</p><p><strong>Lifestyle</strong></p><ul><li><strong>Wear broad-spectrum sunscreen</strong> daily that has an SPF of 30 or higher.</li><li><strong>Drink water throughout the day.</strong> Water is essential for skin health. </li><li><strong>Avoid hot showers.</strong> Hot water can strip the skin of its natural oils, leading to more dryness. </li><li><strong>Omega-3 fatty acids</strong> support skin health. Add foods rich in these fatty acids, like salmon, flaxseeds, and walnuts. </li><li><strong>Talk to a board-certified dermatologist.</strong> They can provide specialized treatments and recommendations tailored to your specific skin concerns.</li></ul><p><strong>Products for Dry Skin</strong></p><ul><li><strong>Use a gentle, hydrating cleanser</strong> and apply moisturizer daily. </li><li><strong>Look for products</strong> with hyaluronic acid, ceramides, and glycerin to help lock in moisture. <br/></li></ul>",
+            "page": ""
+          }
+        }
+      },
+      "block_order": [
+        "collapsible_row_WVpzDk",
+        "collapsible_row_mwe3bj"
+      ],
+      "custom_css": [],
+      "settings": {
+        "page-width": false,
+        "caption": "",
+        "heading": "Dry Skin",
+        "description": "If you hate the feeling of dry skin and love some good body lotion, you’re in the right place. While moisturizing skin from the outside is one way to combat dry skin due to menopause, there’s a lot more to it.",
+        "heading_size": "h2",
+        "heading_alignment": "left",
+        "layout": "none",
+        "color_scheme": "scheme-3",
+        "container_color_scheme": "",
+        "open_first_collapsible_row": false,
+        "image_ratio": "adapt",
+        "desktop_layout": "image_second",
+        "padding_top": 52,
+        "padding_bottom": 0,
+        "structured_data": true
+      }
+    },
+    "content_carousel_djFKUk": {
+      "type": "content-carousel",
+      "blocks": {
+        "quote_Ra8wrz": {
+          "type": "quote",
+          "settings": {
+            "image": "shopify://shop_images/Dr_Jill_Liss_OB-GYN_6.jpg",
+            "card-color": "#e0eaf9",
+            "text": "<p>\"Estrogen helps maintain the skin's barrier and hydration levels. With less estrogen, the skin produces less sebum, making it drier and less able to retain moisture.\"</p>",
+            "title": "dr. liss, ob-gyn, versalie advisor"
+          }
+        },
+        "product_7eXLDa": {
+          "type": "product",
+          "settings": {
+            "product": "max-the-moisture-hydrating-facial-moisturizer",
+            "image": "shopify://shop_images/Product-Versalie-Max.jpg",
+            "title": "",
+            "description": "Clinically tested to instantly restore moisture in dry skin for a smooth, supple complexion.",
+            "card-color": "#ffffff"
+          }
+        },
+        "article_WMWWPE": {
+          "type": "article",
+          "settings": {
+            "article": "learn/menopause-dry-skin",
+            "card-color": "#ffffff"
+          }
+        },
+        "product_Tk9HWn": {
+          "type": "product",
+          "settings": {
+            "product": "collagen-love-skin-supplement",
+            "image": "shopify://shop_images/Product-HumCollagen.jpg",
+            "title": "Collagen Love Skin Supplement",
+            "description": "Includes hyaluronic acid to boost moisture retention for soft, glowing skin",
+            "card-color": "#ffffff"
+          }
+        },
+        "quote_cyKypm": {
+          "type": "quote",
+          "settings": {
+            "image": "shopify://shop_images/Dawn-forblog.jpg",
+            "card-color": "#e0eaf9",
+            "text": "<p>\"I have to accept the fact that I'm getting older, my skin is changing, my skin is drier, I'm starting to get wrinkles. I still think that I'm 30, not 53.\"</p>",
+            "title": "dawn, 53, versalie ambassador"
+          }
+        }
+      },
+      "block_order": [
+        "quote_Ra8wrz",
+        "product_7eXLDa",
+        "article_WMWWPE",
+        "product_Tk9HWn",
+        "quote_cyKypm"
+      ],
+      "settings": {
+        "image_width": "full",
+        "image_ratio": "adapt",
+        "columns_desktop": 3,
+        "column_alignment": "left",
+        "background_style": "primary",
+        "button_label": "Button label",
+        "button_link": "",
+        "color_scheme": "#fafaf5",
+        "columns_mobile": "1",
+        "swipe_on_mobile": true,
+        "full_width_link": false,
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
+    "collapsible_content_e8adhA": {
+      "type": "collapsible-content",
+      "blocks": {
+        "collapsible_row_MayRCX": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "What causes menopause acne?",
+            "icon": "none",
+            "row_content": "<p>Hormones are the main cause of breakouts. During perimenopause, estrogen levels fluctuate, while testosterone levels slowly decrease. Sometimes, there can be more testosterone than estrogen. </p><p>When this happens, the skin makes more sebum, which can cause acne. Sebum is an oil that keeps the skin moisturized, but too much can clog pores and cause acne. </p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_zAMUBB": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Caring for menopause breakouts",
+            "icon": "none",
+            "row_content": "<p>Hormone changes can last for years, so maintenance treatment is important for ongoing menopause acne. Acne treatment depends on severity, past response to treatments, skin tone, and skin type (dry, sensitive, oily, combination).<br/></p><p><strong>Lifestyle</strong></p><ul><li>Every day, <strong>use non-comedogenic and hypoallergenic sunscreens</strong> with an SPF of 30 or higher.</li><li><strong>Don’t pop or pick at acne.</strong> This can increase scarring, inflammation, and infection.  </li><li><strong>Reducing dairy consumption</strong> can help some people reduce acne. </li><li><strong>Improve sleep and decrease stress.</strong> An increase in stress hormones can directly influence acne. </li><li><strong>Focus on healthy eating</strong>, especially eating fewer foods that spike insulin, which leads to inflammation that can trigger acne</li></ul><p><strong>Products </strong></p><ul><li><strong>Wash daily</strong> with mild soap, syndet, or benzoyl peroxide face washes.  </li><li><strong>Moisturize before adding other products.</strong> Look for moisturizers with any of the following: dimethicone, glycerin, hyaluronic acid, or sodium pyrrolidone carboxylic acid. </li><li><strong>Look for topical products</strong> that contain retinols, benzoyl peroxide, or azelaic acid.</li><li><strong>Consider adding a supplement</strong> to give a boost to your skincare routine.</li></ul><p></p><p>There are procedures and medications that healthcare professionals can recommend to treat menopausal acne. Talk to your healthcare provider to see what might be right for you.<br/></p><p></p>",
+            "page": ""
+          }
+        }
+      },
+      "block_order": [
+        "collapsible_row_MayRCX",
+        "collapsible_row_zAMUBB"
+      ],
+      "settings": {
+        "page-width": false,
+        "caption": "",
+        "heading": "Occasional Breakouts",
+        "description": "Acne isn’t just a teenage problem. Turns out it can make a comeback during perimenopause and postmenopause. It's common to battle breakouts during this phase of life.",
+        "heading_size": "h2",
+        "heading_alignment": "left",
+        "layout": "none",
+        "color_scheme": "scheme-3",
+        "container_color_scheme": "",
+        "open_first_collapsible_row": false,
+        "image_ratio": "adapt",
+        "desktop_layout": "image_second",
+        "padding_top": 52,
+        "padding_bottom": 0,
+        "structured_data": true
+      }
+    },
+    "content_carousel_tgjFNq": {
+      "type": "content-carousel",
+      "blocks": {
+        "article_dbxNYL": {
+          "type": "article",
+          "settings": {
+            "article": "learn/menopause-acne-skin-breakouts",
+            "card-color": "#ffffff"
+          }
+        },
+        "product_BLT4fD": {
+          "type": "product",
+          "settings": {
+            "product": "aveeno-clear-complexion-foaming-cleanser-6-fl-oz",
+            "image": "shopify://shop_images/Product-Aveeno-Positively_88062e88-8276-48d1-8856-66c65133d531.jpg",
+            "title": "Clear Complexion Foaming Cleanser",
+            "description": "Gentle foaming facial cleanser for acne-prone skin with 0.5% salicylic acid & soy extracts visibly improves skin tone & texture revealing brighter skin.",
+            "card-color": "#ffffff"
+          }
+        },
+        "product_bxCjbb": {
+          "type": "product",
+          "disabled": true,
+          "settings": {
+            "product": "aveeno-clear-complexion-foaming-cleanser-6-fl-oz",
+            "image": "shopify://shop_images/Product-Aveeno-Positively.jpg",
+            "title": "Positively Radiant® Clear Complexion Foaming Facial Cleanser",
+            "description": "A gentle foaming facial cleanser for acne-prone skin.",
+            "card-color": "#ffffff"
+          }
+        },
+        "quote_AUigTH": {
+          "type": "quote",
+          "settings": {
+            "image": "shopify://shop_images/Dr_Jill_Liss_OB-GYN_6.jpg",
+            "card-color": "#e0eaf9",
+            "text": "<p>\"Hormone changes during menopause can affect the skin and result in symptoms like menopause acne, dry skin, and itchy skin.”</p>",
+            "title": "<strong>dr. liss, ob-gyn, versalie advisor</strong>"
+          }
+        },
+        "product_eVwCN4": {
+          "type": "product",
+          "settings": {
+            "product": "skin-squad-supplement",
+            "image": "shopify://shop_images/Product-Hum-SkinSquad.jpg",
+            "title": "",
+            "description": "Support a clear, even complexion",
+            "card-color": "#ffffff"
+          }
+        },
+        "title_BALM3b": {
+          "type": "title",
+          "settings": {
+            "card-color": "#e0eaf9",
+            "title": "IT'S NOT JUST YOU",
+            "subheader": "<h4>17%</h4><p>of females ages 40-65 say they get occasional breakouts</p><h4>7%</h4><p>of females ages 57-65 say they get occasional breakouts</p>",
+            "description": "*Data from Attitudes & Usage study conducted in August 2021 with 4,578 female participants ages 40-65. Funded by Kenvue."
+          }
+        }
+      },
+      "block_order": [
+        "article_dbxNYL",
+        "product_BLT4fD",
+        "product_bxCjbb",
+        "quote_AUigTH",
+        "product_eVwCN4",
+        "title_BALM3b"
+      ],
+      "settings": {
+        "image_width": "full",
+        "image_ratio": "adapt",
+        "columns_desktop": 3,
+        "column_alignment": "left",
+        "background_style": "primary",
+        "button_label": "Button label",
+        "button_link": "",
+        "color_scheme": "#fafaf5",
+        "columns_mobile": "1",
+        "swipe_on_mobile": true,
+        "full_width_link": false,
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
+    "image_banner_overlay_NTgapx": {
+      "type": "image-banner-overlay",
+      "blocks": {
+        "heading_mkt8eR": {
+          "type": "heading",
+          "settings": {
+            "heading": "Who says change isn't beautiful?",
+            "heading_size": "h2"
+          }
+        },
+        "text_jVBj3Q": {
+          "type": "text",
+          "settings": {
+            "text": "Get to know our lineup of new products clinically tested on menopausal complexions.",
+            "text_style": "body"
+          }
+        },
+        "buttons_HjfiBH": {
+          "type": "buttons",
+          "settings": {
+            "button_label_1": "DISCOVER VERSALIE SKINCARE",
+            "button_link_1": "shopify://collections/skin-care",
+            "button_color_1": "black",
+            "button_style_secondary_1": false,
+            "button_label_2": "",
+            "button_link_2": "",
+            "button_color_2": "white",
+            "button_style_secondary_2": false
+          }
+        }
+      },
+      "block_order": [
+        "heading_mkt8eR",
+        "text_jVBj3Q",
+        "buttons_HjfiBH"
+      ],
+      "settings": {
+        "image": "shopify://shop_images/stlp-banner-versalieskincare-desktop_2xb.jpg",
+        "image_overlay_opacity": 0,
+        "image_overlay_color": "#e0eaf9",
+        "overlay_direction": "90deg",
+        "desktop_content_position": "middle-left",
+        "show_text_box": false,
+        "desktop_content_alignment": "left",
+        "mobile_image": "shopify://shop_images/stlp-banner-versalieskincare-mobile_2xb.jpg",
+        "mobile_overlay_opacity": 70,
+        "mobile_overlay_color": "#e0eaf9",
+        "mobile_overlay_direction": "0deg",
+        "mobile_content_alignment": "left",
+        "show_text_below": false,
+        "color_scheme": "",
+        "image_height": "small"
+      }
+    },
+    "collapsible_content_A8QeHR": {
+      "type": "collapsible-content",
+      "blocks": {
+        "collapsible_row_G4wMqq": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "What causes wrinkles & loose skin?",
+            "icon": "none",
+            "row_content": "<p>As we age, our bodies make less collagen and elastin, especially during menopause when estrogen levels decrease. This means we're more likely to get wrinkles and fine lines, especially around the eyes, mouth, and forehead. Reduced skin elasticity also makes these wrinkles more noticeable.</p><p>Skin gets loose because we lose fat, collagen, and elastin. As we age, we lose subcutaneous fat — the fat that gives our skin volume and support. Our skin also becomes less firm because we have less collagen and elastin. All this makes our skin start to fall. Gravity makes it even worse. </p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_LGriNj": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "CARING FOR wrinkles & loose skin",
+            "icon": "none",
+            "row_content": "<p>Let's take a look at some tips to help you care for your skin during menopause.</p><p><strong>LIFESTYLE</strong></p><ul><li><strong>Use a broad-spectrum sunscreen</strong> with SPF 30 or higher to help protect your skin. </li><li><strong>Eat a balanced diet </strong>full of a variety of fruits and vegetables to support your skin’s health. </li><li><strong>Avoid smoking and limit alcohol</strong> because they can cause premature skin aging. </li><li><strong>Stay well hydrated</strong> to maintain skin moisture and elasticity.</li></ul><p><strong>PRODUCTS</strong></p><ul><li><strong>Moisturize using products with hyaluronic acid or glycerin.</strong> They help keep the skin healthy and supple. </li><li><strong>Consider products containing retinols or peptides. </strong>These can help improve skin texture and collagen production & reduce the appearance of wrinkles.</li></ul>",
+            "page": ""
+          }
+        }
+      },
+      "block_order": [
+        "collapsible_row_G4wMqq",
+        "collapsible_row_LGriNj"
+      ],
+      "settings": {
+        "page-width": false,
+        "caption": "",
+        "heading": "Wrinkles & Loose Skin",
+        "description": "Wrinkles and loose skin can be a bit of a bummer, but they don’t define your menopause experience. We understand the frustration and desire to look and feel your best. Learn how to manage your menopause skin changes with confidence.",
+        "heading_size": "h2",
+        "heading_alignment": "left",
+        "layout": "none",
+        "color_scheme": "scheme-cab65164-9c44-4801-bbf2-15d6d51f7519",
+        "container_color_scheme": "",
+        "open_first_collapsible_row": false,
+        "image_ratio": "adapt",
+        "desktop_layout": "image_second",
+        "padding_top": 52,
+        "padding_bottom": 0,
+        "structured_data": true
+      }
+    },
+    "content_carousel_HGBwmE": {
+      "type": "content-carousel",
+      "blocks": {
+        "product_q4wh99": {
+          "type": "product",
+          "settings": {
+            "product": "rapid-tone-repair-correcting-cream",
+            "image": "shopify://shop_images/Product-Neutrogena-RapidTone.jpg",
+            "title": "",
+            "description": "Rich moisturizer with retinol, vitamin C, & hyaluronic acid instantly hydrates for smoother skin",
+            "card-color": "#ffffff"
+          }
+        },
+        "quote_pdWh9T": {
+          "type": "quote",
+          "settings": {
+            "image": "shopify://shop_images/4697575343da8dcd16fcbe26446bfe3a6016d460-1000x1000_3cfa5440-1e25-4a7b-8a17-6a7f480d95ea.webp",
+            "card-color": "#e0eaf9",
+            "text": "<p>\"Vitamins C and E help skin health by making more collagen and protecting the skin from damage. This helps to reduce visible signs of aging, like wrinkles and fine lines.\"</p>",
+            "title": "jennifer hanway, nutrtition expert, versalie advisor"
+          }
+        },
+        "product_jA8GWA": {
+          "type": "product",
+          "settings": {
+            "product": "cue-the-collagen-firming-face-neck-serum",
+            "image": "shopify://shop_images/Product-Versalie-Collagen.jpg",
+            "title": "",
+            "description": "Firming serum that visibly lifts, firms, and rejuvenates mature skin",
+            "card-color": "#ffffff"
+          }
+        },
+        "quote_aBEwLt": {
+          "type": "quote",
+          "settings": {
+            "image": "shopify://shop_images/Wanda-forblog.jpg",
+            "card-color": "#e0eaf9",
+            "text": "<p>\"Everyone always told me I don't look my age, but then suddenly, my skin started to sag, wrinkles.\"</p>",
+            "title": "wanda, 55, versalie ambassador"
+          }
+        },
+        "article_RVB4WH": {
+          "type": "article",
+          "settings": {
+            "article": "learn/menopause-skin-care",
+            "card-color": "#ffffff"
+          }
+        }
+      },
+      "block_order": [
+        "product_q4wh99",
+        "quote_pdWh9T",
+        "product_jA8GWA",
+        "quote_aBEwLt",
+        "article_RVB4WH"
+      ],
+      "settings": {
+        "image_width": "full",
+        "image_ratio": "adapt",
+        "columns_desktop": 3,
+        "column_alignment": "left",
+        "background_style": "primary",
+        "button_label": "Button label",
+        "button_link": "",
+        "color_scheme": "#f6eee1",
+        "columns_mobile": "1",
+        "swipe_on_mobile": true,
+        "full_width_link": false,
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
+    "collapsible_content_QWGK69": {
+      "type": "collapsible-content",
+      "blocks": {
+        "collapsible_row_UhEHMD": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "What causes dark spots / hyperpigmentation?",
+            "icon": "none",
+            "row_content": "<p>They happen when your body produces extra melanin — the pigment that’s responsible for skin, hair, and eye color. Estrogen helps control melanin production. As estrogen levels decrease, more melanin is produced. This can change how much pigment gets delivered to your skin.</p><p>Sun exposure, slower skin cell turnover, and genetics can also cause dark spots. As estrogen levels drop, skin becomes thinner and less able to retain moisture, making it more vulnerable to UV damage.</p><p>Genetics also impact skin’s response to hormone changes and aging. Your skin color and any family history of age spots or melasma may increase your risk of hyperpigmentation.</p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_fNcPza": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "CARING FOR dark spots / hyperpigmentation",
+            "icon": "none",
+            "row_content": "<p><strong>Lifestyle</strong></p><ul><li>Regardless of your skin tone, <strong>sun protection</strong> can help you manage and prevent hyperpigmentation. </li><li><strong>Eat a diet rich in antioxidants and vitamins.</strong> Foods like berries, leafy greens, and citrus fruits are packed with nutrients to help combat skin damage.</li><li><strong>Drink water throughout the day</strong> to help keep skin hydrated and improve its overall appearance.</li><li><strong>Manage stress. </strong>Chronic stress produces a hormone (ACTH) that can trigger too much melanin in your skin. </li></ul><p><strong>Products</strong></p><ul><li><strong>Products with antioxidants</strong> can help improve skin texture and reduce hyperpigmentation. They work by evening out skin tone and reducing inflammation. </li><li><strong>Products with retinol</strong> can help stimulate the production of collagen and create smoother skin texture. Retinol is a form of Vitamin A. </li><li><strong>Products with Vitamin C</strong> help lighten darks spots on the skin by slowing down melanin production. <br/></li></ul><p>Consult with a dermatologist or licensed aesthetician about other options like chemical peels, laser therapy, or microdermabrasion.</p>",
+            "page": ""
+          }
+        }
+      },
+      "block_order": [
+        "collapsible_row_UhEHMD",
+        "collapsible_row_fNcPza"
+      ],
+      "settings": {
+        "page-width": false,
+        "caption": "",
+        "heading": "Dark Spots / Hyperpigmentation",
+        "description": "Dark spots, also known as hyperpigmentation, age spots, or melasma, are common during menopause and can make you feel self-conscious. Understanding their causes and how to care for your skin can help you feel your best.",
+        "heading_size": "h2",
+        "heading_alignment": "left",
+        "layout": "none",
+        "color_scheme": "scheme-3",
+        "container_color_scheme": "",
+        "open_first_collapsible_row": false,
+        "image_ratio": "adapt",
+        "desktop_layout": "image_second",
+        "padding_top": 52,
+        "padding_bottom": 0,
+        "structured_data": true
+      }
+    },
+    "content_carousel_CPK6Tw": {
+      "type": "content-carousel",
+      "blocks": {
+        "article_MeMDPy": {
+          "type": "article",
+          "settings": {
+            "article": "learn/hyperpigmentation-and-menopause",
+            "card-color": "#ffffff"
+          }
+        },
+        "product_zUghP7": {
+          "type": "product",
+          "settings": {
+            "product": "nourish-all-night-regenerating-facial-night-cream",
+            "image": "shopify://shop_images/Product-Versalie-Nourish.jpg",
+            "title": "",
+            "description": "Helps reduce the appearance of fine lines and pesky dark spots",
+            "card-color": "#ffffff"
+          }
+        },
+        "quote_LU6Bad": {
+          "type": "quote",
+          "settings": {
+            "image": "shopify://shop_images/Xenia-forblog.jpg",
+            "card-color": "#e0eaf9",
+            "text": "<p>\"I developed melasma — I had no idea what it was. It turned out, I learned, to be caused by hormones.\" </p>",
+            "title": "Xenia, 50, Versalie Ambassador"
+          }
+        },
+        "product_Edp6PY": {
+          "type": "product",
+          "settings": {
+            "product": "rapid-wrinkle-repair-serum",
+            "image": "shopify://shop_images/Product-Neutrogena-Retinol.jpg",
+            "title": "",
+            "description": "Targets the look of deep wrinkles & stubborn dark spots",
+            "card-color": "#ffffff"
+          }
+        }
+      },
+      "block_order": [
+        "article_MeMDPy",
+        "product_zUghP7",
+        "quote_LU6Bad",
+        "product_Edp6PY"
+      ],
+      "settings": {
+        "image_width": "full",
+        "image_ratio": "adapt",
+        "columns_desktop": 3,
+        "column_alignment": "left",
+        "background_style": "primary",
+        "button_label": "Button label",
+        "button_link": "",
+        "color_scheme": "#fafaf5",
+        "columns_mobile": "1",
+        "swipe_on_mobile": true,
+        "full_width_link": false,
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
+    "image_banner_overlay_Y3fNg6": {
+      "type": "image-banner-overlay",
+      "blocks": {
+        "heading_K34Lay": {
+          "type": "heading",
+          "settings": {
+            "heading": "Unlock the power of personalized menopause care.",
+            "heading_size": "h2"
+          }
+        },
+        "text_wGCMV8": {
+          "type": "text",
+          "settings": {
+            "text": "",
+            "text_style": "body"
+          }
+        },
+        "buttons_hRbyjk": {
+          "type": "buttons",
+          "settings": {
+            "button_label_1": "BOOK AN APPOINTMENT",
+            "button_link_1": "shopify://pages/versalie-care",
+            "button_color_1": "black",
+            "button_style_secondary_1": false,
+            "button_label_2": "",
+            "button_link_2": "",
+            "button_color_2": "white",
+            "button_style_secondary_2": false
+          }
+        }
+      },
+      "block_order": [
+        "heading_K34Lay",
+        "text_wGCMV8",
+        "buttons_hRbyjk"
+      ],
+      "settings": {
+        "image": "shopify://shop_images/Vers_STLP_CareBanner-desktop.jpg",
+        "image_overlay_opacity": 0,
+        "image_overlay_color": "#ffffff",
+        "overlay_direction": "90deg",
+        "desktop_content_position": "middle-left",
+        "show_text_box": false,
+        "desktop_content_alignment": "left",
+        "mobile_image": "shopify://shop_images/Vers_STLP_CareBanner-mobile.jpg",
+        "mobile_overlay_opacity": 80,
+        "mobile_overlay_color": "#fff9ef",
+        "mobile_overlay_direction": "0deg",
+        "mobile_content_alignment": "left",
+        "show_text_below": false,
+        "color_scheme": "",
+        "image_height": "small"
+      }
+    },
+    "tabbed_articles_dbNyLi": {
+      "type": "tabbed-articles",
+      "blocks": {
+        "collection_block_dtW8Ac": {
+          "type": "collection_block",
+          "settings": {
+            "tag": "Dry Skin",
+            "tab_title": "Dry Skin"
+          }
+        },
+        "collection_block_JrArcN": {
+          "type": "collection_block",
+          "settings": {
+            "tag": "Itchy Skin",
+            "tab_title": "Itchy Skin"
+          }
+        },
+        "collection_block_BtVVrH": {
+          "type": "collection_block",
+          "settings": {
+            "tag": "Dark Spots / Hyperpigmentation",
+            "tab_title": "Hyperpigmentation"
+          }
+        }
+      },
+      "block_order": [
+        "collection_block_dtW8Ac",
+        "collection_block_JrArcN",
+        "collection_block_BtVVrH"
+      ],
+      "settings": {
+        "color_scheme": "scheme-2",
+        "title": "Learn More",
+        "content_description": "Knowledge is power. That's why we provide access to expert-reviewed and evidence-based articles — so you can get the skin care info you need.",
+        "button_text": "See All Resources",
+        "blog": "learn",
+        "articles_to_show": 6,
+        "columns_desktop": 3.5,
+        "columns_tablet": 2.5,
+        "columns_mobile": 1.5,
+        "padding_top": 72,
+        "padding_bottom": 72
+      }
+    },
+    "featured_blog_rBXPNx": {
+      "type": "featured-blog",
+      "disabled": true,
+      "settings": {
+        "subtitle": "",
+        "title": "Learn More",
+        "content_description": "Knowledge is power. That's why we provide access to expert-reviewed and evidence-based articles — so you can get the skincare info you need.",
+        "tags": "Dry Skin",
+        "blog": "learn",
+        "post_limit": 3,
+        "columns_desktop": 3,
+        "color_scheme": "scheme-2",
+        "show_image": true,
+        "show_date": false,
+        "show_author": false,
+        "padding_top": 80,
+        "padding_bottom": 80
+      }
+    }
+  },
+  "order": [
+    "universal_breadcrumb_AwDHgN",
+    "image_with_text_wBMkCE",
+    "faq-menu",
+    "collapsible_content_BGNiF9",
+    "content_carousel_JFEhFm",
+    "collapsible_content_QCzej9",
+    "content_carousel_djFKUk",
+    "collapsible_content_e8adhA",
+    "content_carousel_tgjFNq",
+    "image_banner_overlay_NTgapx",
+    "collapsible_content_A8QeHR",
+    "content_carousel_HGBwmE",
+    "collapsible_content_QWGK69",
+    "content_carousel_CPK6Tw",
+    "image_banner_overlay_Y3fNg6",
+    "tabbed_articles_dbNyLi",
+    "featured_blog_rBXPNx"
+  ]
+}

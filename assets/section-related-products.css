@@ -1,0 +1,201 @@
+/* Title & Bottom Button */
+
+.recommended-products {
+  display: block;
+}
+
+.recommended-products__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 24px;
+  padding: 0 90px;
+}
+
+@media screen and (max-width: 1024px) {
+  .recommended-products__header {
+    padding: 0 5rem;
+  }
+}
+
+@media screen and (max-width: 749px) {
+  .recommended-products__header {
+    padding: 0 2rem;
+  }
+}
+
+.recommended-products__header-title {
+  line-height: 1;
+  margin: 0 0 10px 0;
+}
+
+@media screen and (max-width: 749px) {
+  .recommended-products__header-title {
+    font-size: 32px;
+  }
+}
+
+.recommended-products__header-description {
+  font-size: 18px;
+  line-height: 140%;
+  margin: 0;
+  max-width: 740px;
+}
+
+@media screen and (max-width: 749px) {
+  .recommended-products__header-description {
+    font-size: 16px;
+  }
+}
+
+.recommended-products__header .button {
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+@media screen and (max-width: 1024px) {
+  .recommended-products__header .button {
+    display: none;
+  }
+}
+
+@media screen and (max-width: 749px) {
+  .recommended-products .button-mobile .button--secondary {
+    width: 100%
+  }
+}
+
+/* Swiper */
+
+.recommended-products swiper-container swiper-slide {
+  height: auto;
+}
+
+.recommended-products swiper-container::part(scrollbar) {
+  width: calc(100% - 180px);
+  margin: 30px auto;
+  height: 5px;
+  position: relative;
+  left: 0;
+  right: 0;
+}
+
+@media screen and (max-width: 1024px) {
+  .recommended-products swiper-container::part(scrollbar) {
+    width: calc(100% - 120px);
+  }
+}
+
+@media screen and (max-width: 749px) {
+  .recommended-products swiper-container::part(scrollbar) {
+    width: calc(100% - 40px);
+  }
+}
+
+.recommended-products swiper-container {
+  --swiper-scrollbar-drag-bg-color: #000000;
+  --swiper-scrollbar-border-radius: 0px;
+}
+
+.recommended-products__slider div[slot="container-start"] {
+  display: flex;
+  padding-right: 90px;
+  align-items: center;
+  justify-content: end;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+@media screen and (max-width: 1024px) {
+  .recommended-products__slider div[slot="container-start"] {
+    padding-right: 60px;
+    display: none;
+  }
+}
+
+.recommended-products__slider div[slot="container-start"] div[role="button"] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #1B1B1B;
+  width: 40px;
+  height: 40px;
+  border-radius: 40px;
+  cursor: pointer;
+  position: static;
+  margin: 0;
+}
+
+.recommended-products__slider div[slot="container-start"] div[role="button"] svg {
+  width: auto;
+  height: auto;
+}
+
+.recommended-products__slider div[slot="container-start"] div[role="button"]:after {
+  display: none;
+}
+
+.recommended-products__slider div[slot="container-start"] div[role="button"].swiper-button-disabled {
+  opacity: .5;
+}
+
+/* Cards */
+
+.recommended-products .card-wrapper .card {
+  border: 1px solid #CDCDC9;
+}
+
+.recommended-products .card-wrapper .card .card__media .media img {
+  padding: 20px;
+}
+
+.recommended-products .caption-with-letter-spacing {
+  color: #6F264F;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: .044rem;
+  opacity: 1;
+  margin-bottom: 12px;
+}
+
+.recommended-products .card__heading {
+  font-family: var(--font-body-family);
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 140%;
+  margin-bottom: 16px;
+}
+
+@media screen and (max-width: 749px) {
+  .recommended-products .card__heading {
+    margin-bottom: 8px;
+  }
+}
+
+.recommended-products .card-wrapper .card>.card__content .card__information {
+  display: flex;
+  flex-direction: column;
+}
+
+.recommended-products .card-information {
+  align-self: flex-end;
+  margin-top: auto;
+}
+
+@media screen and (max-width: 749px) {
+  .recommended-products .card-information {
+    flex-flow: column;
+    align-items: flex-start;
+  }
+}
+
+.recommended-products .bv_stars_svg_no_wrap svg {
+  transform: scale(0.675) !important;
+  margin-right: -3.5px !important;
+}
+
+.recommended-products .card-wrapper .card>.card__content .button--primary {
+  background: #fff;
+  color: #000;
+  font-size: 14px;
+}

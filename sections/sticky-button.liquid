@@ -1,0 +1,73 @@
+<style>
+  .sticky-button {
+    max-width: 300px;
+    border: 2px solid rgb(129, 216, 185);
+    padding: 2px;
+    border-radius: 100px;
+  }
+
+  .sticky-section {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 99;
+    opacity: 0;
+    transition: all ease 0.3s;
+  }
+
+  .sticky-section-scrolled {
+    opacity: 1;
+  }
+</style>
+
+<div class="sticky-button">
+  {% assign telehealth_check = section.settings.button_title | downcase %}
+  {% if telehealth_check contains "appointment" %}
+    {% assign telehealth = "telehealth_cta" %}
+  {% endif %}
+  <a id="{{ section.settings.button_title | downcase | handleize }}-sticky-cta" href="{{ section.settings.button_url }}" class="button button--primary button--full-width {{ telehealth }}">
+    {{ section.settings.button_title }}
+  </a>
+</div>
+
+<script>
+  
+  var scrollPosition = window.scrollY;
+  var logoContainer = document.getElementsByClassName('sticky-section')[0];
+
+  window.addEventListener('scroll', function() {
+      var footer = document.getElementById('footer').getBoundingClientRect().top;
+      scrollPosition = window.scrollY;
+      if (scrollPosition >= 250 && footer >= 1550 ) {
+          logoContainer.classList.add('sticky-section-scrolled');
+      } else {
+          logoContainer.classList.remove('sticky-section-scrolled');
+      }
+  });
+</script>
+
+{% schema %}
+  {
+    "name": "Sticky Button",
+    "tag": "section",
+    "class": "sticky-section",
+    "settings": [
+      {
+        "type": "text",
+        "id": "button_title",
+        "default": "Book an Appointment",
+        "label": "Button Title"
+      },
+      {
+        "type": "url",
+        "id": "button_url",
+        "label": "Button URL"
+      }
+    ],
+    "presets": [
+    {
+      "name": "Sticky Button",
+    }
+  ]
+}
+{% endschema %}

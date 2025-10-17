@@ -1,0 +1,79 @@
+/*
+* ------------------------------------------------------------
+* IMPORTANT: The contents of this file are auto-generated.
+*
+* This file may be updated by the Shopify admin theme editor
+* or related systems. Please exercise caution as any changes
+* made to this file may be overwritten.
+* ------------------------------------------------------------
+*/
+{
+  "sections": {
+    "main": {
+      "type": "main-404",
+      "settings": {
+      }
+    },
+    "featured_blog_ktdGNi": {
+      "type": "featured-blog",
+      "custom_css": [
+        "h2 {margin-top: 10px; line-height: 0.96;}",
+        ".rte strong {color: #3a01dc; margin-bottom: 0; font-size: 14px;}"
+      ],
+      "settings": {
+        "subtitle": "LEARN",
+        "title": "Explore our Articles",
+        "content_description": "We share the facts about hormones – because when it comes to managing your symptoms, knowledge is power.",
+        "tags": "",
+        "blog": "learn",
+        "post_limit": 3,
+        "columns_desktop": 3,
+        "color_scheme": "scheme-3",
+        "show_image": true,
+        "show_date": false,
+        "show_author": false,
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
+    "featured_collection_payH4y": {
+      "type": "featured-collection",
+      "custom_css": [
+        "h2 {margin-top: 10px; line-height: 0.96;}",
+        ".rte strong {color: #3a01dc; margin-bottom: 0; font-size: 14px;}"
+      ],
+      "settings": {
+        "subtitle": "SHOP",
+        "title": "Shop our Products",
+        "content_description": "We did the research to find the products that may be right for your symptoms and brought them together into one easy-to-shop site.",
+        "heading_size": "h1",
+        "description": "",
+        "show_description": false,
+        "description_style": "body",
+        "collection": "shop",
+        "products_to_show": 4,
+        "columns_desktop": 4,
+        "full_width": false,
+        "show_view_all": true,
+        "view_all_style": "solid",
+        "enable_desktop_slider": false,
+        "color_scheme": "scheme-2",
+        "image_ratio": "adapt",
+        "image_shape": "default",
+        "show_secondary_image": false,
+        "show_vendor": false,
+        "show_rating": false,
+        "quick_add": "none",
+        "columns_mobile": "2",
+        "swipe_on_mobile": true,
+        "padding_top": 36,
+        "padding_bottom": 72
+      }
+    }
+  },
+  "order": [
+    "main",
+    "featured_blog_ktdGNi",
+    "featured_collection_payH4y"
+  ]
+}

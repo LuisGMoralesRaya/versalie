@@ -1,0 +1,60 @@
+.accordion {
+  margin-bottom: 0;
+  border: 1px solid #CDCDC9;
+  margin-bottom: 10px;
+}
+
+.accordion summary {
+  display: flex;
+  position: relative;
+  line-height: 1;
+  padding: 20px;
+}
+
+.accordion summary .accordion__title {
+  font-family: var(--font-body-family);
+  font-size: 18px !important;
+  font-weight: 400 !important;
+  line-height: 1.4;
+  margin: 0 25px 0 0 !important;
+  padding: 0;
+}
+
+.accordion .accordion__content {
+  word-break: break-word;
+  padding: 20px;
+  font-size: 18px;
+  overflow: hidden;
+  background-color: rgba(255, 255, 255, 1);
+  border-top: 1px solid #CDCDC9;
+}
+
+.accordion__content p {
+  line-height: 1.6;
+  margin: 0 0 20px 0;
+  padding: 0;
+}
+
+.accordion__content p:last-child {
+  margin: 0;
+}
+
+.accordion__content img {
+  max-width: 100%;
+}
+
+.accordion__content a {
+  color: #1b1b1b !important;
+}
+
+.accordion summary[aria-expanded="false"]:after {
+  position: absolute;
+  right: 1.5rem;
+  content: url("data:image/svg+xml,%3Csvg width='24' height='24' viewBox='0 0 28 28' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M22.1665 12.8334H15.1665V5.83341C15.1665 5.524 15.0436 5.22725 14.8248 5.00846C14.606 4.78966 14.3093 4.66675 13.9998 4.66675C13.6904 4.66675 13.3937 4.78966 13.1749 5.00846C12.9561 5.22725 12.8332 5.524 12.8332 5.83341V12.8334H5.83317C5.52375 12.8334 5.22701 12.9563 5.00821 13.1751C4.78942 13.3939 4.6665 13.6907 4.6665 14.0001C4.6665 14.3095 4.78942 14.6062 5.00821 14.825C5.22701 15.0438 5.52375 15.1667 5.83317 15.1667H12.8332V22.1667C12.8332 22.4762 12.9561 22.7729 13.1749 22.9917C13.3937 23.2105 13.6904 23.3334 13.9998 23.3334C14.3093 23.3334 14.606 23.2105 14.8248 22.9917C15.0436 22.7729 15.1665 22.4762 15.1665 22.1667V15.1667H22.1665C22.4759 15.1667 22.7727 15.0438 22.9915 14.825C23.2103 14.6062 23.3332 14.3095 23.3332 14.0001C23.3332 13.6907 23.2103 13.3939 22.9915 13.1751C22.7727 12.9563 22.4759 12.8334 22.1665 12.8334Z' fill='%23212121'/%3E%3C/svg%3E%0A");
+}
+
+.accordion summary[aria-expanded="true"]:before {
+  position: absolute;
+  right: 1.5rem;
+  content: url("data:image/svg+xml,%3Csvg width='24' height='24' viewBox='0 0 28 28' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M22.167 12.8333H5.83366C5.52424 12.8333 5.22749 12.9562 5.0087 13.175C4.78991 13.3938 4.66699 13.6905 4.66699 13.9999C4.66699 14.3093 4.78991 14.6061 5.0087 14.8249C5.22749 15.0437 5.52424 15.1666 5.83366 15.1666H22.167C22.4764 15.1666 22.7732 15.0437 22.992 14.8249C23.2107 14.6061 23.3337 14.3093 23.3337 13.9999C23.3337 13.6905 23.2107 13.3938 22.992 13.175C22.7732 12.9562 22.4764 12.8333 22.167 12.8333Z' fill='%23212121'/%3E%3C/svg%3E%0A");
+}

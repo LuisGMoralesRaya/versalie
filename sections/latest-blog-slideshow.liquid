@@ -1,0 +1,501 @@
+{% unless template.name == 'blog' and current_tags %}
+  <link rel="stylesheet" href="https://npmcdn.com/flickity@2/dist/flickity.css">
+  <style>
+    .latest-blog-title {
+      margin-right: auto;
+      margin-left: auto;
+      padding: 3.5rem 0;
+    }
+    .gallery {
+      font-family: var(--font-body-family);
+      height: 545px;
+    }
+    .gallery a {
+      color: #000;
+      text-decoration: none;
+    }
+    .gallery img {
+      max-height: 517px;
+      width: auto;
+    }
+    .latest-blog-title h1 {
+      font-size: 58px;
+      text-transform: capitalize;
+      margin: 0;
+    }
+    .gallery h2 {
+      word-break: normal;
+      line-height: 1.2;
+    }
+    .gallery h2,
+    .gallery p {
+      margin: 0;
+    }
+    .gallery p {
+      font-size: 16px;
+      line-height: 1.4;
+      padding: 15px 0;
+    }
+    ul.gallery {
+      padding: 0;
+      margin: 0;
+    }
+    .gallery li {
+      list-style: none;
+    }
+    .gallery-cell {
+      height: 100%;
+      margin-right: 10px;
+      display: flex;
+      width: 100%;
+      align-items: center;
+      justify-content: flex-start;
+      visibility: hidden;
+    }
+    .gallery-cell.is-selected {
+      visibility: visible;
+    }
+    .gallery:focus-visible {
+      outline: none;
+      outline-offset: 0;
+      box-shadow: none;
+    }
+
+    /* big buttons, no circle */
+    .flickity-prev-next-button {
+      top: 80%;
+      left: 76%;
+      z-index: 1;
+      width: 20px;
+      background: #000000;
+      height: 20px;
+    }
+    /* arrow color */
+    .flickity-prev-next-button .arrow {
+      fill: white;
+    }
+    .flickity-prev-next-button.no-svg {
+      color: white;
+    }
+    .flickity-prev-next-button:hover {
+      background: #000;
+    }
+    /* hide disabled button */
+    .flickity-prev-next-button:disabled {
+      display: none;
+    }
+
+    /* position dots up a bit */
+    .flickity-page-dots {
+      z-index: 1;
+    }
+
+    /* fill-in selected dot */
+    .flickity-page-dots .dot.is-selected {
+      background: #000;
+    }
+    ul.read-more {
+      margin: 0;
+      padding: 0;
+    }
+    ul.read-more a {
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      text-decoration: underline;
+      padding: 0;
+    }
+    .flickity-prev-next-button.previous {
+      display: none;
+    }
+    @media screen and (max-width: 450px) {
+      .flickity-page-dots {
+        max-width: 365px;
+      }
+    }
+    @media screen and (max-width: 767px) {
+      .gallery-cell {
+        align-items: flex-start;
+      }
+      .gallery img {
+        max-height: 225px;
+      }
+      .flickity-page-dots {
+        margin-bottom: 20px;
+        bottom: -35px;
+      }
+      .latest-blog-title {
+        padding: 3rem 1.5rem;
+      }
+      .rightside {
+        max-width: 330px;
+      }
+    }
+    @media only screen and (min-width: 768px) and (max-width: 1024px) {
+      .gallery img {
+        max-height: 450px;
+      }
+      .gallery {
+        height: 630px;
+      }
+      .gallery-cell {
+        justify-content: flex-start;
+      }
+      .rightside {
+        max-width: 600px;
+      }
+    }
+    @media screen and (min-width: 768px) {
+      .latest-blog-title {
+        padding: 3.5rem 5rem;
+      }
+    }
+    @media screen and (max-width: 1024px) {
+      .gallery-cell {
+        flex-direction: column;
+      }
+      .gallery h2 {
+        font-size: 22px;
+      }
+      .gallery {
+        margin-bottom: 70px !important;
+      }
+      .flickity-prev-next-button {
+        display: none;
+      }
+      .flickity-page-dots .dot {
+        height: 8px;
+        width: 8px;
+        margin: 0 10px;
+        border-radius: 50%;
+        border: 1px solid black;
+        background: transparent;
+        opacity: 1;
+      }
+      .flickity-page-dots {
+        background-color: #fafaf5;
+      }
+      .rightside {
+        padding-top: 15px;
+      }
+    }
+    @media screen and (min-width: 1025px) {
+      .gallery .rightside {
+        padding: 0 52px;
+      }
+      .gallery h2 {
+        font-size: 32px;
+      }
+      .flickity-page-dots {
+        position: absolute;
+        bottom: 15%;
+        width: auto;
+        right: 25.5%;
+      }
+      .flickity-page-dots .dot {
+        height: 2px;
+        width: 40px;
+        margin: 0 10px;
+        border-radius: 0;
+      }
+      .flickity-prev-next-button {
+        top: 84%;
+      }
+    }
+    @media only screen and (min-width: 1025px) and (max-width: 1199px) {
+      .gallery-cell {
+        align-items: flex-start;
+      }
+      .gallery {
+        height: 335px;
+      }
+      .gallery img {
+        height: auto;
+      }
+      .flickity-page-dots {
+        bottom: 10%;
+        right: 30.8%;
+      }
+      .flickity-prev-next-button {
+        top: 89%;
+        left: 71.5%;
+      }
+    }
+    @media only screen and (min-width: 1200px) and (max-width: 1279px) {
+      .flickity-page-dots {
+        bottom: 10%;
+        right: 18.6%;
+      }
+      .flickity-prev-next-button {
+        top: 89%;
+        left: 83%;
+      }
+    }
+    @media screen and (min-width: 1280px) {
+      .flickity-page-dots {
+        right: 17.8%;
+      }
+      .flickity-prev-next-button {
+        left: 84.5%;
+      }
+    }
+    @media screen and (min-width: 1325px) {
+      .flickity-page-dots {
+        right: 23.8%;
+      }
+      .flickity-prev-next-button {
+        left: 78.5%;
+      }
+    }
+    @media screen and (min-width: 1400px) {
+      .flickity-page-dots {
+        right: 24.8%;
+      }
+      .flickity-prev-next-button {
+        left: 76.5%;
+      }
+    }
+    @media screen and (min-width: 1450px) {
+      .flickity-page-dots {
+        right: 25.8%;
+      }
+      .flickity-prev-next-button {
+        left: 75.7%;
+      }
+    }
+    @media screen and (min-width: 1500px) {
+      .flickity-page-dots {
+        right: 26.8%;
+      }
+      .flickity-prev-next-button {
+        left: 74.7%;
+      }
+    }
+    @media screen and (min-width: 1550px) {
+      .flickity-page-dots {
+        right: 27.5%;
+      }
+      .flickity-prev-next-button {
+        left: 74%;
+      }
+    }
+    @media screen and (min-width: 1600px) {
+      .flickity-page-dots {
+        right: 28%;
+      }
+      .flickity-prev-next-button {
+        left: 73.5%;
+      }
+    }
+    @media screen and (min-width: 1650px) {
+      .flickity-page-dots {
+        right: 29%;
+      }
+      .flickity-prev-next-button {
+        left: 72.5%;
+      }
+    }
+    @media screen and (min-width: 1700px) {
+      .flickity-page-dots {
+        right: 30%;
+      }
+      .flickity-prev-next-button {
+        left: 71.5%;
+      }
+    }
+    @media screen and (min-width: 1750px) {
+      .flickity-page-dots {
+        right: 30.2%;
+      }
+      .flickity-prev-next-button {
+        left: 71.2%;
+      }
+    }
+    @media screen and (min-width: 1800px) {
+      .flickity-page-dots {
+        right: 30.5%;
+      }
+      .flickity-prev-next-button {
+        left: 70.5%;
+      }
+    }
+    @media screen and (min-width: 1850px) {
+      .flickity-page-dots {
+        right: 30.8%;
+      }
+      .flickity-prev-next-button {
+        left: 63.4%;
+      }
+    }
+    @media screen and (min-width: 1900px) {
+      .flickity-page-dots {
+        right: 31%;
+      }
+      .flickity-prev-next-button {
+        left: 70.2%;
+      }
+    }
+    @media screen and (min-width: 1950px) {
+      .flickity-page-dots {
+        right: 31.3%;
+      }
+      .flickity-prev-next-button {
+        left: 70%;
+      }
+    }
+    @media screen and (min-width: 2000px) {
+      .flickity-page-dots {
+        right: 31.8%;
+      }
+      .flickity-prev-next-button {
+        left: 69.8%;
+      }
+    }
+    @media screen and (min-width: 2050px) {
+      .flickity-page-dots {
+        right: 32%;
+      }
+      .flickity-prev-next-button {
+        left: 69.5%;
+      }
+    }
+    @media screen and (min-width: 2100px) {
+      .flickity-page-dots {
+        right: 33.2%;
+      }
+      .flickity-prev-next-button {
+        left: 69.3%;
+      }
+    }
+    @media screen and (min-width: 2150px) {
+      .flickity-page-dots {
+        right: 33.8%;
+      }
+      .flickity-prev-next-button {
+        left: 69.1%;
+      }
+    }
+    @media screen and (min-width: 2200px) {
+      .flickity-page-dots {
+        right: 34.1%;
+      }
+      .flickity-prev-next-button {
+        left: 68.8%;
+      }
+    }
+    @media screen and (min-width: 2250px) {
+      .flickity-page-dots {
+        right: 34.5%;
+      }
+      .flickity-prev-next-button {
+        left: 68.5%;
+      }
+    }
+    @media screen and (min-width: 2300px) {
+      .flickity-page-dots {
+        right: 34.8%;
+      }
+      .flickity-prev-next-button {
+        left: 68.3%;
+      }
+    }
+    @media screen and (min-width: 2400px) {
+      .flickity-page-dots {
+        right: 35.5%;
+      }
+      .flickity-prev-next-button {
+        left: 68%;
+      }
+    }
+  </style>
+
+  <div style="background-color:#FAFAF5">
+    <div class="latest-blog-title page-width">
+      <h1>The pause</h1>
+    </div>
+    <ul
+      class="gallery js-flickity"
+      data-flickity='{ "wrapAround": true }'
+    >
+      {%- for article in blog.articles limit: 3 -%}
+        <li class="gallery-cell page-width">
+          <div class="leftside">
+            {%- if article.image -%}
+              <img
+                srcset="
+                  {%- if article.image.src.width >= 165 -%}{{ article.image.src | image_url: width: 165 }} 165w,{%- endif -%}
+                  {%- if article.image.src.width >= 360 -%}{{ article.image.src | image_url: width: 360 }} 360w,{%- endif -%}
+                  {%- if article.image.src.width >= 533 -%}{{ article.image.src | image_url: width: 533 }} 533w,{%- endif -%}
+                  {%- if article.image.src.width >= 720 -%}{{ article.image.src | image_url: width: 720 }} 720w,{%- endif -%}
+                  {%- if article.image.src.width >= 1000 -%}{{ article.image.src | image_url: width: 1000 }} 1000w,{%- endif -%}
+                  {%- if article.image.src.width >= 1500 -%}{{ article.image.src | image_url: width: 1500 }} 1500w,{%- endif -%}
+                  {{ article.image.src | image_url }} {{ article.image.src.width }}w
+                "
+                src="{{ article.image.src | image_url: width: 533 }}"
+                sizes="(min-width: {{ settings.page_width }}px) {{ settings.page_width | minus: 100 | divided_by: 2 }}px, (min-width: 750px) calc((100vw - 130px) / 2), calc((100vw - 50px) / 2)"
+                alt="{{ article.image.src.alt | escape }}"
+                class="motion-reduce"
+                {% unless lazy_load == false %}
+                  loading="lazy"
+                {% endunless %}
+                width="{{ article.image.width }}"
+                height="{{ article.image.height }}"
+              >
+              <noscript>
+                <p>
+                  {{ article | img_url: '455x300', scale: 2 | img_tag: article.title }}
+                </p>
+              </noscript>
+            {%- endif -%}
+          </div>
+          <div class="rightside">
+            <h2>
+              {{ article.title }}
+            </h2>
+            <p>
+              {%- if article.excerpt.size > 0 -%}
+                {{ article.excerpt }}
+              {%- else -%}
+                {{ article.content | strip_html | truncate: 150 }}
+              {%- endif -%}
+            </p>
+            <ul class="read-more">
+              <li>
+                <a href="{{ article.url }}" aria-label="Read more: {{ article.title }}">Read more</a>
+              </li>
+            </ul>
+          </div>
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+
+  <script src="https://npmcdn.com/flickity@2/dist/flickity.pkgd.js"></script>
+{% endunless %}
+
+{% schema %}
+{
+  "name": "Latest Blog Slideshow",
+  "class": "section",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "blog_show_author",
+      "label": "Show author",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "blog_show_date",
+      "label": "Show date",
+      "default": true
+    }
+  ],
+  "presets": [
+    {
+      "name": "Latest Blog Slideshow"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,81 @@
+{% assign full_url = request.host | append: request.path %}
+
+{%- style -%}
+  .blog-breadcrumb {
+    font-size: 12px;
+    font-weight: bold;
+    text-transform: capitalize;
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+
+  .blog-breadcrumb a {
+    text-decoration: none;
+    color: black;
+    font-weight: normal;
+  }
+
+  .blog-breadcrumb .topic {
+    font-weight: bold;
+  }
+{%- endstyle -%}
+
+{% if template.name contains "blog" %}
+  {% if full_url contains "tagged" %}
+    {% if full_url contains "/topic-" %}
+      
+        {% assign title = request.path | split: "tagged/" | last | replace: "-", " " | replace: "sub topic", "" | replace: "topic", "" %}
+        <div class="blog-breadcrumb page-width">
+          <span><a href="https://kenvue-versalie-us-prod.myshopify.com/blogs/learn">Learn</a></span>
+          <span>•</span>
+          <span>{{ title }}</span>
+        </div>
+      
+    {% else %}
+       {% assign title = request.path | split: "/" | last | replace: "-", " " | replace: "sub topic", "" | replace: "topic", "" %}
+        <div class="blog-breadcrumb page-width">
+          <span><a href="https://kenvue-versalie-us-prod.myshopify.com/blogs/learn">Learn</a></span>
+          <span>•</span>
+          <span>{{ title }}</span>
+        </div>
+    {% endif %}
+  {% endif %}
+{% elsif template.name contains "article" %}  
+{% unless blog.title contains "Shop" %}
+
+{% for tag in article.tags %}
+  {% if tag contains "Topic:" %}
+    {% unless tag contains "Sub" %}
+      {% assign handle = tag | handleize %}
+      {% assign topic_url = "https://kenvue-versalie-us-prod.myshopify.com/blogs/learn/tagged/" | append: handle %}
+      {% assign topic = tag | replace: "Topic:", "" %}
+    {% endunless %}
+  {% endif %}
+{% endfor %}
+  
+  <div class="blog-breadcrumb page-width">
+    <span><a href="https://kenvue-versalie-us-prod.myshopify.com/blogs/learn">Learn</a></span>
+    <span>•</span>
+    <span><a class="topic" href="{{ topic_url }}">{{ topic }}</a></span>
+  </div>
+
+{% endunless %}
+{% endif %}
+
+{% schema %}
+{
+  "name": "Blog Breadcrumb",
+  "tag": "section",
+  "class": "section",
+  "disabled_on": {
+    "groups": ["header"]
+  },
+  "settings": [
+  ],
+  "presets": [
+    {
+      "name": "Blog Breadcrumb"
+    }
+  ]
+}
+{% endschema %}

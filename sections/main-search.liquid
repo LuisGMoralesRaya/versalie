@@ -1,0 +1,422 @@
+{{ 'main-search.css' | asset_url | stylesheet_tag }}
+
+<script src="{{ 'product-form.js' | asset_url }}" defer="defer"></script>
+<script src="{{ 'main-search-facets.js' | asset_url }}" defer="defer"></script>
+
+{%- liquid
+  assign sort_by = search.sort_by | default: search.default_sort_by
+-%}
+
+{%- if search.performed and search.results_count > 0 -%}
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SearchResultsPage",
+      "url": "{{ canonical_url }}",
+      "name": "Search results for '{{ search.terms | escape }}'",
+      "about": "{{ search.terms | escape }}",
+      "mainEntity": {
+        "@type": "ItemList",
+        "numberOfItems": {{ search.results_count }},
+        "itemListElement": [
+          {%- assign schema_items = '' -%}
+          {%- for item in search.results -%}
+            {%- if request.params.type == blank or item.object_type == request.params.type -%}
+              {%- case item.object_type -%}
+                {%- when 'product' -%}
+                  {%- unless schema_items == '' -%},{%- endunless -%}
+                  {%- assign schema_items = schema_items | append: 'x' -%}
+                  {
+                    "@type": "Product",
+                    "name": "{{ item.title | escape }}",
+                    "image": "{{ item.featured_image | image_url: width: 600 }}",
+                    "url": "{{ shop.url }}{{ item.url }}",
+                    "offers": {
+                      "@type": "Offer",
+                      "price": "{{ item.price | money_without_currency }}",
+                      "priceCurrency": "{{ shop.currency }}"
+                    }
+                    {%- if item.metafields.reviews.rating_value and item.metafields.reviews.rating_count -%}
+                    ,"aggregateRating": {
+                      "@type": "AggregateRating",
+                      "ratingValue": "{{ item.metafields.reviews.rating_value }}",
+                      "reviewCount": "{{ item.metafields.reviews.rating_count }}"
+                    }
+                    {%- endif -%}
+                    {%- if item.vendor -%}
+                    ,"brand": {
+                      "@type": "Brand",
+                      "name": "{{ item.metafields.custom.brand | escape }}
+                    }
+                    {%- endif -%}
+                    {%- if item.selected_or_first_available_variant.sku -%}
+                    ,"sku": "{{ item.selected_or_first_available_variant.sku | escape }}"
+                    {%- endif -%}
+                  }
+                {%- when 'article' -%}
+                  {%- unless schema_items == '' -%},{%- endunless -%}
+                  {%- assign schema_items = schema_items | append: 'x' -%}
+                  {
+                    "@type": "Article",
+                    "headline": "{{ item.title | escape }}",
+                    "image": "{{ item.image | image_url: width: 600 }}",
+                    "url": "{{ shop.url }}{{ item.url }}",
+                    "author": {
+                      "@type": "Person",
+                      "name": "{{ item.author | escape }}",
+                      "url": "{{ shop.url }}/blogs/{{ item.blog.handle }}/authors/{{ item.author | handleize }}"
+                    },
+                    "datePublished": "{{ item.published_at | date: '%Y-%m-%d' }}",
+                    "dateModified": "{{ item.updated_at | date: '%Y-%m-%d' }}",
+                    "description": "{{ item.excerpt | strip_html | escape }}",
+                    "publisher": {
+                      "@type": "Organization",
+                      "name": "Versalie",
+                      "logo": {
+                        "@type": "ImageObject",
+                        "url": "{{ settings.logo | image_url: width: 200 }}"
+                      }
+                    }
+                  }
+              {%- endcase -%}
+            {%- endif -%}
+          {%- endfor -%}
+        ]
+      }
+    }
+  </script>
+{%- endif -%}
+
+{% paginate search.results by 24 %}
+  <div class="search-results__header">
+    <h2>{{- 'templates.search.title' | t -}}</h2>
+    {%- if search.performed and search.results_count > 0 -%}
+      <p>
+        {{ search.results_count }}
+        {{ 'templates.search.search_for' | t }}
+        "{{ search.terms }}"
+      </p>
+    {%- elsif search.performed == false -%}
+      <p>{{- 'templates.search.enter_search_term' | t -}}</p>
+    {%- elsif search.performed and search.results_count == 0 -%}
+      <p>
+        {{- 'templates.search.no_results_found' | t -}}
+        "{{ search.terms }}"
+      </p>
+      <div class="search-suggestions">
+        <p>
+          <strong>{{- 'templates.search.suggestions.title' | t -}}</strong>
+        </p>
+        <ul>
+          <li>{{- 'templates.search.suggestions.check_misspellings' | t -}}</li>
+          <li>{{- 'templates.search.suggestions.remove_redundant_keywords' | t -}}</li>
+          <li>{{- 'templates.search.suggestions.use_other_words' | t -}}</li>
+        </ul>
+      </div>
+    {%- endif -%}
+  </div>
+
+  {%- if search.performed == false or search.results_count > 0 -%}
+    <div class="search-results__toolbar">
+      <div class="search-results__active-filters">
+        <div class="search-results__count" role="status" aria-live="polite">
+          <span id="ProductCount">
+            {%- if search.performed and search.results_count > 0 -%}
+              {{ 'templates.search.results_with_count' | t: terms: search.terms, count: search.results_count }}
+            {%- else -%}
+              {{ search.results_count }}
+              {{- 'templates.search.results_count' | t -}}
+            {%- endif -%}
+          </span>
+        </div>
+      </div>
+
+      <div class="search-results__sorting">
+        <facet-filters-form class="facets">
+          <div class="search-results__pills">
+            {%- if request.params.type and request.params.type != '' -%}
+              <facet-remove>
+                <a
+                  href="{{ request.path }}?q={{ search.terms | url_encode }}&options%5Bprefix%5D=last"
+                  class="search-results__pill"
+                >
+                  <span class="search-results__pill-text">
+                    {{- 'templates.search.content_type.title' | t -}}
+                    {%- if request.params.type == 'product' -%}
+                      {{- 'templates.search.content_type.products' | t -}}
+                    {%- elsif request.params.type == 'article' -%}
+                      {{- 'templates.search.content_type.articles' | t -}}
+                    {%- endif -%}
+                  </span>
+                  <span class="search-results__pill-remove">✕</span>
+                </a>
+              </facet-remove>
+            {%- endif -%}
+
+            {%- for filter in search.filters -%}
+              {%- for value in filter.active_values -%}
+                {%- comment -%}
+                  Exclude tomsProductSku filters from active pills display.
+                  These appear to be erroneous symptom filters that should be managed
+                  at the filter configuration level, but are being filtered out here
+                  as a temporary solution until the root cause is addressed.
+                {%- endcomment -%}
+                {%- unless value.label contains 'tomsProductSku:' -%}
+                  <facet-remove>
+                    <a href="{{ value.url_to_remove }}" class="search-results__pill">
+                      <span class="search-results__pill-text"> {{ filter.label }}: {{ value.label }} </span>
+                      <span class="search-results__pill-remove">✕</span>
+                    </a>
+                  </facet-remove>
+                {%- endunless -%}
+              {%- endfor -%}
+            {%- endfor -%}
+
+            {%- assign has_active_filters = false -%}
+            {%- if request.params.type and request.params.type != '' -%}
+              {%- assign has_active_filters = true -%}
+            {%- endif -%}
+            {%- for filter in search.filters -%}
+              {%- for value in filter.active_values -%}
+                {%- unless value.label contains 'tomsProductSku:' -%}
+                  {%- assign has_active_filters = true -%}
+                {%- endunless -%}
+              {%- endfor -%}
+            {%- endfor -%}
+
+            {%- if has_active_filters -%}
+              <facet-remove>
+                <a
+                  href="{{ request.path }}?q={{ search.terms | url_encode }}&options%5Bprefix%5D=last"
+                  class="search-results__clear-all"
+                >
+                  Clear All
+                </a>
+              </facet-remove>
+            {%- endif -%}
+          </div>
+
+          <form class="search-results__sort-form" id="FacetSortForm">
+            {%- if search.terms -%}
+              <input type="hidden" name="q" value="{{ search.terms | escape }}">
+              <input name="options[prefix]" type="hidden" value="last">
+            {%- endif -%}
+
+            <div class="search-results__sort-wrapper">
+              <div class="search-results__sort-field">
+                <label for="SortBy" class="search-results__sort-label">
+                  {{ 'products.facets.sort_by_label' | t }}
+                </label>
+                <div class="search-results__sort-select">
+                  {%- assign sort_by = search.sort_by | default: search.default_sort_by -%}
+                  <select
+                    name="sort_by"
+                    class="search-results__sort-dropdown"
+                    id="SortBy"
+                    aria-describedby="a11y-refresh-page-message"
+                  >
+                    {%- for option in search.sort_options -%}
+                      <option
+                        value="{{ option.value | escape }}"
+                        {% if option.value == sort_by %}
+                          selected="selected"
+                        {% endif %}
+                      >
+                        {{ option.name | escape }}
+                      </option>
+                    {%- endfor -%}
+                  </select>
+                  <span class="search-results__sort-icon" aria-hidden="true">
+                    {{- 'icon-caret.svg' | inline_asset_content -}}
+                  </span>
+                </div>
+              </div>
+            </div>
+          </form>
+        </facet-filters-form>
+
+        <button
+          type="button"
+          class="mobile-filters-toggle"
+          id="mobileFiltersToggle"
+          aria-expanded="false"
+          aria-controls="search-filters"
+        >
+          <img
+            src="{{ 'icon-filter.svg' | asset_url }}"
+            alt=""
+            width="12.5"
+            height="10"
+            aria-hidden="true"
+          >
+          {{ 'templates.search.facets.title' | t }}
+        </button>
+      </div>
+    </div>
+
+    <div class="search-results__body">
+      <div class="search-results__filters" id="search-filters">
+        <facet-filters-form class="facets">
+          <form id="FacetFiltersForm">
+            {%- if search.terms -%}
+              <input type="hidden" name="q" value="{{ search.terms | escape }}">
+              <input name="options[prefix]" type="hidden" value="last">
+            {%- endif -%}
+
+            {% render 'main-search-facets', results: search %}
+          </form>
+        </facet-filters-form>
+      </div>
+
+      <div class="product-grid-container" id="ProductGridContainer">
+        {%- if search.performed -%}
+          {%- if search.results.size > 0 -%}
+            <div class="template-search__results collection" id="product-grid" data-id="{{ section.id }}">
+              <ul class="grid product-grid search-results__grid-list" role="list">
+                {%- for item in search.results -%}
+                  {%- if request.params.type == blank or item.object_type == request.params.type -%}
+                    {%- liquid
+                      assign lazy_load = false
+                      if forloop.index > 2
+                        assign lazy_load = true
+                      endif
+                    -%}
+
+                    <li class="grid__item search-results__grid-item">
+                      {%- case item.object_type -%}
+                        {%- when 'product' -%}
+                          <div itemscope itemtype="https://schema.org/Product">
+                            <meta itemprop="name" content="{{ item.title | escape }}">
+                            <meta itemprop="image" content="{{ item.featured_image | image_url: width: 600 }}">
+                            <meta itemprop="url" content="{{ shop.url }}{{ item.url }}">
+                            <div itemprop="offers" itemscope itemtype="https://schema.org/Offer">
+                              <meta itemprop="price" content="{{ item.price | money_without_currency }}">
+                              <meta itemprop="priceCurrency" content="{{ shop.currency }}">
+                            </div>
+                            {%- if item.metafields.reviews.rating_value and item.metafields.reviews.rating_count -%}
+                              <div itemprop="aggregateRating" itemscope itemtype="https://schema.org/AggregateRating">
+                                <meta itemprop="ratingValue" content="{{ item.metafields.reviews.rating_value }}">
+                                <meta itemprop="reviewCount" content="{{ item.metafields.reviews.rating_count }}">
+                              </div>
+                            {%- endif -%}
+                            {%- if item.metafields.custom.brand -%}
+                              <div itemprop="brand" itemscope itemtype="https://schema.org/Brand">
+                                <meta itemprop="name" content="{{ item.metafields.custom.brand | escape }}">
+                              </div>
+                            {%- endif -%}
+                            {%- if item.selected_or_first_available_variant.sku -%}
+                              <meta
+                                itemprop="sku"
+                                content="{{ item.selected_or_first_available_variant.sku | escape }}"
+                              >
+                            {%- endif -%}
+                            {% render 'card-product-search', product: item, lazy_load: lazy_load %}
+                          </div>
+                        {%- when 'article' -%}
+                          <div itemscope itemtype="https://schema.org/Article">
+                            <meta itemprop="headline" content="{{ item.title | escape }}">
+                            <meta itemprop="image" content="{{ item.image | image_url: width: 600 }}">
+                            <meta itemprop="url" content="{{ shop.url }}{{ item.url }}">
+                            <div itemprop="author" itemscope itemtype="https://schema.org/Person">
+                              <meta itemprop="name" content="{{ item.author | escape }}">
+                              <meta
+                                itemprop="url"
+                                content="{{ shop.url }}/blogs/{{ item.blog.handle }}/authors/{{ item.author | handleize }}"
+                              >
+                            </div>
+                            <meta itemprop="datePublished" content="{{ item.published_at | date: '%Y-%m-%d' }}">
+                            <meta itemprop="dateModified" content="{{ item.updated_at | date: '%Y-%m-%d' }}">
+                            <meta itemprop="description" content="{{ item.excerpt | strip_html | escape }}">
+                            <div itemprop="publisher" itemscope itemtype="https://schema.org/Organization">
+                              <meta itemprop="name" content="Versalie">
+                              <div itemprop="logo" itemscope itemtype="https://schema.org/ImageObject">
+                                <meta itemprop="url" content="{{ settings.logo | image_url: width: 200 }}">
+                              </div>
+                            </div>
+                            {% render 'card-article-search', article: item, lazy_load: lazy_load %}
+                          </div>
+                      {%- endcase -%}
+                    </li>
+                  {%- endif -%}
+                {%- endfor -%}
+              </ul>
+
+              {%- if paginate.pages > 1 -%}
+                {% render 'pagination', paginate: paginate %}
+              {%- endif -%}
+            </div>
+          {%- endif -%}
+        {%- else -%}
+          <div class="search-results__prompt">
+            <p>Enter a search term to see results</p>
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+  {%- endif -%}
+
+  {%- if search.performed and search.results_count == 0 -%}
+    <div class="search-results__no-results">
+      <div class="no-results__header">
+        <h2 class="no-results__header-title">{{ 'templates.search.results_count_cero.popular' | t }}</h2>
+        <a href="/shop" class="button button--secondary">{{ 'templates.search.results_count_cero.shop_all' | t }}</a>
+      </div>
+
+      <div class="swiper swiper-carousel" id="no-results__products-slider">
+        <div class="swiper-controls">
+          <button class="swiper-button-prev" aria-label="Previous Slide">
+            <img src="{{ 'icon-chevron-left.svg' | asset_url }}" alt="Next Icon" width="7" height="14">
+          </button>
+          <div class="swiper-pagination-bullets"></div>
+          <div class="swiper-pagination-fraction"></div>
+          <button class="swiper-button-next" aria-label="Next Slide">
+            <img src="{{ 'icon-chevron-right.svg' | asset_url }}" alt="Previous Icon" width="7" height="14">
+          </button>
+        </div>
+
+        <div class="swiper-wrapper">
+          {%- assign collection = collections['top-sellers'] -%}
+          {%- if collection != blank and collection.products.size > 0 -%}
+            {%- for product in collection.products limit: 8 -%}
+              <div class="swiper-slide" id="No-Results-Slide-{{ product.id }}">
+                <div itemscope itemtype="https://schema.org/Product">
+                  <meta itemprop="name" content="{{ product.title | escape }}">
+                  <meta itemprop="image" content="{{ product.featured_image | image_url: width: 600 }}">
+                  <meta itemprop="url" content="{{ shop.url }}{{ product.url }}">
+                  <div itemprop="offers" itemscope itemtype="https://schema.org/Offer">
+                    <meta itemprop="price" content="{{ product.price | money_without_currency }}">
+                    <meta itemprop="priceCurrency" content="{{ shop.currency }}">
+                  </div>
+                  {%- if product.metafields.reviews.rating_value and product.metafields.reviews.rating_count -%}
+                    <div itemprop="aggregateRating" itemscope itemtype="https://schema.org/AggregateRating">
+                      <meta itemprop="ratingValue" content="{{ product.metafields.reviews.rating_value }}">
+                      <meta itemprop="reviewCount" content="{{ product.metafields.reviews.rating_count }}">
+                    </div>
+                  {%- endif -%}
+                  {%- if product.metafields.custom.brand -%}
+                    <div itemprop="brand" itemscope itemtype="https://schema.org/Brand">
+                      <meta itemprop="name" content="{{ product.metafields.custom.brand | escape }}">
+                    </div>
+                  {%- endif -%}
+                  {%- if product.selected_or_first_available_variant.sku -%}
+                    <meta itemprop="sku" content="{{ product.selected_or_first_available_variant.sku | escape }}">
+                  {%- endif -%}
+                  {% render 'card-product-search', product: product, lazy_load: true %}
+                </div>
+              </div>
+            {%- endfor -%}
+          {%- endif -%}
+        </div>
+      </div>
+      <a href="/shop" class="button button--secondary">{{ 'templates.search.results_count_cero.shop_all' | t }}</a>
+    </div>
+  {%- endif -%}
+{% endpaginate %}
+
+{% schema %}
+{
+  "name": "t:sections.main-search.name",
+  "tag": "section",
+  "class": "section"
+}
+{% endschema %}

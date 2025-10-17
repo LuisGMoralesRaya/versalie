@@ -1,0 +1,57 @@
+<div class="description-wrap color-{{ section.settings.color_scheme }} gradient{% unless section.settings.background_style == 'none' and settings.text_boxes_border_thickness > 0 or settings.text_boxes_shadow_opacity > 0 %} background-{{ section.settings.background_style }}{% endunless %}{% if section.settings.title == blank %} no-heading{% endif %}">
+  <div
+    class="page-width product-description section-{{ section.id }}-padding isolate{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
+    {% if settings.animations_reveal_on_scroll %}
+      data-cascade
+    {% endif %}
+  >
+    <h2 class="description-heading">About the product</h2>
+
+    <div id="descriptionContainer" class="description-container" style="max-height: 200px;">
+      {{ product.description }}
+    </div>
+
+    <p class="description-readmore" onclick="readMore()" id="readMore">
+      <span>Read more</span><img src="{{ 'icon-caret.svg' | asset_url }}">
+    </p>
+
+    <script>
+      function readMore() {
+        var dots = document.getElementById('descriptionContainer');
+        var btnText = document.getElementById('readMore');
+
+        if (dots.style.maxHeight == '200px') {
+          dots.style.maxHeight = 'none';
+          btnText.innerHTML = `<span>Read less</span><img src="{{ 'icon-caret-flipped.svg' | asset_url }}">`;
+        } else {
+          dots.style.maxHeight = '200px';
+          btnText.innerHTML = `<span>Read more</span><img src="{{ 'icon-caret.svg' | asset_url }}">`;
+        }
+      }
+    </script>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Product Description",
+  "class": "section",
+  "tag": "section",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.all.colors.label",
+      "default": "scheme-1"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Product Description"
+    }
+  ]
+}
+{% endschema %}

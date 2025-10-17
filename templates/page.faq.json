@@ -1,0 +1,715 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "custom_liquid_ncGKtx": {
+      "type": "custom-liquid",
+      "custom_css": [
+        ".faq-heading {font-family: var(--font-body-family); font-size: 58px; line-height: 56.84px; text-align: left;}",
+        "@media screen and (max-width: 750px) {.faq-heading {font-size: 50px; }}"
+      ],
+      "settings": {
+        "custom_liquid": "<h1 class=\"faq-heading page-width\">FREQUENTLY ASKED QUESTIONS</h1>",
+        "color_scheme": "scheme-f6c10832-5ca2-419c-b704-fbb57d20a205",
+        "padding_top": 40,
+        "padding_bottom": 52
+      }
+    },
+    "faq-menu": {
+      "type": "faq-menu",
+      "settings": {}
+    },
+    "collapsible_content_QCzej9": {
+      "type": "collapsible-content",
+      "blocks": {
+        "collapsible_row_WVpzDk": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "What is Versalie?",
+            "icon": "none",
+            "row_content": "<p>Versalie is a one-stop-shop for your menopause needs. We offer a combination of expert-reviewed and authored content to help you learn more about the menopause transition, curated products we’ve hand-selected, and access to menopause-specific telehealth.</p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_mwe3bj": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Is Versalie right for me?",
+            "icon": "none",
+            "row_content": "<p>Versalie welcomes everyone — from all life stages and backgrounds. Whether you’re experiencing menopause or supporting someone who is, you're welcome here. When more of us can think and talk about the menopausal experience in a more open, informed, and welcoming way, we can change the way menopause is understood.</p><p>Our LEARN content is completely free and provides valuable information about the experience and science of menopause, all written or reviewed by experts.</p><p>Our SHOP contains products curated specifically for people who are experiencing symptoms related to perimenopause and menopause.</p><p>And Versalie CARE, our connection to telehealth services, is available for those ages 40 to 65.</p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_8JbKxi": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Is Versalie available where I live?",
+            "icon": "none",
+            "row_content": "<p>Educational content is available regardless of location. But products from Versalie SHOP can only be shipped within the 48 contiguous states and the District of Columbia (does not include Hawaii or Alaska). Versalie Care, powered by Wheel, is currently available in 25 states via clinicians licensed to practice in those states.</p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_NWGyKY": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "How does Versalie keep my information safe?",
+            "icon": "none",
+            "row_content": "<p>Please refer to the “Security” section of our Privacy Policy to learn more. If you have reason to believe that your interaction with us is no longer secure (for example, if you feel that the security of any account you have with us has been compromised), please immediately notify us in accordance with the “Contacting Us” section of our Privacy Policy.</p>",
+            "page": ""
+          }
+        }
+      },
+      "block_order": [
+        "collapsible_row_WVpzDk",
+        "collapsible_row_mwe3bj",
+        "collapsible_row_8JbKxi",
+        "collapsible_row_NWGyKY"
+      ],
+      "custom_css": [],
+      "settings": {
+        "page-width": false,
+        "caption": "",
+        "heading": "General",
+        "description": "",
+        "heading_size": "h2",
+        "heading_alignment": "center",
+        "layout": "none",
+        "color_scheme": "scheme-f6c10832-5ca2-419c-b704-fbb57d20a205",
+        "container_color_scheme": "",
+        "open_first_collapsible_row": false,
+        "image_ratio": "adapt",
+        "desktop_layout": "image_second",
+        "padding_top": 52,
+        "padding_bottom": 0,
+        "structured_data": true
+      }
+    },
+    "collapsible_content_Kcbteq": {
+      "type": "collapsible-content",
+      "blocks": {
+        "collapsible_row_8eLiGt": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "How does my log-in work with Versalie? ",
+            "icon": "check_mark",
+            "row_content": "<p>Your login is password-less and you will receive a one-time code by email or SMS to access your account.</p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_aAxLtm": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "How do I update my profile information?",
+            "icon": "none",
+            "row_content": "<p>You can update your profile information by signing in with your email address and going to the profile page. You can't change your email address after you create it. If you have trouble accessing features or services because your email is outdated, <a href=\"https://versalie.com/contact-us\">Contact Us</a> so we can work to find a solution.</p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_x6ghk9": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "How do I update my shipping address information?",
+            "icon": "none",
+            "row_content": "<p>To change, add, or delete a shipping address, log in to your Versalie account and go to your profile. Click on the existing address you want to update or remove. To add a new shipping address, click the “+Add” button, enter your address information, and select “Save”.</p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_3H74EH": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "How do I delete my account with Versalie? ",
+            "icon": "check_mark",
+            "row_content": "<p>If you ever need to delete your account, you can easily do so by navigating to the <a href=\"https://privacyportal.onetrust.com/webform/82718966-5f5b-4890-b678-92f1798255c7/7d2d6d0e-787c-40c2-b035-7d40a43f57a7?digitalassetname=versalie.com\" title=\"https://privacyportal.onetrust.com/webform/82718966-5f5b-4890-b678-92f1798255c7/7d2d6d0e-787c-40c2-b035-7d40a43f57a7?digitalassetname=versalie.com\"><span style=\"text-decoration:underline\">Privacy Request Form</span></a>. We will send you an email once your account has been deleted. Please be aware that if you proceed to enter the associated email that has been processed for deletion within the Versalie website, this will result in a new account being created. This account will not include your <span style=\"text-decoration:underline\">personal information</span>, prior order and/or subscription history.</p>",
+            "page": ""
+          }
+        }
+      },
+      "block_order": [
+        "collapsible_row_8eLiGt",
+        "collapsible_row_aAxLtm",
+        "collapsible_row_x6ghk9",
+        "collapsible_row_3H74EH"
+      ],
+      "settings": {
+        "page-width": false,
+        "caption": "",
+        "heading": "Account",
+        "description": "",
+        "heading_size": "h2",
+        "heading_alignment": "center",
+        "layout": "none",
+        "color_scheme": "scheme-f6c10832-5ca2-419c-b704-fbb57d20a205",
+        "container_color_scheme": "",
+        "open_first_collapsible_row": false,
+        "image_ratio": "adapt",
+        "desktop_layout": "image_second",
+        "padding_top": 52,
+        "padding_bottom": 36,
+        "structured_data": false
+      }
+    },
+    "collapsible_content_KjxPWG": {
+      "type": "collapsible-content",
+      "blocks": {
+        "collapsible_row_VPBAWF": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "How can I reach someone?",
+            "icon": "none",
+            "row_content": "<p>You can reach us by phone or email on the <a href=\"https://versalie.com/contact-us\">Contact Us</a> page.</p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_EkpxYc": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Customer Service Hours?",
+            "icon": "none",
+            "row_content": "<p>Customer service phone lines are open 9AM – 5:30PM Eastern Time. Emails can be sent at any time or day.</p>",
+            "page": ""
+          }
+        }
+      },
+      "block_order": [
+        "collapsible_row_VPBAWF",
+        "collapsible_row_EkpxYc"
+      ],
+      "settings": {
+        "page-width": false,
+        "caption": "",
+        "heading": "Customer Service",
+        "description": "",
+        "heading_size": "h2",
+        "heading_alignment": "center",
+        "layout": "none",
+        "color_scheme": "scheme-f6c10832-5ca2-419c-b704-fbb57d20a205",
+        "container_color_scheme": "",
+        "open_first_collapsible_row": false,
+        "image_ratio": "adapt",
+        "desktop_layout": "image_second",
+        "padding_top": 52,
+        "padding_bottom": 36,
+        "structured_data": false
+      }
+    },
+    "collapsible_content_b3td6j": {
+      "type": "collapsible-content",
+      "blocks": {
+        "collapsible_row_W9gd3K": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "What shipping methods are available?",
+            "icon": "none",
+            "row_content": "<p>We currently ship to US addresses in all 48 contiguous states (does not include Hawaii or Alaska) and the District of Columbia. We do not currently ship orders to APO/FPO addresses or P.O. Boxes. Ground shipping is currently the only shipping method available. </p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_AngfQ7": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "How much does shipping cost?",
+            "icon": "none",
+            "row_content": "<p>Standard ground shipping on all orders less than $65 (before taxes and shipping) is $7.95. Shipping is free for all orders $65 or more (before taxes and shipping). Please note that order processing may take up to 2 business days after the order is placed for standard shipping.</p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_xprnNP": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "What payment methods are available?",
+            "icon": "none",
+            "row_content": "<p>We currently accept all major credit cards (Visa, MasterCard, Discover, and American Express). We also accept Apple Pay and Shop Pay. </p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_zYwErX": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "When will I be billed for my order?",
+            "icon": "none",
+            "row_content": "<p>Your credit card will be charged during checkout and will show as a pending charge in your account until the order is shipped.</p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_A7XyNW": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "How will the payment show up on my billing statements?",
+            "icon": "none",
+            "row_content": "<p>Transactions should appear under the name SP VERSALIE for most credit cards with the date and amount you paid. American Express cardholders may see SHOPIFY RETAIL listed on their statements.</p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_r4GtEf": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Do you ship internationally?",
+            "icon": "none",
+            "row_content": "<p>Unfortunately, we don’t ship products internationally. We offer shipping to all 48 contiguous US states (does not include Hawaii or Alaska) and the District of Columbia.</p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_FVt7Qz": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "How do I cancel/make changes to my order?",
+            "icon": "none",
+            "row_content": "<p>You can cancel your order within 60 minutes of submitting it. To cancel an order, contact customer service by phone via the number on our <a href=\"https://versalie.com/contact-us\">Contact Us</a> page. Any changes to your order must be made before the order ships.</p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_ViybRU": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "How do I request a refund?",
+            "icon": "none",
+            "row_content": "<p>Items purchased from Versalie.com carry a 30-day money-back guarantee. If you’re not satisfied for any reason, you can start a return by contacting our customer service by phone via the number on our <a href=\"https://versalie.com/contact-us\">Contact Us</a> page.</p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_FkcBD6": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "How do I report a problem with a product?",
+            "icon": "none",
+            "row_content": "<p>To report a product complaint, please reach out directly to the manufacturer of the specific product. Manufacturer information can be found on the product bottle, on the manufacturer's website, or the specific product page on the Versalie website under ABOUT THE BRAND.</p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_gfVVEY": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Do you accept HSA, HRA, or FSA?",
+            "icon": "check_mark",
+            "row_content": "<p>Versalie does not accept payment with HSA/FSA cards. However, you may be eligible to submit a claim for reimbursement through your provider.</p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_9Bmd3E": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "How quickly does my order ship?",
+            "icon": "check_mark",
+            "row_content": "<p>Once your order is placed, orders can take up to 2 business days to be processed and shipped. Once your order is prepared for shipment, you’ll receive a shipping confirmation email with your tracking information. You can also track your order by signing in to your Versalie account.</p>",
+            "page": ""
+          }
+        }
+      },
+      "block_order": [
+        "collapsible_row_W9gd3K",
+        "collapsible_row_AngfQ7",
+        "collapsible_row_xprnNP",
+        "collapsible_row_zYwErX",
+        "collapsible_row_A7XyNW",
+        "collapsible_row_r4GtEf",
+        "collapsible_row_FVt7Qz",
+        "collapsible_row_ViybRU",
+        "collapsible_row_FkcBD6",
+        "collapsible_row_gfVVEY",
+        "collapsible_row_9Bmd3E"
+      ],
+      "settings": {
+        "page-width": false,
+        "caption": "",
+        "heading": "Products & Orders",
+        "description": "",
+        "heading_size": "h2",
+        "heading_alignment": "center",
+        "layout": "none",
+        "color_scheme": "scheme-f6c10832-5ca2-419c-b704-fbb57d20a205",
+        "container_color_scheme": "",
+        "open_first_collapsible_row": false,
+        "image_ratio": "adapt",
+        "desktop_layout": "image_second",
+        "padding_top": 52,
+        "padding_bottom": 0,
+        "structured_data": false
+      }
+    },
+    "collapsible_content_J8qhwQ": {
+      "type": "collapsible-content",
+      "blocks": {
+        "collapsible_row_Jk6VAQ": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Where can I buy Versalie products?",
+            "icon": "check_mark",
+            "row_content": "<p>Versalie products are available for purchase on Versalie.com.</p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_xyic8R": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Do I have to be going through menopause to use Versalie products?  ",
+            "icon": "check_mark",
+            "row_content": "<p>While our Versalie Skincare products target 5 visible signs of estrogen-depleted skin: loss of firmness, loss of radiance, dryness, fine lines, and wrinkles, you can still benefit from the formulas if you’re experiencing any of these skincare concerns — without being in perimenopause or menopause.</p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_dYGn3y": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Does Versalie use parabens?  ",
+            "icon": "check_mark",
+            "row_content": "<p>Versalie Skincare products are formulated without parabens. </p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_h4k8Ly": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Are Versalie products fragrance free?  ",
+            "icon": "check_mark",
+            "row_content": "<p>Versalie Skincare products are fragrance free. Please note that some products have a light scent that isn't from a fragrance or perfume.</p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_XwzCeX": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Are Versalie products non-comedogenic? ",
+            "icon": "check_mark",
+            "row_content": "<p>Versalie Skincare is tested to ensure that they’re non-comedogenic/non-acnegenic.</p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_4tyNpn": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Is Versalie packaging recyclable?  ",
+            "icon": "check_mark",
+            "row_content": "<p>All of Versalie Skincare’s packaging is recyclable. </p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_aF8c79": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "What is the shelf life of Versalie products?  ",
+            "icon": "check_mark",
+            "row_content": "<p>Versalie Skincare products are manufactured to have a 3-year shelf life. Each of our products has a unique lot code. Our Customer Service team can assist with expiration dates based on these lot codes. Our team can be reached at 888-319-5476. We don't recommend using any products past their expiration date as we wouldn’t be able to verify their safety and efficacy.</p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_KVDYRq": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Are Versalie products available outside the US?  ",
+            "icon": "check_mark",
+            "row_content": "<p>No, at this time Versalie branded products are only sold in the US.</p>",
+            "page": ""
+          }
+        }
+      },
+      "block_order": [
+        "collapsible_row_Jk6VAQ",
+        "collapsible_row_xyic8R",
+        "collapsible_row_dYGn3y",
+        "collapsible_row_h4k8Ly",
+        "collapsible_row_XwzCeX",
+        "collapsible_row_4tyNpn",
+        "collapsible_row_aF8c79",
+        "collapsible_row_KVDYRq"
+      ],
+      "settings": {
+        "page-width": false,
+        "caption": "",
+        "heading": "Versalie Skincare",
+        "description": "",
+        "heading_size": "h2",
+        "heading_alignment": "center",
+        "layout": "none",
+        "color_scheme": "scheme-f6c10832-5ca2-419c-b704-fbb57d20a205",
+        "container_color_scheme": "",
+        "open_first_collapsible_row": false,
+        "image_ratio": "adapt",
+        "desktop_layout": "image_second",
+        "padding_top": 36,
+        "padding_bottom": 0,
+        "structured_data": false
+      }
+    },
+    "collapsible_content_QXBVmc": {
+      "type": "collapsible-content",
+      "blocks": {
+        "collapsible_row_RUmNQT": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "What is virtual care?",
+            "icon": "check_mark",
+            "row_content": "<p>Virtual care refers to the delivery of healthcare services remotely, using telecommunications technologies such as video conferencing, phone calls, or secure messaging. Through virtual care, patients can access medical care and consultations from the comfort of their own homes or any location with internet or phone connectivity.</p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_GGewqC": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "What are the qualifications of the clinicians?",
+            "icon": "none",
+            "row_content": "<p>Wheel Health employs board-certified and licensed clinicians from across the US with a variety of backgrounds, but those on Versalie Care all share a common passion for providing high-quality care for those going through perimenopause or menopause. All clinicians practicing on Versalie Care have undergone specialized menopause education to prepare them for offering care.</p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_LUfnMB": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "What is Wheel Health?",
+            "icon": "none",
+            "row_content": "<p>Wheel Health is a virtual care provider that connects patients to licensed clinicians across the country. By combining board-certified, US-based clinicians and virtual care technology, Wheel helps companies, like Versalie Care, deliver care that’s timely, convenient, affordable, and equitable so patients receive great virtual care experiences. Wheel powers virtual care for many of the leading brands you likely already know and love!</p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_BLnYhe": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "What type of treatments does Versalie Care provide?",
+            "icon": "none",
+            "row_content": "<p>Versalie Care clinicians are educated in the current standard of care and will work with you to determine the best approach to achieve your health goals. They may recommend lifestyle changes, prescription medications, or non-prescription products like vitamins. Ultimately you and your care provider will work together to decide what’s the best fit for you.</p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_gaMcHE": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Where are virtual care visits available?",
+            "icon": "none",
+            "row_content": "<p>Virtual visits can be done from the comfort of your home through a reliable internet connection. Versalie Care virtual visits are offered in 25 states via clinicians licensed to practice in those states. You can currently access Versalie Care in Arizona, Arkansas, California, Connecticut, Delaware, Washington DC, Florida, Georgia, Illinois, Indiana, Maryland, Massachusetts, Minnesota, Montana, New Jersey, New York, North Carolina, Ohio, Pennsylvania, Rhode Island, South Dakota, Texas, Utah, Virginia, and Washington. We'll continue to explore how we may be able to further extend our reach.</p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_8bFTCh": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "What are the potential advantages of using Versalie Care versus seeing my own healthcare provider?",
+            "icon": "none",
+            "row_content": "<p>Versalie Care clinicians have received specific education on menopause and have a passion for providing care to those going through it. In addition, your first appointment will run 30-45 minutes to help your clinician get a comprehensive view of your needs. Follow-up visits are modestly priced for more affordable, ongoing care.</p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_iTn8gz": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Can I use my insurance?",
+            "icon": "none",
+            "row_content": "<p>Insurance is not accepted at this time, but you may be able to use HSA, HRA, or FSA cards to pay for visits, depending on your plan.</p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_yfAxqp": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "How do I log in to Versalie Care?",
+            "icon": "check_mark",
+            "row_content": "<p>From the Versalie CARE page, click the \"Book an Appointment\" button. This will take you to Versalie Care, powered by Wheel. If you've registered with Versalie Care before, sign in using your registered email. No password needed. If you're a new patient, click “Sign Up” and enter your email address. We’ll send an authentication code to your email to complete account setup.</p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_teKXzA": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Does Versalie Care offer both hormonal and non-hormonal treatments?",
+            "icon": "none",
+            "row_content": "<p>Versalie Care is all about holistic symptom management. Clinicians take the time to get to know the whole you, discuss all parts of your health, and connect the dots between your menopause symptoms. During an appointment, a menopause-trained clinician may discuss a variety of treatment options including hormonal prescriptions, non-hormonal prescriptions, and recommendations for lifestyle changes.</p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_zdMXKN": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Can I reschedule or cancel my appointment?",
+            "icon": "check_mark",
+            "row_content": "<p>Absolutely! You can reschedule or cancel up to 24 hours before your appointment. To reschedule a visit on your own, simply schedule a new visit of the same type to replace the previous one. If you need to change an appointment that's in less than 24 hours, please contact Versalie Care support via the chat messaging center. They'll help you find a new visit date and time based on clinician availability, and you won't be charged a rescheduling fee.</p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_cdKeWn": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "What happens if I miss my appointment?",
+            "icon": "check_mark",
+            "row_content": "<p>If you haven't canceled or rescheduled via the message center or by phone, your care provider will try to contact you at your visit time. If you fail to show up for your scheduled appointment without any prior notice, you'll be charged a cancellation fee.</p>",
+            "page": ""
+          }
+        }
+      },
+      "block_order": [
+        "collapsible_row_RUmNQT",
+        "collapsible_row_GGewqC",
+        "collapsible_row_LUfnMB",
+        "collapsible_row_BLnYhe",
+        "collapsible_row_gaMcHE",
+        "collapsible_row_8bFTCh",
+        "collapsible_row_iTn8gz",
+        "collapsible_row_yfAxqp",
+        "collapsible_row_teKXzA",
+        "collapsible_row_zdMXKN",
+        "collapsible_row_cdKeWn"
+      ],
+      "settings": {
+        "page-width": false,
+        "caption": "",
+        "heading": "Versalie Care",
+        "description": "",
+        "heading_size": "h2",
+        "heading_alignment": "center",
+        "layout": "none",
+        "color_scheme": "scheme-f6c10832-5ca2-419c-b704-fbb57d20a205",
+        "container_color_scheme": "",
+        "open_first_collapsible_row": false,
+        "image_ratio": "adapt",
+        "desktop_layout": "image_second",
+        "padding_top": 52,
+        "padding_bottom": 0,
+        "structured_data": false
+      }
+    },
+    "collapsible_content_7NGJEU": {
+      "type": "collapsible-content",
+      "blocks": {
+        "collapsible_row_e3cVQi": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "What is telehealth?",
+            "icon": "check_mark",
+            "row_content": "<p>Telehealth means getting healthcare services from the comfort of your own home, using video calls, phone calls, or secure messaging. As long as you have internet or phone access, you can connect with healthcare providers without leaving your house.</p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_WYUH48": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "What types of treatments can I access?",
+            "icon": "check_mark",
+            "row_content": "<p>When you meet with a menopause provider, they’ll work with you to find the best approach to meet your health goals. They might suggest lifestyle changes, prescribe medications, or recommend non-prescription options like vitamins. The goal is to find what works best for you, and you’ll be involved every step of the way.</p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_KfzAip": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Is virtual menopause care available where I live? ",
+            "icon": "check_mark",
+            "row_content": "<p>You can have a telehealth visit from home as long as you have a reliable internet connection. But before you get started, make sure the service you choose actually serves your area.</p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_hknVzN": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Can I use my insurance? ",
+            "icon": "check_mark",
+            "row_content": "<p>Whether you can use your insurance depends on your insurance provider and the virtual health provider you choose. The good news is that many of the providers in our directory accept insurance, are FSA/HSA eligible, or offer reasonable pricing even if you don’t have insurance. Be sure to check the telehealth provider’s website to see if your insurance is accepted and also check with your insurance provider to see what services are covered.</p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_Y39pg9": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "What are the potential advantages of using telehealth versus seeing my own healthcare provider?",
+            "icon": "check_mark",
+            "row_content": "<p>Telehealth can offer some great advantages: </p><ul><li><strong>Convenience.</strong> Get care from home, no commuting needed. </li><li><strong>Flexibility.</strong> Book appointments at times that fit your schedule. </li><li><strong>Accessibility.</strong> Connect with specialists who might not be local. Most services also offer Rx delivered right to your door. </li></ul><p>While it’s not perfect for everything, telehealth can be a really convenient way to get the care you need. </p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_YDCbpf": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "What kind of provider should I see for help with my perimenopause and menopause concerns? ",
+            "icon": "check_mark",
+            "row_content": "<p>For perimenopause and menopause concerns, consider seeing a gynecologist, a primary care physician with a focus on women’s health, or a certified menopause practitioner. These providers are trained to manage symptoms like hot flashes, mood swings, and sleep issues. They can offer treatments ranging from lifestyle changes to medications. It’s important to find someone who listens to you and takes your concerns seriously. Trust your gut — finding the right provider can make a big difference.</p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_BUL9ai": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "How can I find a menopause provider near me for an in-person visit? ",
+            "icon": "check_mark",
+            "row_content": "<p>If you prefer face-to-face visits, you can find a menopause provider near you in our directory. The Menopause Society has a helpful directory that makes it easy to find someone local. Just head to their website, enter your location, and you’ll get a list of providers who can meet with you in person. Here’s the link: <a href=\"https://portal.menopause.org/NAMS/NAMS/Directory/Menopause-Practitioner.aspx\" target=\"_blank\" title=\"The Menopause Society - Find a Menopause Practitioner\">The Menopause Society</a>.</p>",
+            "page": ""
+          }
+        }
+      },
+      "block_order": [
+        "collapsible_row_e3cVQi",
+        "collapsible_row_WYUH48",
+        "collapsible_row_KfzAip",
+        "collapsible_row_hknVzN",
+        "collapsible_row_Y39pg9",
+        "collapsible_row_YDCbpf",
+        "collapsible_row_BUL9ai"
+      ],
+      "settings": {
+        "page-width": false,
+        "caption": "",
+        "heading": "Care Directory",
+        "description": "",
+        "heading_size": "h2",
+        "heading_alignment": "center",
+        "layout": "none",
+        "color_scheme": "scheme-f6c10832-5ca2-419c-b704-fbb57d20a205",
+        "container_color_scheme": "",
+        "open_first_collapsible_row": false,
+        "image_ratio": "adapt",
+        "desktop_layout": "image_second",
+        "padding_top": 52,
+        "padding_bottom": 0,
+        "structured_data": false
+      }
+    },
+    "rich_text_biaiaD": {
+      "type": "rich-text",
+      "blocks": {
+        "text_rynJDQ": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Don’t see your question? Contact us.</p>"
+          }
+        },
+        "button_JtmQbM": {
+          "type": "button",
+          "settings": {
+            "button_label": "GO TO CONTACT US",
+            "button_link": "shopify://pages/contact-us",
+            "button_style_secondary": false,
+            "button_label_2": "",
+            "button_link_2": "",
+            "button_style_secondary_2": false
+          }
+        }
+      },
+      "block_order": [
+        "text_rynJDQ",
+        "button_JtmQbM"
+      ],
+      "settings": {
+        "desktop_content_position": "left",
+        "content_alignment": "left",
+        "color_scheme": "scheme-f6c10832-5ca2-419c-b704-fbb57d20a205",
+        "full_width": true,
+        "padding_top": 36,
+        "padding_bottom": 52
+      }
+    }
+  },
+  "order": [
+    "custom_liquid_ncGKtx",
+    "faq-menu",
+    "collapsible_content_QCzej9",
+    "collapsible_content_Kcbteq",
+    "collapsible_content_KjxPWG",
+    "collapsible_content_b3td6j",
+    "collapsible_content_J8qhwQ",
+    "collapsible_content_QXBVmc",
+    "collapsible_content_7NGJEU",
+    "rich_text_biaiaD"
+  ]
+}

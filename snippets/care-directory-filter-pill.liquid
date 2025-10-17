@@ -1,0 +1,95 @@
+{% comment %}
+  /* SNIPPET: care-directory-filter-pill.liquid
+  /* Usage: {% render 'care-directory-filter-pill',
+  /*          active_items: active_treatments,
+  /*          filter_type: 'treatment',
+  /*          metaobject_namespace: 'care_directory_filter_treatments',
+  /*          active_treatments: active_treatments,
+  /*          active_payments: active_payments,
+  /*          active_benefits: active_benefits,
+  /*          active_specialties: active_specialties %}
+  /*
+  /* Parameters:
+  /*   - active_items: array of active filters for this type
+  /*   - filter_type: type of filter ('treatment', 'payment', 'benefit')
+  /*   - metaobject_namespace: namespace of the metaobject to fetch original names
+  /*   - active_treatments: array of active treatments (required for all calls)
+  /*   - active_payments: array of active payments (required for all calls)
+  /*   - active_benefits: array of active benefits (required for all calls)
+  /*   - active_specialties: array of active specialties (required for all calls)
+{% endcomment %}
+
+{% for filter_handle in active_items %}
+  {% liquid
+    capture remove_url
+      echo '/pages/versalie-care-directory'
+    endcapture
+    assign has_filter = false
+
+    for active_specialty in active_specialties
+      if has_filter
+        assign remove_url = remove_url | append: '&'
+      else
+        assign remove_url = remove_url | append: '/'
+        assign has_filter = true
+      endif
+      assign remove_url = remove_url | append: 'specialty=' | append: active_specialty
+    endfor
+
+    for active_treatment in active_treatments
+      if filter_type == 'treatment' and active_treatment == filter_handle
+        continue
+      endif
+
+      if has_filter
+        assign remove_url = remove_url | append: '&'
+      else
+        assign remove_url = remove_url | append: '/'
+        assign has_filter = true
+      endif
+      assign remove_url = remove_url | append: 'treatment=' | append: active_treatment
+    endfor
+
+    for active_payment in active_payments
+      if filter_type == 'payment' and active_payment == filter_handle
+        continue
+      endif
+
+      if has_filter
+        assign remove_url = remove_url | append: '&'
+      else
+        assign remove_url = remove_url | append: '/'
+        assign has_filter = true
+      endif
+      assign remove_url = remove_url | append: 'payment=' | append: active_payment
+    endfor
+
+    for active_benefit in active_benefits
+      if filter_type == 'benefit' and active_benefit == filter_handle
+        continue
+      endif
+
+      if has_filter
+        assign remove_url = remove_url | append: '&'
+      else
+        assign remove_url = remove_url | append: '/'
+        assign has_filter = true
+      endif
+      assign remove_url = remove_url | append: 'benefit=' | append: active_benefit
+    endfor
+
+    assign filter_name = filter_handle
+    for filter_obj in metaobjects[metaobject_namespace].values
+      assign filter_obj_handle = filter_obj.value | handleize
+      if filter_obj_handle == filter_handle
+        assign filter_name = filter_obj.value
+        break
+      endif
+    endfor
+  -%}
+
+  <span class="care-directory__pills-item">
+    {{ filter_name }}
+    <a href="{{ remove_url }}" class="care-directory__pills-icon-close">✕</a>
+  </span>
+{% endfor %}

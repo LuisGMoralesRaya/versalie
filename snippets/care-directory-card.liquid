@@ -1,0 +1,140 @@
+{% comment %}
+  /* SNIPPET: care-service-card.liquid
+  /* Usage: {% render 'care-service-card', service: service, index: forloop.index %}
+  /*
+  /* Parameters:
+  /*   - service: Metaobject of the service to display
+  /*   - index: Unique index for the accordion IDs (usually forloop.index)
+{% endcomment %}
+
+<li class="care-directory__card">
+  <div class="care-directory__card-header">
+    {% if service.logo %}
+      <img
+        src="{{ service.logo | image_url: width: 300 }}"
+        width="auto"
+        height="42"
+        class="care-directory__card-header-logo"
+        alt="{{ service.logo.value.alt | default: service.name | metafield_tag | strip_html }}"
+      >
+    {% endif %}
+
+    {% if service.url %}
+      <a class="care-directory__card-header-button" href="{{ service.url }}" target="_blank">
+        Visit {{ service.name | metafield_tag | strip_html }}
+        <img
+          src="{{ 'icon-external-link.svg' | asset_url }}"
+          alt="Icon External Link"
+          class="icon-link"
+          width="13"
+          height="13"
+        >
+      </a>
+    {% endif %}
+  </div>
+
+  <div class="care-directory__card-body">
+    {% if service.specialty.value %}
+      <div class="care-directory__card-body-specialties">
+        {% for specialty in service.specialty.value %}
+          <div class="care-directory__card-body-specialty">
+            {{ specialty.name }}
+          </div>
+        {% endfor %}
+      </div>
+    {% endif %}
+    <h2 class="care-directory__card-body-title">{{ service.name | metafield_tag | strip_html }}</h2>
+    {% if service.description %}
+      <div class="care-directory__card-body-description">
+        {{ service.description | metafield_tag }}
+      </div>
+    {% endif %}
+    {% if service.highlights.value %}
+      <div class="care-directory__card-body-badges">
+        {% for highlight in service.highlights.value %}
+          <div class="care-directory__card-body-highlight">
+            <img
+              src="{{ 'icon-badge.svg' | asset_url }}"
+              alt="Icon Badge"
+              class="icon-badge"
+              width="22"
+              height="22"
+            >
+            {{ highlight }}
+          </div>
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    {% if service.accepted_insurance.value %}
+      <div class="care-directory__card-body-insurance">
+        <h5 class="care-directory__card-body-insurance-title">Insurance Plans accepted</h5>
+
+        {% assign accepted_insurances = '' %}
+
+        {% for insurance in service.accepted_insurance.value %}
+          {% assign insurance_name = insurance.value %}
+          {% assign accepted_insurances = accepted_insurances | append: insurance_name %}
+
+          {% unless forloop.last %}
+            {% assign accepted_insurances = accepted_insurances | append: ', ' %}
+          {% endunless %}
+        {% endfor %}
+
+        <div class="care-directory__card-body-insurance-description">
+          {{ accepted_insurances }}
+        </div>
+      </div>
+    {% endif %}
+
+    {% if service.disclaimers_list.value %}
+      <div class="care-directory__card-body-disclaimers">
+        {% for disclaimer in service.disclaimers_list.value %}
+          <p class="care-directory__card-body-disclaimer">{{ disclaimer }}</p>
+        {% endfor %}
+      </div>
+    {% endif %}
+  </div>
+
+  <div class="care-directory__card-footer">
+    {% if service.services_treatments %}
+      <div class="care-directory__card-footer-accordion">
+        <details id="Details-treatments-{{ index }}" class="care-service__accordion-details">
+          <summary id="Summary-treatments-{{ index }}" class="care-directory__card-footer-accordion-summary">
+            <h3 class="care-directory__card-footer-accordion-title">Services & Treatments</h3>
+            <img src="{{ 'icon-plus.svg' | asset_url }}" alt="Expand" class="icon-plus" width="16" height="16">
+            <img src="{{ 'icon-minus.svg' | asset_url }}" alt="Expand" class="icon-minus" width="16" height="16">
+          </summary>
+          <div
+            class="care-directory__card-footer-accordion-content"
+            id="CollapsibleAccordion-treatments-{{ index }}"
+            role="region"
+            aria-labelledby="Summary-treatments-{{ index }}"
+          >
+            {{ service.services_treatments | metafield_tag }}
+          </div>
+        </details>
+      </div>
+    {% endif %}
+
+    {% if service.other_benefits %}
+      <div class="care-directory__card-footer-accordion">
+        <details id="Details-care-pricing-{{ index }}" class="care-service__accordion-details">
+          <summary id="Summary-care-pricing-{{ index }}" class="care-directory__card-footer-accordion-summary">
+            <h3 class="care-directory__card-footer-accordion-title">Other Benefits</h3>
+            <img src="{{ 'icon-plus.svg' | asset_url }}" alt="Expand" class="icon-plus" width="16" height="16">
+            <img src="{{ 'icon-minus.svg' | asset_url }}" alt="Expand" class="icon-minus" width="16" height="16">
+          </summary>
+          <div
+            class="care-directory__card-footer-accordion-content"
+            id="CollapsibleAccordion-care-pricing-{{ index }}"
+            role="region"
+            aria-labelledby="Summary-care-pricing-{{ index }}"
+          >
+            {{ service.other_benefits | metafield_tag }}
+          </div>
+        </details>
+      </div>
+    {% endif %}
+  </div>
+</li>

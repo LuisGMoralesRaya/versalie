@@ -1,0 +1,202 @@
+{% comment %}
+  ===========================================
+  CURATED ARTICLES SECTION
+  ===========================================
+
+  Dynamic article carousel that fetches articles via GraphQL API.
+  Primary source: Collection metafields (custom.featured_articles)
+  Fallback: Manual article blocks from section settings
+
+  Features: Responsive swiper, desktop grid for ≤3 articles, color schemes
+  Dependencies: curated-articles.js, articles-swiper.js, api-config metaobject
+{% endcomment %}
+<style>
+  .curated-articles-section {
+    padding-top: 72px;
+    padding-bottom: 72px;
+  }
+
+  @media (max-width: 1024px) {
+    .curated-articles-section {
+      padding-top: 48px;
+      padding-bottom: 48px;
+    }
+  }
+</style>
+<script src="{{ 'curated-articles.js' | asset_url }}" defer></script>
+<script src="{{ 'articles-swiper.js' | asset_url }}" defer></script>
+
+{% comment %} Prepare main articles from collection {% endcomment %}
+{% assign main_articles = '' %}
+{% if collection.metafields.custom.featured_articles and collection.metafields.custom.featured_articles != blank %}
+  {% assign featured_articles_raw = collection.metafields.custom.featured_articles %}
+  {% assign main_articles = featured_articles_raw | remove: '[' | remove: ']' | remove: '"' %}
+{% endif %}
+
+{% comment %} Prepare fallback articles from blocks {% endcomment %}
+{% assign fallback_articles = '' %}
+{% if section.blocks.size > 0 %}
+  {% for block in section.blocks %}
+    {% if block.type == 'article' and block.settings.article != blank %}
+      {% assign article_handle = block.settings.article.handle %}
+      {% if fallback_articles == blank %}
+        {% assign fallback_articles = article_handle %}
+      {% else %}
+        {% assign fallback_articles = fallback_articles | append: ',' | append: article_handle %}
+      {% endif %}
+    {% endif %}
+  {% endfor %}
+{% endif %}
+
+{% comment %} Decide which articles to use: main or fallback {% endcomment %}
+{% assign articles_to_use = main_articles %}
+{% if main_articles == blank and fallback_articles != blank %}
+  {% assign articles_to_use = fallback_articles %}
+{% endif %}
+
+{% comment %} Prepare header content with collection metafields fallback {% endcomment %}
+{% assign header_title = section.settings.title %}
+{% assign header_description = section.settings.content_description %}
+
+{% comment %} Override with collection metafields if they exist {% endcomment %}
+{% if collection.metafields.custom.articles_section_title
+  and collection.metafields.custom.articles_section_title != blank
+%}
+  {% assign header_title = collection.metafields.custom.articles_section_title %}
+{% endif %}
+
+{% if collection.metafields.custom.articles_section_description
+  and collection.metafields.custom.articles_section_description != blank
+%}
+  {% assign header_description = collection.metafields.custom.articles_section_description %}
+{% endif %}
+
+{% comment %} Only show section if there are articles to display {% endcomment %}
+{% if articles_to_use != blank %}
+  {% assign api_config = metaobjects.api_configurations['api-config'] %}
+
+  <div
+    class="curated-articles-section color-{{ section.settings.color_scheme }}"
+    data-blog-database-id="{{ api_config.blog_database_id.value }}"
+    data-access-token="{{ api_config.access_token.value }}"
+    data-api-url="{{ api_config.api_url.value }}"
+    data-target-handles="{{ articles_to_use }}"
+  >
+    <div class="section__header">
+      <div>
+        <h5 class="section__header-subtitle">{{ section.settings.subtitle }}</h5>
+        <h2 class="section__header-title">{{ header_title }}</h2>
+        <p class="section__header-description">
+          {{ header_description }}
+        </p>
+      </div>
+      <a href="{{ section.settings.blog.url }}" class="button button--secondary">
+        {{ section.settings.button_text }}
+      </a>
+    </div>
+
+    <div class="curated-articles-grid swiper-carousel" data-swiper-type="articles">
+      <div class="swiper-controls section__header-nav">
+        <button class="swiper-button-prev" aria-label="Previous Slide">
+          <img src="{{ 'icon-chevron-left.svg' | asset_url }}" alt="Previous Icon" width="7" height="14">
+        </button>
+        <div class="swiper-pagination swiper-pagination-bullets"></div>
+        <div class="swiper-pagination swiper-pagination-fraction"></div>
+        <button class="swiper-button-next" aria-label="Next Slide">
+          <img src="{{ 'icon-chevron-right.svg' | asset_url }}" alt="Next Icon" width="7" height="14">
+        </button>
+      </div>
+      <div class="swiper-wrapper" id="articles-container"></div>
+      <div class="swiper-pagination swiper-pagination-bullets-secondary"></div>
+    </div>
+    <div class="section__bottom-button">
+      <a href="{{ section.settings.blog.url }}" class="button button--secondary curated-articles__mobile-button">
+        {{ section.settings.button_text }}
+      </a>
+    </div>
+  </div>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Curated Articles",
+  "tag": "section",
+  "class": "curated-articles-wrapper",
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.all.colors.label",
+      "info": "t:sections.all.colors.has_cards_info",
+      "default": "scheme-3"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Subtitle",
+      "default": "Learn"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "Browse menopause articles"
+    },
+    {
+      "type": "text",
+      "id": "content_description",
+      "label": "Description",
+      "default": "We're getting real about hormones — because when it comes to managing your symptoms, knowledge is power."
+    },
+    {
+      "type": "blog",
+      "id": "blog",
+      "label": "Blog"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button text",
+      "default": "View all resources"
+    },
+    {
+      "type": "header",
+      "content": "Fallback Articles"
+    },
+    {
+      "type": "paragraph",
+      "content": "These articles will be shown if no articles are found from the collection metafields. Add article blocks below."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "article",
+      "name": "Fallback Article",
+      "settings": [
+        {
+          "type": "article",
+          "id": "article",
+          "label": "Select Article"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 10,
+  "presets": [
+    {
+      "name": "Curated Articles",
+      "blocks": [
+        {
+          "type": "article"
+        },
+        {
+          "type": "article"
+        },
+        {
+          "type": "article"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

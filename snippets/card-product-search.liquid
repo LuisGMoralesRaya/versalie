@@ -1,0 +1,75 @@
+{% comment %}
+  Renders a product card for search results
+
+  Accepts:
+  - product: {Object} Product Liquid object (required)
+  - lazy_load: {Boolean} Image should be lazy loaded. Default: true (optional)
+  - show_view_product: {Boolean} Show "View Product" button instead of ATC. Default: false (optional)
+
+  Usage:
+  {% render 'card-product-search', product: product, lazy_load: true, show_view_product: false %}
+  {% render 'card-product-search', product: product, lazy_load: true, show_view_product: true %}
+{% endcomment %}
+
+<div class="search-product-card">
+  <a href="{{ product.url }}" class="search-product-card__image">
+    {%- if product.featured_image -%}
+      <img
+        src="{{ product.featured_image | image_url: width: 400 }}"
+        alt="{{ product.featured_image.alt | escape }}"
+        {% if lazy_load %}
+          loading="lazy"
+        {% endif %}
+        width="300"
+        height="300"
+      >
+    {%- else -%}
+      <img
+        src="{{ 'placeholder-image.svg' | asset_url }}"
+        alt="{{- 'templates.search.placeholders.product_image_not_vailable' | t -}}"
+        width="400"
+        height="400"
+      >
+    {%- endif -%}
+  </a>
+
+  <div class="search-product-card__content">
+    {%- if product.metafields.custom.brand -%}
+      <div class="search-product-card__brand">
+        {{ product.metafields.custom.brand }}
+      </div>
+    {%- endif -%}
+
+    <h3 class="search-product-card__title">
+      <a href="{{ product.url }}">
+        {{ product.title | escape }}
+      </a>
+    </h3>
+
+    <div class="search-product-card__information">
+      <div class="search-product-card__rating">
+        <div
+          data-bv-show="inline_rating"
+          data-bv-product-id="{{ product.id }}"
+          data-bv-redirect-url="{{ product.url }}"
+          data-bv-seo="false"
+        ></div>
+      </div>
+
+      <div class="search-product-card__price">
+        {%- if product.compare_at_price > product.price -%}
+          <span class="price-sale">{{ product.price | money_without_trailing_zeros }}</span>
+          <span class="price-regular">{{ product.compare_at_price | money_without_trailing_zeros }}</span>
+        {%- else -%}
+          <span class="price">{{ product.price | money_without_trailing_zeros }}</span>
+        {%- endif -%}
+      </div>
+    </div>
+
+    {%- if show_view_product -%}
+      <a href="{{ product.url }}" class="button button--primary">View Product</a>
+    {%- else -%}
+      {% render 'ver-atc-form', product: product, is_presell: false, is_icon_mode: false %}
+    {%- endif -%}
+  </div>
+</div>

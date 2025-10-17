@@ -1,0 +1,59 @@
+/*
+* ------------------------------------------------------------
+* IMPORTANT: The contents of this file are auto-generated.
+*
+* This file may be updated by the Shopify admin theme editor
+* or related systems. Please exercise caution as any changes
+* made to this file may be overwritten.
+* ------------------------------------------------------------
+*/
+{
+  "sections": {
+    "cart-items": {
+      "type": "main-cart-items",
+      "disabled": true,
+      "settings": {
+        "color_scheme": "scheme-1",
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
+    "cart-footer": {
+      "type": "main-cart-footer",
+      "blocks": {
+        "subtotal": {
+          "type": "subtotal",
+          "settings": {
+          }
+        },
+        "buttons": {
+          "type": "buttons",
+          "settings": {
+          }
+        }
+      },
+      "block_order": [
+        "subtotal",
+        "buttons"
+      ],
+      "custom_css": [
+        ".cart-items.is-empty .small-hide {display: flex !important; min-height: 85vh;}",
+        ".cart-items.is-empty .cart__ctas button {display: none;}",
+        ".cart-items.is-empty .cart__ctas a {padding: 1.5rem 3rem; background-color: black; color: white; text-decoration: none; border-radius: 50px;}",
+        ".empty__cart .cart-count {display: none;}",
+        ".cart-item .loading__spinner {position: relative !important;}",
+        "@media screen and (max-width: 749px) {.cart-item__totals.right.medium-hide.large-up-hide .loading__spinner {display: none; }}"
+      ],
+      "settings": {
+        "color_scheme": "scheme-4b67a18b-4dda-4690-ae90-5fff7412d018",
+        "message": "<p>Free shipping on all orders over $65.<\/p>",
+        "padding_top": 0,
+        "padding_bottom": 40
+      }
+    }
+  },
+  "order": [
+    "cart-items",
+    "cart-footer"
+  ]
+}

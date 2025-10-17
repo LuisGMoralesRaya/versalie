@@ -1,0 +1,228 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "universal_breadcrumb_chNJM4": {
+      "type": "universal-breadcrumb",
+      "settings": {
+        "parent": "https://versalie.com/pages/find-care",
+        "parent_title": "Find Care"
+      }
+    },
+    "banner": {
+      "type": "main-collection-banner",
+      "disabled": true,
+      "settings": {
+        "title": "30% Off Sitewide ",
+        "show_collection_description": true,
+        "show_collection_image": true,
+        "color_scheme": "scheme-3"
+      }
+    },
+    "rich_text_LapDLj": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_mCwy83": {
+          "type": "heading",
+          "settings": {
+            "heading": "Menopause Care Directory",
+            "heading_size": "h1"
+          }
+        },
+        "text_yKchLa": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Find the support you need. Explore a range of telehealth menopause care options to help you every step of the way.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "heading_mCwy83",
+        "text_yKchLa"
+      ],
+      "settings": {
+        "desktop_content_position": "left",
+        "content_alignment": "left",
+        "color_scheme": "",
+        "full_width": true,
+        "padding_top": 16,
+        "padding_bottom": 32
+      }
+    },
+    "disclaimer_accordion_CRBLGK": {
+      "type": "disclaimer-accordion",
+      "settings": {
+        "disclaimer_title": "Terms and Conditions and Disclaimer of Warranties and Liabilities for Menopause Care Directory",
+        "disclaimer_content": "<p>The Versalie Care Directory is provided to identify third party healthcare professionals and services offering menopause care options. All information regarding insurance plans accepted by, or services and treatments offered by, the service providers listed below is based on information received directly from the service providers. By using this directory, you agree with the following terms and conditions, and disclaimer of warranties and liabilities: (1) Versalie does not endorse or recommend the practitioners or providers included in the directory, and inclusion in the directory does not indicate any affiliation between the practitioner and Versalie; (2) Versalie is not liable or responsible for any action or decision made in reliance on information contained in the directory; and (3) Versalie is not responsible for the clinical practice of listed practitioners or providers, including but not limited to any supplements or medications recommended and/or prescribed and/or a provider’s medical care and treatment of any individual, and is not liable for any damages, including but not limited to direct, indirect, special, or consequential damages, arising out of use of the directory. Any unauthorized use, including promotional efforts, is strictly prohibited.</p>"
+      }
+    },
+    "care_directory_grid_9HPHAg": {
+      "type": "care-directory-grid",
+      "settings": {
+        "banner_title": "Looking for an in-person menopause specialist?",
+        "banner_description": "<p>The Menopause Society is a trusted organization that trains and certifies healthcare providers who are passionate about menopause and midlife care. These providers can earn the Menopause Society Certified Practitioner (MSCP) designation and are equipped to help you manage symptoms and improve your quality of life. Use this tool to find a MSCP near you.</p>",
+        "banner_button_text": "Find a specialist near me",
+        "banner_button_url": "https://portal.menopause.org/NAMS/NAMS/Directory/Menopause-Practitioner.aspx",
+        "disclaimer": "<p>Disclaimer: While Versalie strives to keep the information in our Menopause Care Directory accurate and up to date, we recommend that you verify the details directly on the providers' official websites for the most current information. This ensures you have the latest and most accurate data to make informed decisions about your healthcare.</p><p>Last Updated: 4/14/25</p>",
+        "no_results_message": "No results were found."
+      }
+    },
+    "collapsible_content_CHNk8V": {
+      "type": "collapsible-content",
+      "blocks": {
+        "collapsible_row_D4wQpH": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "What is telehealth?",
+            "icon": "check_mark",
+            "row_content": "<p>Telehealth means getting healthcare services from the comfort of your own home, using video calls, phone calls, or secure messaging. As long as you have internet or phone access, you can connect with healthcare providers without leaving your house.</p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_fWbMei": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "What types of treatments can I access?",
+            "icon": "check_mark",
+            "row_content": "<p>When you meet with a menopause provider, they’ll work with you to find the best approach to meet your health goals. They might suggest lifestyle changes, prescribe medications, or recommend non-prescription options like vitamins. The goal is to find what works best for you, and you’ll be involved every step of the way.</p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_ehnBqf": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Is virtual menopause care available where I live?",
+            "icon": "check_mark",
+            "row_content": "<p>You can have a telehealth visit from home as long as you have a reliable internet connection. But before you get started, make sure the service you choose actually serves your area.  </p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_XVzB8q": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Can I use my insurance?",
+            "icon": "check_mark",
+            "row_content": "<p>Whether you can use your insurance depends on your insurance provider and the virtual health provider you choose. The good news is that many of the providers in our directory accept insurance, are FSA/HSA eligible, or offer reasonable pricing even if you don’t have insurance. Be sure to check the telehealth provider’s website to see if your insurance is accepted and also check with your insurance provider to see what services are covered.</p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_ahJQ9a": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "What are the potential advantages of using telehealth versus seeing my own healthcare provider?  ",
+            "icon": "check_mark",
+            "row_content": "<p>Telehealth can offer some great advantages: </p><ul><li><strong>Convenience.</strong> Get care from home, no commuting needed. </li><li><strong>Flexibility.</strong> Book appointments at times that fit your schedule. </li><li><strong>Accessibility.</strong> Connect with specialists who might not be local. Most services also offer Rx delivered right to your door. </li></ul><p>While it’s not perfect for everything, telehealth can be a really convenient way to get the care you need. </p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_TQGXq3": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "What kind of provider should I see for help with my perimenopause and menopause concerns? ",
+            "icon": "check_mark",
+            "row_content": "<p>For perimenopause and menopause concerns, consider seeing a gynecologist, a primary care physician with a focus on women’s health, or a certified menopause practitioner. These providers are trained to manage symptoms like hot flashes, mood swings, and sleep issues. They can offer treatments ranging from lifestyle changes to medications. It’s important to find someone who listens to you and takes your concerns seriously. Trust your gut — finding the right provider can make a big difference. </p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_pDpBg3": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "How can I find a menopause provider near me for an in-person visit? ",
+            "icon": "check_mark",
+            "row_content": "<p>If you prefer face-to-face visits, you can find a menopause provider near you in our directory. The Menopause Society has a helpful directory that makes it easy to find someone local. Just head to their website, enter your location, and you’ll get a list of providers who can meet with you in person. Here’s the link: <a href=\"https://portal.menopause.org/NAMS/NAMS/Directory/Menopause-Practitioner.aspx\" target=\"_blank\" title=\"https://portal.menopause.org/NAMS/NAMS/Directory/Menopause-Practitioner.aspx\"><span style=\"text-decoration:underline\">The Menopause Society</span></a>. </p>",
+            "page": ""
+          }
+        }
+      },
+      "block_order": [
+        "collapsible_row_D4wQpH",
+        "collapsible_row_fWbMei",
+        "collapsible_row_ehnBqf",
+        "collapsible_row_XVzB8q",
+        "collapsible_row_ahJQ9a",
+        "collapsible_row_TQGXq3",
+        "collapsible_row_pDpBg3"
+      ],
+      "custom_css": [
+        "@media screen and (max-width: 749px) {.collapsible-content__heading {margin-bottom: 0; } .content-container {padding-top: 0 !important; padding-bottom: 0 !important; } .accordion__title {font-size: 14px; font-weight: bold; line-height: 1.2; }}"
+      ],
+      "settings": {
+        "page-width": false,
+        "caption": "",
+        "heading": "Frequently asked questions",
+        "description": "",
+        "heading_size": "h2",
+        "heading_alignment": "left",
+        "layout": "section",
+        "color_scheme": "scheme-3",
+        "container_color_scheme": "scheme-3",
+        "open_first_collapsible_row": false,
+        "image_ratio": "adapt",
+        "desktop_layout": "image_second",
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "structured_data": false
+      }
+    },
+    "curated_articles_d4hWYY": {
+      "type": "curated-articles",
+      "blocks": {
+        "article_CcxeXb": {
+          "type": "article",
+          "settings": {
+            "article": "learn/prescription-medication-for-menopause"
+          }
+        },
+        "article_TUCYnq": {
+          "type": "article",
+          "settings": {
+            "article": "learn/top-10-hormone-therapy-questions-dr-scott"
+          }
+        },
+        "article_FYbMU6": {
+          "type": "article",
+          "settings": {
+            "article": "learn/managing-menopause-symptoms-hormone-therapy-alternatives"
+          }
+        },
+        "article_BFtzkz": {
+          "type": "article",
+          "settings": {
+            "article": "learn/what-is-hormone-replacement-therapy-for-menopause"
+          }
+        }
+      },
+      "block_order": [
+        "article_CcxeXb",
+        "article_TUCYnq",
+        "article_FYbMU6",
+        "article_BFtzkz"
+      ],
+      "name": "Curated Articles",
+      "settings": {
+        "color_scheme": "scheme-2",
+        "subtitle": "Learn",
+        "title": "Start your menopause journey here",
+        "content_description": "Knowledge is power. That’s why we provide access to expert-reviewed and evidence-based articles — so you can get the facts you need",
+        "blog": "learn",
+        "button_text": "See all resources"
+      }
+    }
+  },
+  "order": [
+    "universal_breadcrumb_chNJM4",
+    "banner",
+    "rich_text_LapDLj",
+    "disclaimer_accordion_CRBLGK",
+    "care_directory_grid_9HPHAg",
+    "collapsible_content_CHNk8V",
+    "curated_articles_d4hWYY"
+  ]
+}

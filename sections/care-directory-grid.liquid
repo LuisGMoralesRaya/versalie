@@ -1,0 +1,379 @@
+{{ 'care-directory.css' | asset_url | stylesheet_tag }}
+{% assign full_url = request.host | append: request.path %}
+
+{% assign active_treatments = '' %}
+{% assign active_payments = '' %}
+{% assign active_benefits = '' %}
+{% assign active_specialties = '' %}
+
+{% assign path_parts = full_url | split: 'versalie-care-directory/' %}
+{% if path_parts.size > 1 %}
+  {% assign filter_parts = path_parts[1] | split: '&' %}
+
+  {% for filter_part in filter_parts %}
+    {% assign filter_param = filter_part | split: '=' %}
+    {% if filter_param.size == 2 %}
+      {% assign filter_type = filter_param[0] %}
+      {% assign filter_value = filter_param[1] %}
+
+      {% if filter_type == 'treatment' %}
+        {% assign active_treatments = active_treatments | append: filter_value | append: ',' %}
+      {% elsif filter_type == 'payment' %}
+        {% assign active_payments = active_payments | append: filter_value | append: ',' %}
+      {% elsif filter_type == 'benefit' %}
+        {% assign active_benefits = active_benefits | append: filter_value | append: ',' %}
+      {% elsif filter_type == 'specialty' %}
+        {% assign active_specialties = active_specialties | append: filter_value | append: ',' %}
+      {% endif %}
+    {% endif %}
+  {% endfor %}
+
+  {% assign active_treatments = active_treatments | split: ',' | uniq %}
+  {% assign active_payments = active_payments | split: ',' | uniq %}
+  {% assign active_benefits = active_benefits | split: ',' | uniq %}
+  {% assign active_specialties = active_specialties | split: ',' | uniq %}
+{% endif %}
+
+{% assign result_count = 0 %}
+{% for service in metaobjects.care_service.values %}
+  {% assign should_display = false %}
+
+  {% if active_treatments.size == 0
+    and active_payments.size == 0
+    and active_benefits.size == 0
+    and active_specialties.size == 0
+  %}
+    {% assign should_display = true %}
+  {% else %}
+    {% if active_specialties.size > 0 %}
+      {% if service.specialty.value %}
+        {% for service_specialty in service.specialty.value %}
+          {% assign specialty_handle = service_specialty.name | handleize %}
+          {% if active_specialties contains specialty_handle %}
+            {% assign should_display = true %}
+            {% break %}
+          {% endif %}
+        {% endfor %}
+      {% endif %}
+    {% endif %}
+
+    {% if active_treatments.size > 0 and should_display == false %}
+      {% for service_treatment in service.treatments.value %}
+        {% assign treatment_name = service_treatment.value | default: service_treatment | handleize %}
+        {% if active_treatments contains treatment_name %}
+          {% assign should_display = true %}
+          {% break %}
+        {% endif %}
+      {% endfor %}
+    {% endif %}
+
+    {% if active_payments.size > 0 and should_display == false %}
+      {% for service_payment in service.payments.value %}
+        {% assign payment_name = service_payment.value | default: service_payment | handleize %}
+        {% if active_payments contains payment_name %}
+          {% assign should_display = true %}
+          {% break %}
+        {% endif %}
+      {% endfor %}
+    {% endif %}
+
+    {% if active_benefits.size > 0 and should_display == false %}
+      {% for service_benefit in service.benefit.value %}
+        {% assign benefit_name = service_benefit.value | default: service_benefit | handleize %}
+        {% if active_benefits contains benefit_name %}
+          {% assign should_display = true %}
+          {% break %}
+        {% endif %}
+      {% endfor %}
+    {% endif %}
+  {% endif %}
+
+  {% if should_display %}
+    {% assign result_count = result_count | plus: 1 %}
+  {% endif %}
+{% endfor %}
+
+<div class="care-directory section-{{ section.id }}-padding">
+  <div class="care-directory__specialties">
+    <div class="page-width">
+      <h3 class="care-directory__specialties-title">What care are you looking for?</h3>
+      {% render 'care-directory-specialty-filter',
+        active_specialties: active_specialties,
+        active_treatments: active_treatments,
+        active_payments: active_payments,
+        active_benefits: active_benefits,
+        path_parts: path_parts
+      %}
+    </div>
+  </div>
+
+  <div class="page-width">
+    <div class="care-directory__container">
+      <div class="care-directory__toolbar">
+        <h6 class="care-directory__results-count">
+          (<span id="results">{{ result_count }}</span> results)
+        </h6>
+        <a href="#" class="care-directory__filters-toggle">
+          <img src="{{ 'icon-filter.svg' | asset_url }}" alt="Expand" class="icon-minus" width="12.5" height="10"
+          >Filters</a
+        >
+      </div>
+
+      <div class="care-directory__pills">
+        {% if active_treatments.size > 0 or active_payments.size > 0 or active_benefits.size > 0 %}
+          {% render 'care-directory-filter-pill',
+            active_items: active_treatments,
+            filter_type: 'treatment',
+            metaobject_namespace: 'care_directory_filter_treatments',
+            active_treatments: active_treatments,
+            active_payments: active_payments,
+            active_benefits: active_benefits,
+            active_specialties: active_specialties
+          %}
+
+          {% render 'care-directory-filter-pill',
+            active_items: active_payments,
+            filter_type: 'payment',
+            metaobject_namespace: 'care_directory_filter_payment',
+            active_treatments: active_treatments,
+            active_payments: active_payments,
+            active_benefits: active_benefits,
+            active_specialties: active_specialties
+          %}
+
+          {% render 'care-directory-filter-pill',
+            active_items: active_benefits,
+            filter_type: 'benefit',
+            metaobject_namespace: 'care_directory_filter_benefit',
+            active_treatments: active_treatments,
+            active_payments: active_payments,
+            active_benefits: active_benefits,
+            active_specialties: active_specialties
+          %}
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="care-directory__container">
+      <div class="care-directory__filters">
+        <div class="care-directory__filters-heading">
+          <h3>Filter</h3>
+          <img
+            src="{{ 'icon-close.svg' | asset_url }}"
+            alt="Close"
+            class="care-directory__filters-heading-close"
+            width="16"
+            height="16"
+          >
+        </div>
+
+        {% render 'care-directory-sidebar-filter',
+          filter_title: 'Treatments',
+          filter_type: 'treatment',
+          filter_items: metaobjects.care_directory_filter_treatments.values,
+          active_items: active_treatments,
+          path_parts: path_parts,
+          active_treatments: active_treatments,
+          active_payments: active_payments,
+          active_benefits: active_benefits,
+          active_specialties: active_specialties
+        %}
+
+        {% render 'care-directory-sidebar-filter',
+          filter_title: 'Payment',
+          filter_type: 'payment',
+          filter_items: metaobjects.care_directory_filter_payment.values,
+          active_items: active_payments,
+          path_parts: path_parts,
+          active_treatments: active_treatments,
+          active_payments: active_payments,
+          active_benefits: active_benefits,
+          active_specialties: active_specialties
+        %}
+
+        {% render 'care-directory-sidebar-filter',
+          filter_title: 'Other Benefits',
+          filter_type: 'benefit',
+          filter_items: metaobjects.care_directory_filter_benefit.values,
+          active_items: active_benefits,
+          path_parts: path_parts,
+          active_treatments: active_treatments,
+          active_payments: active_payments,
+          active_benefits: active_benefits,
+          active_specialties: active_specialties
+        %}
+
+        {% if active_treatments.size > 0
+          or active_benefits.size > 0
+          or active_payments.size > 0
+          or active_specialties.size > 0
+        %}
+          <div class="care-directory__filters-clear">
+            <a href="/pages/versalie-care-directory">Clear All Filters</a>
+          </div>
+        {% endif %}
+      </div>
+
+      <div class="care-directory__main-content">
+        <ul class="care-directory__grid">
+          {% assign count = 0 %}
+
+          {% for service in metaobjects.care_service.values %}
+            {% assign should_display = false %}
+
+            {% if active_treatments.size == 0
+              and active_payments.size == 0
+              and active_benefits.size == 0
+              and active_specialties.size == 0
+            %}
+              {% assign should_display = true %}
+            {% else %}
+              {% if active_specialties.size > 0 %}
+                {% if service.specialty.value %}
+                  {% for service_specialty in service.specialty.value %}
+                    {% assign specialty_handle = service_specialty.name | handleize %}
+                    {% if active_specialties contains specialty_handle %}
+                      {% assign should_display = true %}
+                      {% break %}
+                    {% endif %}
+                  {% endfor %}
+                {% endif %}
+              {% endif %}
+
+              {% if active_treatments.size > 0 and should_display == false %}
+                {% for service_treatment in service.treatments.value %}
+                  {% assign treatment_name = service_treatment.value | default: service_treatment | handleize %}
+                  {% if active_treatments contains treatment_name %}
+                    {% assign should_display = true %}
+                    {% break %}
+                  {% endif %}
+                {% endfor %}
+              {% endif %}
+
+              {% if active_payments.size > 0 and should_display == false %}
+                {% for service_payment in service.payments.value %}
+                  {% assign payment_name = service_payment.value | default: service_payment | handleize %}
+                  {% if active_payments contains payment_name %}
+                    {% assign should_display = true %}
+                    {% break %}
+                  {% endif %}
+                {% endfor %}
+              {% endif %}
+
+              {% if active_benefits.size > 0 and should_display == false %}
+                {% for service_benefit in service.benefit.value %}
+                  {% assign benefit_name = service_benefit.value | default: service_benefit | handleize %}
+                  {% if active_benefits contains benefit_name %}
+                    {% assign should_display = true %}
+                    {% break %}
+                  {% endif %}
+                {% endfor %}
+              {% endif %}
+            {% endif %}
+
+            {% if should_display %}
+              {% assign count = count | plus: 1 %}
+              {% render 'care-directory-card', service: service, index: forloop.index %}
+            {% endif %}
+          {% endfor %}
+
+          {% if result_count == 0 %}
+            <div class="care-directory__no-results">
+              <p>{{ section.settings.no_results_message }}</p>
+            </div>
+          {% endif %}
+        </ul>
+        <div class="care-directory__banner">
+          <img
+            src="{{ 'logo-menopause-society-certified.svg' | asset_url }}"
+            alt="Expand"
+            class="care-directory__banner-image"
+            width="172"
+            height="172"
+          >
+          <div class="care-directory__banner-content">
+            <h3 class="care-directory__banner-title">{{ section.settings.banner_title }}</h3>
+            <p class="care-directory__banner-description">{{ section.settings.banner_description }}</p>
+            <a
+              href="{{ section.settings.banner_button_url }}"
+              class="care-directory__banner-button"
+              target="_blank"
+            >
+              {{- section.settings.banner_button_text }}
+              <img
+                src="{{ 'icon-external-link.svg' | asset_url }}"
+                alt="Icon External Link"
+                class="icon-link"
+                width="13"
+                height="13"
+              >
+            </a>
+          </div>
+        </div>
+        <div class="care-directory__disclaimer">
+          <p>{{ section.settings.disclaimer }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="{{ 'care-directory.js' | asset_url }}" defer></script>
+
+{% schema %}
+{
+  "name": "t:sections.care_directory.name",
+  "class": "section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "t:sections.care_directory.settings.banner_header.content"
+    },
+    {
+      "type": "text",
+      "id": "banner_title",
+      "label": "t:sections.care_directory.settings.banner_title.label",
+      "default": "Looking for an in-person menopause specialist?"
+    },
+    {
+      "type": "richtext",
+      "id": "banner_description",
+      "label": "t:sections.care_directory.settings.banner_description.label",
+      "default": "<p>The Menopause Society is a trusted organization that trains and certifies healthcare providers who are passionate about menopause and midlife care. These providers can earn the Menopause Society Certified Practitioner (MSCP) designation and are equipped to help you manage symptoms and improve your quality of life. Use this tool to find a MSCP near you.</p>"
+    },
+    {
+      "type": "text",
+      "id": "banner_button_text",
+      "label": "t:sections.care_directory.settings.banner_button_text.label",
+      "default": "Find a specialist near me"
+    },
+    {
+      "type": "text",
+      "id": "banner_button_url",
+      "label": "t:sections.care_directory.settings.banner_button_url.label",
+      "default": "https://portal.menopause.org/NAMS/NAMS/Directory/Menopause-Practitioner.aspx"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.care_directory.settings.disclaimer_header.content"
+    },
+    {
+      "type": "richtext",
+      "id": "disclaimer",
+      "label": "t:sections.care_directory.settings.disclaimer.label",
+      "default": "<p>Disclaimer: While Versalie strives to keep the information in our Menopause Care Directory accurate and up to date, we recommend that you verify the details directly on the providers' official websites for the most current information. This ensures you have the latest and most accurate data to make informed decisions about your healthcare.</p><p>Last Updated: 4/14/25</p>"
+    },
+    {
+      "type": "text",
+      "id": "no_results_message",
+      "label": "t:sections.care_directory.settings.no_results_message.label",
+      "default": "No results were found."
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.care_directory.presets.name"
+    }
+  ]
+}
+{% endschema %}

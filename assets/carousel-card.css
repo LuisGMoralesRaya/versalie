@@ -1,0 +1,95 @@
+.eyebrow-text {
+  color: #3A01DC;
+  font-size: 14px;
+  padding-bottom: 20px;
+  display: block;
+}
+
+.tabbed-collection .info-wrapper {
+  border-top: none !important;
+  background: white !important;
+}
+
+.tabbed-collection_wrapper {
+  max-width: 95vw !important;
+}
+
+.tabbed-collection .card {
+  border: 1px solid #CDCDC9;
+}
+
+.tabbed-collection .button--primary {
+  background: white;
+  color: black;
+  font-size: 14px;
+}
+
+@media screen and (min-width: 750px) {
+  .tabbed-collection .h5 a {
+    font-size: 18px !important;
+    line-height: 25px !important;
+  }
+}
+
+.tabbed-collection .caption-with-letter-spacing {
+  color: #6F264F !important;
+}
+
+
+@media screen and (max-width: 749px) {
+
+  .tabbed-collection .h5 a {
+    font-size: 16px !important;
+    font-size: 22.4px !important;
+  }
+
+  .plp-atb {
+    padding: 0 10px;
+  }
+
+  .tabbed-collection_wrapper .button {
+    font-weight: 700 !important;
+  }
+
+  .tabbed-collection .card-information {
+    flex-direction: column;
+    display: flex;
+    padding-top: 10px;
+    align-items: flex-start;
+    align-content: flex-start;
+  }
+}
+
+
+.tabbed-collection .card__badge {
+  justify-self: flex-start !important;
+  font-size: 12px !important;
+}
+
+.tabbed-collection .card__badge span {
+  padding: .6rem 1rem !important;
+  font-size: 12px !important;
+}
+
+.tabbed-collection .card .media {
+  padding: 0;
+}
+
+.tabbed-collection .card__information {
+  display: flex;
+  flex-direction: column;
+}
+
+.tabbed-collection .card-information {
+  align-self: flex-end;
+  margin-top: auto;
+}
+
+.tabbed-collection .bv_stars_svg_no_wrap svg {
+  transform: scale(0.675) !important;
+  margin-right: -3.5px !important;
+}
+
+.tabbed-collection .bv_text {
+  font-size: 12px !important;
+}

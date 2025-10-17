@@ -1,0 +1,193 @@
+{% comment %}
+  Renders search filters automatically from Search & Discovery settings
+
+  Accepts:
+  - results: {Object} Search object
+
+  Usage:
+  {% render 'facets-search', results: search %}
+{% endcomment %}
+<div class="search-results__mobile-container">
+  <div class="search-results__mobile-content">
+    <div class="search-results__mobile-header">
+      <h3>
+        <img
+          src="{{ 'icon-filter.svg' | asset_url }}"
+          alt=""
+          aria-hidden="true"
+          class="icon-minus"
+          width="12.5"
+          height="10"
+        >
+        {{ 'templates.search.facets.title' | t }}
+      </h3>
+      <button type="button" class="search-results__mobile-close" id="mobileFiltersClose">
+        {% render 'icon-close' %}
+      </button>
+    </div>
+
+    {%- if search.terms -%}
+      <input type="hidden" name="q" value="{{ search.terms | escape }}">
+      <input name="options[prefix]" type="hidden" value="last">
+    {%- endif -%}
+
+    <div class="search-results__mobile-sorting">
+      <h4 class="search-results__filters-title">{{ 'templates.search.facets.sort' | t }}</h4>
+
+      {%- assign sort_by = search.sort_by | default: search.default_sort_by -%}
+      {%- for option in search.sort_options -%}
+        <label class="search-results__filters-item{% if option.value == sort_by %} active{% endif %}">
+          <input
+            type="radio"
+            name="sort_by"
+            value="{{ option.value | escape }}"
+            {% if option.value == sort_by %}
+              checked
+            {% endif %}
+          >
+          <div class="search-results__filters-checkbox{% if option.value == sort_by %} checked{% endif %}"></div>
+          {{ option.name | escape }}
+        </label>
+      {%- endfor -%}
+    </div>
+
+    <div class="search-results__filters-wrapper">
+      <h4 class="search-results__filters-title">{{ 'templates.search.content_type.title' | t }}</h4>
+
+      <label
+        class="search-results__filters-item{% if request.params.type == blank or request.params.type == '' %} active{% endif %}"
+        data-filter-type="content-type"
+      >
+        <input
+          type="radio"
+          name="type"
+          value=""
+          {% if request.params.type == blank or request.params.type == '' %}
+            checked
+          {% endif %}
+        >
+        <div
+          class="search-results__filters-checkbox{% if request.params.type == blank or request.params.type == '' %} checked{% endif %}"
+        ></div>
+        {{ 'templates.search.facets.all' | t }}
+      </label>
+
+      <label
+        class="search-results__filters-item{% if request.params.type == 'product' %} active{% endif %}"
+        data-filter-type="content-type"
+      >
+        <input
+          type="radio"
+          name="type"
+          value="product"
+          {% if request.params.type == 'product' %}
+            checked
+          {% endif %}
+        >
+        <div class="search-results__filters-checkbox{% if request.params.type == 'product' %} checked{% endif %}"></div>
+        {{ 'templates.search.facets.products' | t }}
+      </label>
+
+      <label
+        class="search-results__filters-item{% if request.params.type == 'article' %} active{% endif %}"
+        data-filter-type="content-type"
+      >
+        <input
+          type="radio"
+          name="type"
+          value="article"
+          {% if request.params.type == 'article' %}
+            checked
+          {% endif %}
+        >
+        <div class="search-results__filters-checkbox{% if request.params.type == 'article' %} checked{% endif %}"></div>
+        {{ 'templates.search.facets.articles' | t }}
+      </label>
+    </div>
+
+    {%- for filter in results.filters -%}
+      <div class="search-results__filters-wrapper">
+        <h4 class="search-results__filters-title">{{ filter.label }}</h4>
+
+        {%- case filter.type -%}
+          {%- when 'boolean', 'list' -%}
+            {%- assign sorted_values = filter.values | sort: 'label' -%}
+
+            {%- for value in sorted_values -%}
+              {%- unless value.label contains 'tomsProductSku:' -%}
+                {%- assign should_be_disabled = false -%}
+                {%- if value.count == 0 and value.active == false -%}
+                  {%- assign should_be_disabled = true -%}
+                {%- endif -%}
+
+                <label class="search-results__filters-item{% if value.active %} active{% endif %}{% if should_be_disabled %} disabled{% endif %}">
+                  <input
+                    type="checkbox"
+                    name="{{ value.param_name }}"
+                    value="{{ value.value }}"
+                    {% if value.active %}
+                      checked
+                    {% endif %}
+                    {% if should_be_disabled %}
+                      disabled
+                    {% endif %}
+                  >
+                  <div
+                    class="search-results__filters-checkbox{% if value.active %} checked{% endif %}{% if should_be_disabled %} disabled{% endif %}"
+                  ></div>
+                  <div class="search-results__filters-group">
+                    <span>{{ value.label }}</span>
+                    <span class="search-results__filters-count">({{ value.count }})</span>
+                  </div>
+                </label>
+              {%- endunless -%}
+            {%- endfor -%}
+        {%- endcase -%}
+      </div>
+    {%- endfor -%}
+  </div>
+  <div class="search-results__mobile-footer">
+    <div class="search-results__mobile-pills">
+      {%- if request.params.type and request.params.type != '' -%}
+        <facet-remove>
+          <a
+            href="{{ request.path }}?q={{ search.terms | url_encode }}&options%5Bprefix%5D=last"
+            class="search-results__pill"
+          >
+            <span class="search-results__pill-text">
+              {{ 'templates.search.facets.content' | t }}
+              {%- if request.params.type == 'product' -%}
+                {{ 'templates.search.facets.products' | t }}
+              {%- elsif request.params.type == 'article' -%}
+                {{ 'templates.search.facets.articles' | t }}
+              {%- endif -%}
+            </span>
+            <span class="search-results__pill-remove">✕</span>
+          </a>
+        </facet-remove>
+      {%- endif -%}
+
+      {%- for filter in results.filters -%}
+        {%- for value in filter.active_values -%}
+          {%- unless value.label contains 'tomsProductSku:' -%}
+            <facet-remove>
+              <a href="{{ value.url_to_remove }}" class="search-results__pill">
+                <span class="search-results__pill-text">{{ filter.label }}: {{ value.label }}</span>
+                <span class="search-results__pill-remove">✕</span>
+              </a>
+            </facet-remove>
+          {%- endunless -%}
+        {%- endfor -%}
+      {%- endfor -%}
+    </div>
+
+    <div class="search-results__mobile-buttons">
+      <button type="button" class="mobile-filters-footer__clear" id="mobileClearAllFilters">
+        {{ 'templates.search.facets.clear' | t }}
+      </button>
+      <button type="button" class="mobile-filters-footer__apply" id="mobileShowResults">
+        {{ 'templates.search.facets.show' | t }}
+      </button>
+    </div>
+  </div>
+</div>

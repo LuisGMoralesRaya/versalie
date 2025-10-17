@@ -1,0 +1,114 @@
+{% comment %}
+  Renders facets (filtering and sorting)
+
+  Accepts:
+  - results: {Object} Collection or Search object
+  - enable_filtering: {Boolean} Show filtering when true
+  - enable_sorting: {Boolean} Show sorting when true
+  - filter_type: {String} Type of filter
+  - paginate: {Object}
+
+  Usage:
+  {% render 'facets', results: collection, enable_filtering: true, enable_sorting: true, filter_type: 'vertical', paginate: paginate %}
+{% endcomment %}
+
+{{ 'component-show-more.css' | asset_url | stylesheet_tag }}
+{{ 'component-swatch-input.css' | asset_url | stylesheet_tag }}
+{{ 'component-swatch.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign sort_by = results.sort_by | default: results.default_sort_by
+  assign total_active_values = 0
+  assign default_presentation = 'text'
+  if results.url
+    assign results_url = results.url
+  else
+    assign terms = results.terms | escape
+    assign results_url = '?q=' | append: terms | append: '&options%5Bprefix%5D=last&sort_by=' | append: sort_by
+  endif
+-%}
+
+{% assign facets = collection.metafields.custom.subcategories.value | downcase %}
+
+
+<!-- Category Links -->
+  {% if collection.title contains "Menopause Products" %}
+
+    <div class="facets-container">
+      <div class="facet-filters">
+        
+        <h4 class="facet-title">CATEGORY</h4>
+        {% for link in linklists.shop.links -%}
+          {% assign filter_handle = filter_value.label | downcase %}
+
+                <a class="facet-filters__item" href="{{ link.url }}">
+                  {{ link.title }} ({{ link.object.all_products_count }})
+                </a>
+
+        {%- endfor -%}
+      </div>
+    </div>
+  {% endif %}
+
+
+{% for filter in collection.filters %}
+  {% if filter.label contains "Symptom" %}
+    {% unless collection.title contains "Menopause Products" %}
+    <div class="facets-container">
+      <div class="facet-filters">
+        
+        <h4 class="facet-title">{{ filter.label }}</h4>
+        {%- for filter_value in filter.values -%}
+          
+          {% assign filter_handle = filter_value.label | downcase %}
+          
+          {% if facets contains filter_handle %}
+              {% if filter_value.active %}
+                <a class="facet-filters__item active" href="{{ filter_value.url_to_remove }}">
+                  <div class="facet-checkbox active"></div>
+                  {{ filter_value.label | remove: "supports: "}} ({{ filter_value.count }})
+                </a>
+              {% else %}
+                <a class="facet-filters__item" href="{{ filter_value.url_to_add }}">
+                  <div class="facet-checkbox"></div>
+                  {{ filter_value.label | remove: "supports: "}} ({{ filter_value.count }})
+                </a>
+            {% endif %}
+          {% endif %}
+        {%- endfor -%}
+      </div>
+    </div>
+    {% endunless %}
+  {% else %}
+    <div class="facets-container">
+      <div class="facet-filters">
+        
+        <h4 class="facet-title">{{ filter.label }}</h4>
+        {%- for filter_value in filter.values -%}
+              {% if filter_value.active %}
+                <a class="facet-filters__item active" href="{{ filter_value.url_to_remove }}">
+                  <div class="facet-checkbox active"></div>
+                  {{ filter_value.label | remove: "supports: "}} ({{ filter_value.count }})
+                </a>
+              {% else %}
+                <a class="facet-filters__item" href="{{ filter_value.url_to_add }}">
+                  <div class="facet-checkbox"></div>
+                  {{ filter_value.label | remove: "supports: "}} ({{ filter_value.count }})
+                </a>
+            {% endif %}
+        {%- endfor -%}
+      </div>
+    </div>
+  {% endif %}
+{% endfor %}
+
+<div class="view-results-mobile">
+  <p class="results-btn" onclick="toggleDrawer()">
+    SHOW RESULTS
+  </p>
+  <a href="{{ collection.url }}">CLEAR FILTERS</a>
+</div>
+
+  
+
+

@@ -1,0 +1,115 @@
+{% comment %}
+  Includes any production environment custom scripts including hotjar, pricespider, conductrics, yieldify, etc. to include in the document header.
+
+  Usage:
+  {% render 'theme-scripts-header-include-production' %}
+{% endcomment %}
+
+<meta name="appID" content="APP000300000304">
+
+<script type="text/javascript">
+  function OptanonWrapper() {
+    // console.log('OptanonWrapper function executed.');
+    let consents = OnetrustActiveGroups || '';
+    // console.log('Initial consents:', OnetrustActiveGroups);
+    if (consents.includes('C2')) {
+      console.log('C2 consent granted. Injecting Microsoft Clarity script.');
+      {% comment %}
+       # CLARITY REMOVED DUE TO PRIVACY CONCERNS #
+      (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;t.id="c3c825cc-2c0b-4fa5-b831-b1b539c31c5d"
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+      })(window, document, "clarity", "script", "kfpnttq7sn");
+      {% endcomment %}
+    }
+  }
+</script>
+
+<!-- Conductrics -->
+<script
+  src="https://jnj.cdn-v3.conductrics.net/ac-oZWrTRbkcZ/v3/agent-api/js/f-wuTzNYFydE/dt-07cDLuviFocVflZkOJLnIaqoh5kcE3?apikey=api-BIxMVRkTyYTpamDJBdXR"
+></script>
+
+{% comment %}
+  <!-- OneTrust Cookie Consent Notice -->
+  {% unless request.design_mode %}
+    <script
+      src="https://cdn.cookielaw.org/scripttemplates/otSDKStub.js"
+      data-document-language="true"
+      type="text/javascript"
+      charset="UTF-8"
+      data-domain-script="01903b03-5c3c-79f1-a658-ca64a50a91bc"
+    ></script>
+
+    <script type="text/javascript">
+      function OptanonWrapper() {
+         // Assign OnetrustActiveGroups to custom variable
+        function otGetInitialGrps(){
+            OptanonWrapperCount = '';
+            otIniGrps =  OnetrustActiveGroups ?? [];
+            console.log("otGetInitialGrps", otIniGrps)
+        }
+        // Get initial OnetrustActiveGroups ids
+        if(typeof OptanonWrapperCount == "undefined"){
+            otGetInitialGrps();
+        }
+        // Detect the new allowed classes
+        let consents = OnetrustActiveGroups;
+        // Change a variable in the session storage which can be read by the child frame
+        sessionStorage.setItem('consents', consents);
+        // Shopify.analytics.publish('consent_change', consents);
+      }
+    </script>
+  {% endunless %}
+{% endcomment %}
+
+<!-- Yieldify -->
+{% comment %}
+  Need to add consent check to determine which consent is required to inject Yieldify
+{% endcomment %}
+<script>
+  (function (c, b, h) {
+    try {
+      var d = "scroll mousedown mousemove click keydown touchstart".split(" "),
+        e = function () {
+          var a = b.createElement("script");
+          a.src = h;
+          a.async = !0;
+          b.getElementsByTagName("head")[0].appendChild(a);
+        };
+      if (/_yi=/.test(b.cookie)) e();
+      else {
+        var l = function (a, f) {
+            a.forEach(function (k) {
+              return c.removeEventListener(k, f);
+            });
+          },
+          g = function (a) {
+            if (!a || a.isTrusted)
+              try {
+                e(), l(d, g);
+              } catch (f) {}
+          };
+        d.forEach(function (a) {
+          return c.addEventListener(a, g);
+        });
+      }
+    } catch (a) {}
+  })(
+    window,
+    document,
+    "https://td.yieldify.com/yieldify/code.js?w_uuid\x3d5a66aeb2-07f7-48ae-adba-d5d1d66c4e61\x26k\x3d1"
+  );
+</script>
+
+{% comment %}
+  <!-- Clarity -->
+  <script type="text/plain" class="C2">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "kfpnttq7sn");
+  </script>
+{% endcomment %}

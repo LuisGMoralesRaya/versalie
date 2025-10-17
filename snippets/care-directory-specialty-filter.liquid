@@ -1,0 +1,143 @@
+{% comment %}
+  /* SNIPPET: care-directory-specialty-filter.liquid
+  /* Use: {% render 'care-directory-specialty-filter',
+  /*    active_specialties: active_specialties,
+  /*    active_treatments: active_treatments,
+  /*    active_payments: active_payments,
+  /*    active_benefits: active_benefits,
+  /*    path_parts: path_parts
+  /*  %}
+{% endcomment %}
+
+{% assign processed_specialties = '' %}
+{% assign unique_specialties = '' %}
+
+<ul class="care-directory__specialties-list">
+  {% for service in metaobjects.care_service.values %}
+    {% if service.specialty.value %}
+      {% for specialty in service.specialty.value %}
+        {% assign specialty_handle = specialty.name | handleize %}
+
+        {% unless processed_specialties contains specialty_handle %}
+          {% assign processed_specialties = processed_specialties | append: specialty_handle | append: ',' %}
+
+          {% assign unique_specialties = unique_specialties
+            | append: specialty_handle
+            | append: '::'
+            | append: specialty.name
+            | append: ','
+          %}
+        {% endunless %}
+      {% endfor %}
+    {% endif %}
+  {% endfor %}
+
+  {% assign unique_specialties_array = unique_specialties | split: ',' %}
+
+  {% for specialty_item in unique_specialties_array %}
+    {% if specialty_item != '' %}
+      {% assign specialty_parts = specialty_item | split: '::' %}
+      {% if specialty_parts.size >= 2 %}
+        {% assign specialty_handle = specialty_parts[0] %}
+        {% assign specialty_name = specialty_parts[1] %}
+
+        {% assign is_active = false %}
+        {% if active_specialties contains specialty_handle %}
+          {% assign is_active = true %}
+        {% endif %}
+
+        {% capture filter_url %}{% endcapture %}
+
+        {% if is_active %}
+          {% capture new_url %}/pages/versalie-care-directory{% endcapture %}
+          {% assign has_filter = false %}
+
+          {% for active_specialty in active_specialties %}
+            {% unless active_specialty == specialty_handle %}
+              {% if has_filter %}
+                {% assign new_url = new_url | append: '&' %}
+              {% else %}
+                {% assign new_url = new_url | append: '/' %}
+                {% assign has_filter = true %}
+              {% endif %}
+              {% assign new_url = new_url | append: 'specialty=' | append: active_specialty %}
+            {% endunless %}
+          {% endfor %}
+
+          {% for active_treatment in active_treatments %}
+            {% if has_filter %}
+              {% assign new_url = new_url | append: '&' %}
+            {% else %}
+              {% assign new_url = new_url | append: '/' %}
+              {% assign has_filter = true %}
+            {% endif %}
+            {% assign new_url = new_url | append: 'treatment=' | append: active_treatment %}
+          {% endfor %}
+
+          {% for active_payment in active_payments %}
+            {% if has_filter %}
+              {% assign new_url = new_url | append: '&' %}
+            {% else %}
+              {% assign new_url = new_url | append: '/' %}
+              {% assign has_filter = true %}
+            {% endif %}
+            {% assign new_url = new_url | append: 'payment=' | append: active_payment %}
+          {% endfor %}
+
+          {% for active_benefit in active_benefits %}
+            {% if has_filter %}
+              {% assign new_url = new_url | append: '&' %}
+            {% else %}
+              {% assign new_url = new_url | append: '/' %}
+              {% assign has_filter = true %}
+            {% endif %}
+            {% assign new_url = new_url | append: 'benefit=' | append: active_benefit %}
+          {% endfor %}
+
+          {% assign filter_url = new_url %}
+        {% else %}
+          {% if path_parts.size > 1 and path_parts[1] != '' %}
+            {% capture filter_url %}/pages/versalie-care-directory/{{ path_parts[1] }}&specialty={{ specialty_handle }}{% endcapture %}
+          {% else %}
+            {% capture filter_url %}/pages/versalie-care-directory/specialty={{ specialty_handle }}{% endcapture %}
+          {% endif %}
+        {% endif %}
+
+        {% assign icon_found = false %}
+        {% assign icon_url = '' %}
+
+        {% for service in metaobjects.care_service.values %}
+          {% if service.specialty.value %}
+            {% for spec in service.specialty.value %}
+              {% if spec.name == specialty_name and spec.icon %}
+                {% assign icon_found = true %}
+                {% assign icon_object = spec.icon.value %}
+                {% assign icon_url = icon_object | img_url %}
+                {% break %}
+              {% endif %}
+            {% endfor %}
+          {% endif %}
+          {% if icon_found %}
+            {% break %}
+          {% endif %}
+        {% endfor %}
+
+        <li class="care-directory__specialties-item {% if is_active %}active{% endif %}">
+          <a href="{{ filter_url }}" class="care-directory__specialties-link">
+            {% if icon_found %}
+              <div class="care-directory__specialties-image-wrapper">
+                <img
+                  src="{{ icon_url }}"
+                  alt="{{ icon_object.alt | default: specialty_name | escape }}"
+                  width="48"
+                  height="48"
+                >
+              </div>
+            {% endif %}
+            <h5 class="care-directory__specialties-name">{{ specialty_name }}</h5>
+          </a>
+        </li>
+      {% endif %}
+    {% endif %}
+  {% endfor %}
+</ul>

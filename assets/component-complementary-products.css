@@ -1,0 +1,199 @@
+.complementary-products {
+  display: block;
+  position: relative;
+  width: 100%;
+  padding: 0 0 0 0 !important;
+  margin: 1.5rem 0 0 0;
+}
+
+@media screen and (max-width: 749px) {
+  .complementary-products {
+    padding: 40px 0 0 0 !important;
+  }
+}
+
+.complementary-products__title {
+  font-family: var(--font-body-family);
+  font-size: 18px;
+  font-weight: 700;
+  margin: 0 0 15px;
+  border-top: 1px solid rgb(209, 209, 209);
+  padding-top: 20px;
+}
+
+.complementary-products__item {
+  display: flex;
+  align-items: center;
+  padding: 16px 16px 16px 0;
+  border: 1px solid #E8E8E8;
+  box-sizing: border-box;
+}
+
+@media screen and (max-width: 1200px) {
+  .complementary-products__item {
+    align-items: flex-start;
+  }
+}
+
+.complementary-products__image-wrapper {
+  flex: 0 0 140px;
+  max-width: 140px;
+  display: flex;
+  align-items: center;
+}
+
+@media screen and (max-width: 1024px) {
+  .complementary-products__image-wrapper {
+    max-width: 80px;
+    padding: 0 8px;
+  }
+}
+
+.complementary-products__image {
+  display: block;
+  width: 140px;
+  height: auto;
+}
+
+@media screen and (max-width: 1024px) {
+  .complementary-products__image {
+    width: 80px;
+    height: auto;
+  }
+}
+
+.complementary-products__content-wrapper {
+  flex: 1 1 auto;
+  overflow: hidden;
+  padding-right: 8px;
+}
+
+@media screen and (max-width: 1024px) {
+  .complementary-products__content-wrapper {
+    justify-content: flex-start;
+    padding-right: 8px;
+  }
+}
+
+.complementary-products__brand {
+  font-size: 14px;
+  text-transform: uppercase;
+  color: #3a01dc;
+  margin: 0 0 4px;
+}
+
+.complementary-products__product-title-link {
+  text-decoration: none;
+}
+
+.complementary-products__product-title {
+  font-family: var(--font-body-family);
+  font-size: 18px;
+  margin: 0 0 8px;
+  line-height: 25.2px;
+}
+
+.complementary-products__tagline {
+  font-size: 14px;
+  margin: 0 0 12px;
+  line-height: 140%;
+}
+
+.complementary-products__price {
+  font-size: 16px;
+  font-weight: 700;
+  margin: 0;
+  line-height: 1;
+}
+
+.complementary-products__button-wrapper {
+  flex: 0 0 72px;
+  align-self: flex-end;
+}
+
+@media screen and (max-width: 1024px) {
+  .complementary-products__button-wrapper {
+    flex: 0 0 51.5px;
+    align-self: flex-start;
+  }
+}
+
+.complementary-products__button-wrapper .plp-atb {
+  padding: 0;
+}
+
+.complementary-products .plp-atb .product-form__submit-wrapper .button {
+  min-width: auto;
+  background-color: #ffffff;
+  padding: 0;
+}
+
+.complementary-products .plp-atb .product-form__submit-wrapper .button span {
+  color: #000000;
+  display: flex;
+  gap: 8px;
+}
+
+@media screen and (max-width: 1024px) {
+  .complementary-products .plp-atb .product-form__submit-wrapper .button span {
+    gap: 4px;
+  }
+}
+
+.complementary-products .plp-atb .product-form__submit-wrapper .button span svg {
+  width: 14px;
+}
+
+@media screen and (max-width: 1024px) {
+  .complementary-products .plp-atb .product-form__submit-wrapper .button span svg {
+    width: 12px;
+  }
+}
+
+.complementary-products [slot="container-end"] {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 12px;
+  gap: 24px;
+}
+
+@media screen and (max-width: 749px) {
+  .complementary-products [slot="container-end"] {
+    gap: 20px;
+  }
+}
+
+.complementary-products [slot="container-end"] [role="button"] {
+  background-color: #1B1B1B;
+  width: 32px;
+  height: 32px;
+  border-radius: 32px;
+  align-items: center;
+  justify-content: center;
+  display: flex;
+  cursor: pointer;
+  position: static;
+  opacity: 1;
+  margin: 0;
+}
+
+.complementary-products [slot="container-end"] [role="button"] svg {
+  width: auto;
+  height: auto;
+}
+
+.complementary-products [slot="container-end"] [role="button"]:after {
+  display: none;
+}
+
+.complementary-products [slot="container-end"] [role="button"].swiper-button-disabled {
+  background-color: #767676;
+  cursor: default;
+}
+
+.complementary-products .swiper-pagination {
+  font-size: 14px;
+  position: static;
+  width: auto;
+}

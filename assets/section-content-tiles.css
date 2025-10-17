@@ -1,0 +1,174 @@
+@media screen and (max-width: 989px) {
+  .mobile-padding {
+    padding-right: 20px !important;
+    padding-left: 20px !important;
+  }
+}
+
+.content-tiles .rich-text__wrapper {
+  display: flex;
+}
+
+.content-tiles .multicolumn-card__info {
+  padding: 0;
+}
+
+.content-tiles h3 {
+  font-size: 23px;
+  margin: 10px 0;
+}
+
+.content-tiles h2 {
+  font-size: 52px;
+  line-height: 120%;
+  margin-top: 0;
+}
+
+.content-tiles .rte p {
+  font-size: 16px;
+}
+
+.content-tiles ul {
+  margin: 0;
+  margin-bottom: 10px;
+}
+
+@media screen and (max-width: 749px) {
+  .content-tiles h2 {
+    font-size: 32px;
+    margin-bottom: 15px;
+  }
+
+  .content-tiles .button-mobile {
+    margin-top: 48px;
+  }
+
+  .content-tiles .image-with-text__content {
+    padding-left: 0;
+  }
+
+  .content-tiles .gradient {
+    padding-top: 15px !important;
+  }
+
+  .columns_content {
+    margin-bottom: 10px !important;
+  }
+
+  .content-banner-wrapper {
+    padding-bottom: 20px !important;
+  }
+
+  .columns_content .rte p {
+    margin-top: 10px !important;
+  }
+
+  .columns_content .rich-text__blocks {
+    width: 100%;
+    padding: 0 20px;
+  }
+
+  .content-tiles .button-mobile .button {
+    width: 100%;
+    margin-top: 0;
+  }
+
+  .content-tiles .button-mobile {
+    margin-top: 20px;
+  }
+
+  #desktop-image-text {
+    display: none;
+  }
+}
+
+@media screen and (min-width: 750px) {
+  .content-tiles .image-with-text__content {
+    padding-right: 3rem;
+    padding-left: 0;
+  }
+
+  .columns_content h2 {
+    margin-bottom: 12px;
+  }
+
+  .columns_content {
+    margin-bottom: 10px !important;
+  }
+
+  .columns_content .button {
+    margin-top: 0 !important;
+  }
+
+  .slider__slide:first-child {
+    margin-left: 0 !important;
+    scroll-margin-left: 0 !important;
+  }
+
+  #mobile-image-text {
+    display: none;
+  }
+}
+
+/* Swiper Styles */
+
+@media screen and (max-width: 749px) {
+  .content-titles__carousel {
+    padding: 0 20px;
+  }
+}
+
+swiper-container.content-titles__carousel swiper-slide {
+  height: auto;
+}
+
+swiper-container.content-titles__carousel::part(scrollbar) {
+  width: calc(100%);
+  margin: 42px auto 0;
+  height: 5px;
+  position: relative;
+  left: 0;
+  right: 0;
+}
+
+swiper-container.content-titles__carousel {
+  --swiper-scrollbar-drag-bg-color: #000000;
+  --swiper-scrollbar-border-radius: 0px;
+}
+
+.content-titles__carousel div[slot="container-start"] {
+  display: flex;
+  align-items: center;
+  justify-content: end;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+@media screen and (max-width: 1024px) {
+  .content-titles__carousel div[slot="container-start"] {
+    padding-right: 60px;
+    display: none;
+  }
+}
+
+.content-titles__carousel div[slot="container-start"] div[role="button"] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #1B1B1B;
+  width: 40px;
+  height: 40px;
+  border-radius: 40px;
+  cursor: pointer;
+  position: static;
+  margin-top: 0;
+}
+
+.content-titles__carousel div[slot="container-start"] div[role="button"]:after {
+  display: none;
+}
+
+.content-titles__carousel div[slot="container-start"] div[role="button"].swiper-button-disabled {
+  opacity: .5;
+  cursor: default;
+}

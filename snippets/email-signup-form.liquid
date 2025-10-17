@@ -1,0 +1,283 @@
+<script>
+  let emailSignupFormPromise = new Promise((resolve) => {
+    const selector = '[data-block-id="{{ block_id }}"] #app-embed';
+    if (document.querySelector(selector)) {
+      return resolve(document.querySelector(selector));
+    }
+    const observer = new MutationObserver(() => {
+      if (document.querySelector(selector)) {
+        resolve(document.querySelector(selector));
+        observer.disconnect();
+      }
+    });
+    observer.observe(document.body, {
+      subtree: true,
+      childList: true,
+    });
+  });
+  emailSignupFormPromise.then(() => {
+    const formEmbed = document.querySelector('[data-block-id="{{ block_id }}"] #app-embed');
+    /* ==== SHADOW ROOT STYLES ==== */
+    const style = document.createElement('style');
+    style.innerHTML = `
+      :host{
+        --button-border-radius: 0px;
+        --form-field-border-radius: 0px;
+        --forms-body-font: var(--font-body-family);
+        --forms-heading-font: var(--font-heading-family);
+        --text-body: rgb(var(--color-foreground));
+        --text-heading: #4e5458;
+      }
+      section._formHeader_cit2d_24 {
+        margin: 32px 0 16px !important;
+      }
+      section._formHeader_cit2d_24 h2 {
+        font-family: var(--forms-heading-font);
+        font-size: 32px;
+        font-weight: 400;
+        line-height: 1;
+        margin: 0 0 8px;
+      }
+      section._formHeader_cit2d_24 p {
+        font-size: 16px;
+        line-height: 1.4;
+      }
+      form {
+        gap: 16px !important;
+      }
+      form > div {
+        border: 1px solid #767676;
+        border-radius: 32px;
+      }
+      form > div[class*="_withError_"] {
+        border: 1px solid #e02229;
+        border-radius: 32px;
+      }
+      form > div input#email {
+        transition: box-shadow var(--duration-short) ease;
+        background-color: transparent;
+        color: rgb(255,255,255);
+        padding: 0 0 0 2rem;
+        height: 4.5rem;
+        width: calc(100% - 4.4rem);
+      }
+      form > div input#email:focus {
+        outline: none;
+        box-shadow: 0 0 0 0 rgba(0, 0, 0, 0.5);
+      }
+      form > div input#email::placeholder {
+        opacity: 0;
+      }
+      form > div input#email:not(:placeholder-shown) ~ #label-email {
+        transform: translateY(-1.5em) scale(0.85);
+        background-color: #1b1b1b;
+        width: auto;
+      }
+      form div[class*="_withError_"] input#email {
+        box-shadow: none;
+      }
+      form > div #label-email {
+        color: #ffffff;
+        font-size: 16px;
+        display: flex;
+        padding-left: 1rem;
+        top: 16px !important;
+      }
+      form > div button {
+        align-items: center !important;
+        background-color: transparent !important;
+        position: absolute !important;
+        right: 0 !important;
+        padding: 18px !important;
+      }
+      form > div button[disabled] {
+        color: #707070 !important;
+      }
+      [class*="_checkboxFieldSet_"]:first-of-type label[class*="_checkboxField_"] {
+        display: flex;
+        justify-content: center;
+      }
+      [class*="_checkboxFieldSet_"]:not(:first-of-type) label[class*="_checkboxField_"] {
+        align-items: flex-start;
+      }
+      label input[type="checkbox"] {
+        accent-color: #00498d !important;
+      }
+      label input[type="radio"] {
+        transform: translateY(5px) !important;
+        accent-color: #00498d !important;
+      }
+
+
+      legend {
+        color: var(--text-body) !important;
+      }
+      input[type="radio"],
+      input[type="checkbox"] {
+        width: 19px;
+        height: 19px;
+      }
+      .hidden {
+        display: none;
+      }
+      .flex-display {
+        display: flex !important;
+      }
+      .space-between {
+        justify-content: space-between !important;
+      }
+      .form_container:focus-within #label-email {
+        transform: translateY(-1.5em) scale(0.85);
+        background-color: #1b1b1b;
+        width: auto;
+      }
+      label span {
+        font-size: 14px !important;
+        margin-left: 5px !important;
+      }
+      form > div > p {
+        font-size: 14px !important;
+        line-height: 160% !important;
+      }
+      [data-current-step="success"] section[data-sizing="form-wrapper"] > div:last-of-type {
+        background: #dee6ef !important;
+        padding: 2rem 3rem !important;
+        margin-top: 3rem !important;
+      }
+      a.external-link {
+        display: inline-flex;
+        position: relative;
+        text-decoration: underline;
+      }
+      a.external-link:hover {
+        text-decoration: underline;
+      }
+      a.external-link:active {
+        text-decoration: none;
+      }
+      a.external-link:after {
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='11' viewBox='0 0 10 11' fill='none'%3E%3Cpath d='M7.24225 7.83252V10.3687H1V3.74658H3.22648' stroke='%23535353' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M8.3038 5.66835L8.30314 2.38384L5.20947 2.38525' stroke='%23535353' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M8.21984 2.49517L3.48804 7.51562' stroke='%23535353' stroke-linecap='round'/%3E%3C/svg%3E");
+        background-position: top;
+        background-repeat: no-repeat;
+        background-size: contain;
+        content: '';
+        display: inline-block;
+        height: auto;
+        margin-left: 0.25rem;
+        width: 0.75rem;
+      }
+      [data-current-step="success"] section[data-sizing="form-wrapper"] > div:last-of-type {
+        background: transparent!important;
+      }
+      `;
+    formEmbed.shadowRoot.appendChild(style);
+    /* Visual style updates */
+    const rootEmbed = formEmbed.shadowRoot.querySelector('#app-embed');
+    const headerElem = rootEmbed.querySelector('h2');
+    headerElem.className = '';
+    headerElem.classList.add('footer-block__heading');
+    /* === LOGIC CUSTOMIZATIONS ==== */
+    const form = formEmbed.shadowRoot.querySelector('form');
+    const formElemEmailAddressInput = form.querySelector('input#email');
+    const formElemNvwaResidency = form.querySelector('fieldset[name="custom#nvwa_residency"]');
+    const formElemChdCollectionConsent = form.querySelector(
+      'fieldset[name="custom#consumer_health_data_collection_consent"]'
+    );
+    const formElemChdSharingConsent = form.querySelector(
+      'fieldset[name="custom#consumer_health_data_sharing_consent"]'
+    );
+    const formElemChdMediaConsent = form.querySelector('fieldset[name="custom#consumer_health_data_media_consent"]');
+    const formElemSubscriberKey = form.querySelector('div:has(> input[id="custom#subscriber_key"])');
+    const formElemNvwaResidencyInput = formElemNvwaResidency.querySelector('input');
+    const formElemChdCollectionConsentInput = formElemChdCollectionConsent.querySelector('input');
+    const formElemChdSharingConsentInput = formElemChdSharingConsent.querySelector('input');
+    const formElemChdMediaConsentInput = formElemChdMediaConsent.querySelector('input');
+    const formElemSubscriberKeyInput = formElemSubscriberKey.querySelector('input');
+    const formElemSubmit = form.querySelector('button[type="submit"]');
+    /* Disable the form submit by default. */
+    const buttonSvg = `<svg width="14" height="15" viewBox="0 0 14 15" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M1 7.38307L12.9944 7.38307M12.9944 7.38307L7.23709 13.5317M12.9944 7.38307L7.23709 1.50174" stroke="white" stroke-width="1.3" stroke-linecap="square" stroke-linejoin="bevel"/>
+          </svg>`;
+    formElemSubmit.innerHTML = buttonSvg;
+    formElemSubmit.disabled = true;
+    /* Hide the legend elements */
+    formElemNvwaResidency.querySelector('legend').classList.add('hidden');
+    formElemChdCollectionConsent.querySelector('legend').classList.add('hidden');
+    formElemChdSharingConsent.querySelector('legend').classList.add('hidden');
+    formElemChdMediaConsent.querySelector('legend').classList.add('hidden');
+    /* Hide the Consumer Healthcare Data Consent input elements */
+    formElemChdCollectionConsent.classList.add('hidden');
+    formElemChdSharingConsent.classList.add('hidden');
+    formElemChdMediaConsent.classList.add('hidden');
+    /* Hide the subscriber key element */
+    formElemSubscriberKey.style.display = 'none';
+    /* Add links in the consent notices */
+    [formElemChdCollectionConsent, formElemChdSharingConsent, formElemChdMediaConsent].forEach((elem) => {
+      const spanElem = elem.querySelector('span');
+      spanElem.innerHTML = spanElem.innerHTML.replace(
+        /Privacy Policy/g,
+        '<a href="https://www.kenvue.com/privacy-policy/us" class="external-link" target="_blank">Privacy Policy</a>'
+      );
+      spanElem.innerHTML = spanElem.innerHTML.replace(
+        /CHD Privacy Notice/g,
+        '<a href="https://www.kenvue.com/privacy-policy/us#consumer-health-data" class="external-link" target="_blank">CHD Privacy Notice</a>'
+      );
+      spanElem.innerHTML = spanElem.innerHTML.replace(
+        /clicking here\./,
+        'clicking <a href="https://privacyportal-cdn.onetrust.com/dsarwebform/96f23ee1-34e3-41d6-8d5a-07f0d554152b/83bc2fd2-1604-4e64-93e5-2670b01de08b.html?WebsiteName=www.rogaine.com" class="external-link" target="_blank">here</a>.'
+      );
+    });
+    /* Move the disclaimer above the form submit button */
+    formEmbed.shadowRoot.getElementById('label-email').parentElement.append(formElemSubmit);
+    formEmbed.shadowRoot.getElementById('label-email').parentElement.classList.add('form_container');
+    /* Update policy links in the disclaimer */
+    rootEmbed.querySelectorAll('div[class^="_formDisclaimer"] a').forEach((elem) => {
+      elem.classList.add('external-link');
+    });
+    let subscriberKey;
+    /* Add event listener to detect changes to the NVWA Residency input and toggle the
+     * Consumer Healthcare Data Consent input elements' visibility */
+    formElemNvwaResidencyInput.addEventListener('change', (event) => {
+      if (event.currentTarget.checked) {
+        form.removeAttribute('novalidate');
+        formElemChdCollectionConsent.classList.remove('hidden');
+        formElemChdSharingConsent.classList.remove('hidden');
+        formElemChdMediaConsent.classList.remove('hidden');
+        formElemChdCollectionConsentInput.setAttribute('required', '');
+        formElemChdSharingConsentInput.setAttribute('required', '');
+        formElemSubmit.disabled = true;
+      } else {
+        form.setAttribute('novalidate', '');
+        formElemChdCollectionConsent.classList.add('hidden');
+        formElemChdSharingConsent.classList.add('hidden');
+        formElemChdMediaConsent.classList.add('hidden');
+        formElemChdCollectionConsentInput.removeAttribute('required', '');
+        formElemChdSharingConsentInput.removeAttribute('required', '');
+        formElemSubmit.disabled = false;
+      }
+    });
+    /* Add event listener to detect changes to the email signup form and toggle the
+     * state of the submit button when required field values are present. */
+    form.addEventListener('change', (event) => {
+      if (formElemEmailAddressInput.value == '') {
+        return;
+      }
+      if (validateEmailAddress == false) {
+        return;
+      }
+      if (
+        formElemNvwaResidencyInput.checked == true &&
+        (formElemChdCollectionConsentInput.checked == false || formElemChdSharingConsentInput.checked == false)
+      ) {
+        return;
+      }
+      formElemSubmit.disabled = false;
+    });
+    // formEmbed.shadowRoot.getElementById('label-email').innerHTML = 'Email Address*';
+  });
+  function validateEmailAddress(emailAddress) {
+    const regex =
+      /(?:[a-z0-9!#$%&'*+/=?^_`{|}~-]+(?:\.[a-z0-9!#$%&'*+/=?^_`{|}~-]+)*|"(?:[\x01-\x08\x0b\x0c\x0e-\x1f\x21\x23-\x5b\x5d-\x7f]|\\[\x01-\x09\x0b\x0c\x0e-\x7f])*")@(?:(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z0-9](?:[a-z0-9-]*[a-z0-9])?|\[(?:(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.){3}(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?|[a-z0-9-]*[a-z0-9]:(?:[\x01-\x08\x0b\x0c\x0e-\x1f\x21-\x5a\x53-\x7f]|\\[\x01-\x09\x0b\x0c\x0e-\x7f])+)\])/;
+    return regex.test(emailAddress);
+  }
+</script>

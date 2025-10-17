@@ -1,0 +1,108 @@
+{% comment %}
+  /* SNIPPET: care-directory-sidebar-filter.liquid
+  /* Usage: {% render 'care-directory-sidebar-filter',
+  /*    filter_title: 'TREATMENTS',
+  /*    filter_type: 'treatment',
+  /*    filter_items: shop.metaobjects.care_directory_filter_treatments.values,
+  /*    active_items: active_treatments,
+  /*    path_parts: path_parts,
+  /*    active_treatments: active_treatments,
+  /*    active_payments: active_payments,
+  /*    active_benefits: active_benefits,
+  /*    active_specialties: active_specialties
+  /*  %}
+  /*
+  /* Parameters:
+  /*   - filter_title: Title of the filter section (e.g., "TREATMENTS")
+  /*   - filter_type: Filter type for URL parameters (e.g., "treatment")
+  /*   - filter_items: Array of items for this filter
+  /*   - active_items: Array of active items for this filter type
+  /*   - path_parts: URL parts to construct links
+  /*   - active_treatments: Array of active treatments (required for all calls)
+  /*   - active_payments: Array of active payments (required for all calls)
+  /*   - active_benefits: Array of active benefits (required for all calls)
+  /*   - active_specialties: Array of active specialties (required for all calls)
+{% endcomment %}
+
+<div class="care-directory__filters-wrapper">
+  <h4 class="care-directory__filters-title">{{ filter_title }}</h4>
+  {% for filter_item in filter_items -%}
+    {% assign item_handle = filter_item.value | handleize %}
+    {% assign is_active = false %}
+    {% if active_items contains item_handle %}
+      {% assign is_active = true %}
+    {% endif %}
+
+    {% capture filter_url %}{% endcapture %}
+
+    {% if is_active %}
+      {% capture new_url %}/pages/versalie-care-directory{% endcapture %}
+      {% assign has_filter = false %}
+
+      {% for active_specialty in active_specialties %}
+        {% if filter_type == 'specialty' and active_specialty == item_handle %}
+          {% continue %}
+        {% endif %}
+        {% if has_filter %}
+          {% assign new_url = new_url | append: '&' %}
+        {% else %}
+          {% assign new_url = new_url | append: '/' %}
+          {% assign has_filter = true %}
+        {% endif %}
+        {% assign new_url = new_url | append: 'specialty=' | append: active_specialty %}
+      {% endfor %}
+
+      {% for active_treatment in active_treatments %}
+        {% if filter_type == 'treatment' and active_treatment == item_handle %}
+          {% continue %}
+        {% endif %}
+        {% if has_filter %}
+          {% assign new_url = new_url | append: '&' %}
+        {% else %}
+          {% assign new_url = new_url | append: '/' %}
+          {% assign has_filter = true %}
+        {% endif %}
+        {% assign new_url = new_url | append: 'treatment=' | append: active_treatment %}
+      {% endfor %}
+
+      {% for active_payment in active_payments %}
+        {% if filter_type == 'payment' and active_payment == item_handle %}
+          {% continue %}
+        {% endif %}
+        {% if has_filter %}
+          {% assign new_url = new_url | append: '&' %}
+        {% else %}
+          {% assign new_url = new_url | append: '/' %}
+          {% assign has_filter = true %}
+        {% endif %}
+        {% assign new_url = new_url | append: 'payment=' | append: active_payment %}
+      {% endfor %}
+
+      {% for active_benefit in active_benefits %}
+        {% if filter_type == 'benefit' and active_benefit == item_handle %}
+          {% continue %}
+        {% endif %}
+        {% if has_filter %}
+          {% assign new_url = new_url | append: '&' %}
+        {% else %}
+          {% assign new_url = new_url | append: '/' %}
+          {% assign has_filter = true %}
+        {% endif %}
+        {% assign new_url = new_url | append: 'benefit=' | append: active_benefit %}
+      {% endfor %}
+
+      {% assign filter_url = new_url %}
+    {% else %}
+      {% if path_parts.size > 1 and path_parts[1] != '' %}
+        {% capture filter_url %}/pages/versalie-care-directory/{{ path_parts[1] }}&{{ filter_type }}={{ item_handle }}{% endcapture %}
+      {% else %}
+        {% capture filter_url %}/pages/versalie-care-directory/{{ filter_type }}={{ item_handle }}{% endcapture %}
+      {% endif %}
+    {% endif %}
+
+    <a class="care-directory__filters-item {% if is_active %}active{% endif %}" href="{{ filter_url }}">
+      <div class="care-directory__filters-checkbox"></div>
+      {{ filter_item.value }}
+    </a>
+  {%- endfor -%}
+</div>

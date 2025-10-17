@@ -1,0 +1,157 @@
+.split-content-slider .slider__slide {
+  display: grid;
+  grid-template-columns: 60% 40%;
+}
+
+.split-content-slider .slider__slide img {
+  min-width: 100%;
+  width: auto;
+  height: auto;
+  min-height: 100%;
+}
+
+.split-content-slider_img {
+  max-height: 600px;
+  overflow: hidden;
+}
+
+.split-content-slider a {
+  position: relative;
+  pointer-events: all;
+  z-index: 9;
+}
+
+.split-content-slider .slider-button--next {
+  background: black;
+  border-radius: 100%;
+  color: white;
+  width: 20px;
+  padding: 5px;
+  height: 20px;
+}
+
+.split-content-slider {
+  padding-bottom: 60px;
+}
+
+.split-content-slider slideshow-component .slideshow.banner {
+  margin: auto;
+}
+
+.split-content-slider .slider-button--prev {
+  display: none;
+}
+
+.split-content-slider .slider-buttons {
+  width: 40%;
+  float: right;
+  margin-top: -40px;
+  padding-left: 2.75rem;
+  justify-content: flex-start;
+  border: none;
+}
+
+.split-content-slider .slider-heading {
+  font-family: var(--font-body-family);
+  font-size: 58px;
+  font-weight: 800;
+  font-stretch: extra-condensed;
+  text-transform: uppercase;
+}
+
+.split-content-slider .slideshow__text-wrapper {
+  display: flex;
+  align-content: flex-end;
+  padding-bottom: 80px;
+  align-items: flex-end;
+}
+
+.slide-description {
+  color: #000;
+  font-family: var(--font-body-family);
+  font-size: 16px;
+  font-style: normal;
+  letter-spacing: .044rem;
+  line-height: 1.4;
+  text-decoration: none;
+  margin: 20px 0 0;
+}
+
+.slide-description a {
+  font-weight: 800;
+  text-transform: uppercase;
+  font-size: 13px;
+}
+
+@media screen and (min-width: 1024px) {
+  .split-content-slider .dot {
+    width: 40px !important;
+    height: 2px !important;
+    border-radius: 2px !important;
+    border: none !important;
+    background: #cdcdc9;
+  }
+
+  .split-content-slider_img {
+    aspect-ratio: 169/120;
+  }
+}
+
+@media screen and (max-width: 1023px) {
+  .split-content-slider .slider__slide {
+    grid-template-columns: 100%;
+    align-content: center;
+    gap: 20px;
+  }
+
+  .split-content-slider .slider-buttons {
+    display: block !important;
+    width: 100%;
+    float: none;
+    margin-top: 35px;
+    margin-bottom: -15px;
+    padding-left: 0;
+  }
+
+  .dot {
+    width: 8px !important;
+    height: 8px !important;
+    border-radius: 10px !important;
+    border: 1px solid black !important;
+  }
+
+  .split-content-slider .slider-button--next {
+    display: none;
+  }
+
+  .split-content-slider {
+    padding-top: 1px;
+  }
+
+  .split-content-slider {
+    display: block !important;
+  }
+
+  .split-content-slider_img {
+    height: auto;
+    aspect-ratio: 3/2;
+  }
+
+  .split-content-slider .slideshow__text-wrapper {
+    align-items: flex-start !important;
+  }
+
+  .split-content-slider .slideshow__text-wrapper {
+    padding: 0;
+  }
+
+  .split-content-slider .banner__heading {
+    font-size: 22px;
+    margin-top: 0;
+  }
+
+  .split-content-slider .slider {
+    gap: 20px !important;
+    align-items: flex-start;
+  }
+}

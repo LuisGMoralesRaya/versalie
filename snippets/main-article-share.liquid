@@ -1,0 +1,94 @@
+{%- comment -%}
+  Article Share Component
+  Usage: {% render 'article-share', article: article %}
+{%- endcomment -%}
+
+{%- assign share_url = request.origin | append: article.url -%}
+{%- assign encoded_url = share_url | url_encode -%}
+{%- assign encoded_title = article.title | url_encode -%}
+
+<div class="article-share">
+  <h5>Share this article:</h5>
+  <div class="article-share__wrapper">
+    <a
+      class="share-button share-button--email"
+      href="mailto:?subject={{ article.title }}&body=I came across this article from Versalie and thought you would really enjoy it: {{ share_url }}"
+      aria-label="Share via email"
+      data-share-method="email"
+    >
+      {% render 'icon-envelope' %}
+    </a>
+
+    <a
+      class="share-button share-button--facebook"
+      href="https://www.facebook.com/sharer/sharer.php?u={{ encoded_url }}"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Share on Facebook"
+      data-share-method="facebook"
+    >
+      {% render 'icon-facebook-2' %}
+    </a>
+
+    <a
+      class="share-button share-button--twitter"
+      href="https://twitter.com/intent/tweet?url={{ encoded_url }}&text={{ encoded_title }}"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Share on X"
+      data-share-method="twitter"
+    >
+      {% render 'icon-twitter' %}
+    </a>
+
+    <a
+      class="share-button share-button--copy"
+      href="#"
+      rel="noopener noreferrer"
+      aria-label="Copy article link"
+      data-share-method="copy"
+    >
+      {% render 'icon-share-2' %}
+    </a>
+  </div>
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    document.querySelectorAll('.share-button--copy').forEach((button) => {
+      button.addEventListener('click', async function (e) {
+        e.preventDefault();
+        try {
+          await navigator.clipboard.writeText(window.location.href);
+          showTooltip(this, 'Link copied!');
+        } catch (error) {
+          const textArea = document.createElement('textarea');
+          textArea.value = window.location.href;
+          textArea.style.position = 'fixed';
+          textArea.style.opacity = '0';
+          document.body.appendChild(textArea);
+          textArea.select();
+          document.execCommand('copy');
+          document.body.removeChild(textArea);
+          showTooltip(this, 'Link copied!');
+        }
+      });
+    });
+
+    function showTooltip(button, message) {
+      const tooltip = document.createElement('div');
+      tooltip.className = 'copy-tooltip';
+      tooltip.textContent = message;
+      button.style.position = 'relative';
+      button.appendChild(tooltip);
+      const buttonWidth = button.offsetWidth;
+      const tooltipWidth = tooltip.offsetWidth;
+      tooltip.style.left = `${(buttonWidth - tooltipWidth) / 2}px`;
+      tooltip.style.bottom = `${button.offsetHeight + 10}px`;
+      setTimeout(() => tooltip.classList.add('copy-tooltip--show'), 10);
+      setTimeout(() => {
+        tooltip.remove();
+      }, 3000);
+    }
+  });
+</script>

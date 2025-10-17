@@ -1,0 +1,12 @@
+{% comment %}
+  Includes any global (non-environment specific) custom scripts including hotjar, pricespider, conductrics, yieldify, etc. in the document body.
+
+  Usage:
+  {% render 'theme-scripts-body-include' %}
+{% endcomment %}
+
+{% if shop.domain contains 'myshopify' %}
+  {% render 'theme-scripts-body-include-non-production' %}
+{% else %}
+  {% render 'theme-scripts-body-include-production' %}
+{% endif %}
